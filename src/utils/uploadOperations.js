@@ -24,7 +24,6 @@ import { fetchProjects } from "../app/slices/projectsSlice";
 import imageCompression from 'browser-image-compression';
 import { addAllFileSizesToMB, extractExifData } from "./fileUtils";
 import { doc, updateDoc, getDoc } from "firebase/firestore";
-import { set } from "date-fns";
 
 const storageInstances = {};
 

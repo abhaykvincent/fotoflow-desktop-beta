@@ -1,8 +1,8 @@
-@use "./style/variables" as *;
-@use './style/components' as *;
-@use './style/toolbar' as *;
+@import "./style/variables";
+@import './style/components' ;
+@import './style/toolbar';
 
-  @use './components/Modal/modal.scss';
+  @import './components/Modal/Modal.scss';
 //import fonts
 @font-face {
   font-family: 'Product Sans';

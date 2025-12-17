@@ -1,4 +1,4 @@
-@use './variables' as *;
+@import './variables';
 .App .button{
     display: inline-block;
     padding: 5px 8px*1.4;

@@ -2,7 +2,6 @@
 
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { selectProjects } from './projectsSlice';
-import { format } from 'date-fns'; // Use date-fns for date formatting
 
 // src/slices/searchSlice.js
 

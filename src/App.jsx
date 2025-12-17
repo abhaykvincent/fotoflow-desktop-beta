@@ -28,6 +28,7 @@ import { selectIsAuthenticated, selectUserStudio } from './app/slices/authSlice'
 import { selectProjectsStatus } from './app/slices/projectsSlice';
 import LoginModal from './features/Login/Login';
 import NotFound from './components/NotFound/NotFound';
+import Projects from './features/Projects/Projects';
 
 
 
@@ -84,6 +85,8 @@ const AuthWrapper = ({ isAuthenticated }) => {
                 
                 <Route path="/:studioName" element={<Navigate to={`/${defaultStudio.domain}/home`} replace />} />
                 <Route path="/:studioName/home" element={<Home />} />
+                <Route path="/:studioName/projects" element={<Projects />} />
+                
               </Route>
 
               <Route path="*" element={<NotFound />} />

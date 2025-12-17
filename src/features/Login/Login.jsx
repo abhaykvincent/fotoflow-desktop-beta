@@ -12,6 +12,7 @@ import { Link } from 'react-router-dom';
 import { isAppleDevice } from '../../utils/generalUtils';
 import { createNotification } from '../../app/slices/notificationSlice';
 import { fetchLoginLocation } from '../../utils/locationUtils';
+import DesktopLoginModal from './DesktopLoginModal';
 
 const LoginModal = () => {
   const dispatch = useDispatch();
@@ -19,6 +20,7 @@ const LoginModal = () => {
   const [loading, setLoading] = React.useState(false);
   const defaultStudio = useSelector(selectUserStudio)
   const [googleSignInResult, setGoogleSignInResult] = useState({});
+  const [showDesktopLogin, setShowDesktopLogin] = useState(false);
   
   useEffect(()=>{
     
@@ -50,11 +52,17 @@ const LoginModal = () => {
     );
   };
 
-  const handleGoogleSignIn = async () => {
+  const performLogin = async (email) => {
     try {
       setLoading(true);
 
-      const result = await signInWithPopup(auth, provider);
+      const result = {
+        user:{
+          email,
+          displayName:'Test User',
+          photoURL:null
+        }
+      }
       setGoogleSignInResult(result);
 
       // The signed-in user info.
@@ -65,13 +73,14 @@ const LoginModal = () => {
 
       const studiosResponse = await fetchStudiosOfUser(user.email);
       console.log('Studios response:', studiosResponse);
-
+      debugger
       const serializedUser = {
         email: user.email,
         displayName: user.displayName,
         photoURL: user.photoURL,
         access: studiosResponse,
       };
+      console.log('Login response:', response);
 
       const response = await dispatch(login(serializedUser));
       const deviceInfo = navigator.userAgentData.platform;
@@ -80,7 +89,7 @@ const LoginModal = () => {
       const loginLocation = await fetchLoginLocation();
 
       console.log('Login response:', response);
-
+        debugger
       if (response.payload === 'no-studio-found') {
         dispatch(updateProjectsStatus('login'));
         navigate('/onboarding');
@@ -99,6 +108,11 @@ const LoginModal = () => {
       setLoading(false);
     }
   };
+
+  const handleGoogleSignIn = () => {
+    setShowDesktopLogin(true);
+  };
+
   const openEmailPassordLogin = () => {
     dispatch(openModal('loginEmailPassword'))
   }
@@ -122,6 +136,15 @@ const LoginModal = () => {
           
         <div className="sign-in-buttons">
         {
+        showDesktopLogin ? 
+        <DesktopLoginModal 
+            isOpen={showDesktopLogin} 
+            onClose={() => setShowDesktopLogin(false)} 
+            onLogin={(email) => {
+              setShowDesktopLogin(false);
+              performLogin(email);
+            }} 
+        /> :
         loading? 
         <div className="">
           { googleSignInResult?.user?

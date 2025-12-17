@@ -24,7 +24,7 @@ import LoadingScreen from './components/Loading/LoadingScreen';
 // Utils
 import { hideLoading, showLoading } from './app/slices/loadingSlice';
 import { isLightModePage, isPublicPage } from './utils/publicPages';
-import { selectIsAuthenticated, selectUserStudio } from './app/slices/authSlice';
+import { selectIsAuthenticated, selectUser, selectUserStudio } from './app/slices/authSlice';
 import { selectProjectsStatus } from './app/slices/projectsSlice';
 import LoginModal from './features/Login/Login';
 import NotFound from './components/NotFound/NotFound';
@@ -38,6 +38,7 @@ export default function App() {
   const isAuthenticated = useSelector(selectIsAuthenticated);
   const isLoading = useSelector(selectProjectsStatus);
 
+  const user = useSelector(selectUser);
   const defaultStudio = useSelector(selectUserStudio)
   /* if (authLoading) {
     return <LoadingLight />;

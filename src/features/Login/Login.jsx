@@ -73,13 +73,14 @@ const LoginModal = () => {
 
       const studiosResponse = await fetchStudiosOfUser(user.email);
       console.log('Studios response:', studiosResponse);
-
+      debugger
       const serializedUser = {
         email: user.email,
         displayName: user.displayName,
         photoURL: user.photoURL,
         access: studiosResponse,
       };
+      console.log('Login response:', response);
 
       const response = await dispatch(login(serializedUser));
       const deviceInfo = navigator.userAgentData.platform;
@@ -88,7 +89,7 @@ const LoginModal = () => {
       const loginLocation = await fetchLoginLocation();
 
       console.log('Login response:', response);
-
+        deebugger
       if (response.payload === 'no-studio-found') {
         dispatch(updateProjectsStatus('login'));
         navigate('/onboarding');

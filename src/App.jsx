@@ -23,7 +23,7 @@ import LoadingScreen from './components/Loading/LoadingScreen';
 
 // Utils
 import { hideLoading, showLoading } from './app/slices/loadingSlice';
-import { isLightModePage } from './utils/publicPages';
+import { isLightModePage, isPublicPage } from './utils/publicPages';
 import { selectIsAuthenticated, selectUserStudio } from './app/slices/authSlice';
 import { selectProjectsStatus } from './app/slices/projectsSlice';
 import LoginModal from './features/Login/Login';

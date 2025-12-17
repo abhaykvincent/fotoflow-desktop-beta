@@ -86,10 +86,11 @@ const LoginModal = () => {
       const deviceInfo = navigator.userAgentData.platform;
 
       // Fetch login location
-      const loginLocation = await fetchLoginLocation();
-
+      
+      //const loginLocation = await fetchLoginLocation();
+      const loginLocation = {}
       console.log('Login response:', response);
-        debugger
+        
       if (response.payload === 'no-studio-found') {
         dispatch(updateProjectsStatus('login'));
         navigate('/onboarding');
@@ -98,7 +99,7 @@ const LoginModal = () => {
       } else {
         // Dispatch notification
         dispatchNotification(response, deviceInfo, loginLocation);
-  
+        debugger
         navigate(`/${response.payload.studio.domain}`);
       }
     } catch (error) {

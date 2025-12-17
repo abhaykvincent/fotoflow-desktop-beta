@@ -170,7 +170,7 @@ const authSlice = createSlice({
         state.loading = false;
         state.user = { ...state.user, ...action.payload, name: action.payload.displayName, image: action.payload.photoURL };
         if(action.payload !== 'no-studio-found') {
-          state.currentStudio = action.payload.studio;
+          state.currentStudio = action.payload.studio || state.currentStudio;
         }
         else{
           // get user from local storage 

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 const DesktopLoginModal = ({ isOpen, onClose, onLogin }) => {
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState('abhaykvincent@gmail.com');
 
   if (!isOpen) return null;
 

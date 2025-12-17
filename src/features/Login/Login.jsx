@@ -7,7 +7,7 @@ import { googleLogin, login, selectUserStudio, setUser } from '../../app/slices/
 import { openModal } from '../../app/slices/modalSlice';
 import { fetchStudiosOfUser } from '../../firebase/functions/studios';
 import { isDeveloper, trackEvent } from '../../analytics/utils';
-import { updateProjectsStatus } from '../../app/slices/projectsSlice';
+import { updateProjectsStatus, fetchProjects } from '../../app/slices/projectsSlice';
 import { Link } from 'react-router-dom';
 import { isAppleDevice } from '../../utils/generalUtils';
 import { createNotification } from '../../app/slices/notificationSlice';
@@ -73,23 +73,22 @@ const LoginModal = () => {
 
       const studiosResponse = await fetchStudiosOfUser(user.email);
       console.log('Studios response:', studiosResponse);
-      debugger
+
       const serializedUser = {
         email: user.email,
         displayName: user.displayName,
         photoURL: user.photoURL,
         access: studiosResponse,
       };
-      console.log('Login response:', response);
-
+      
       const response = await dispatch(login(serializedUser));
-      const deviceInfo = navigator.userAgentData.platform;
+      const deviceInfo = {}//navigator.userAgentData.platform;
 
       // Fetch login location
-      const loginLocation = await fetchLoginLocation();
 
-      console.log('Login response:', response);
-        debugger
+      //const loginLocation = await fetchLoginLocation();
+      const loginLocation = {}
+        
       if (response.payload === 'no-studio-found') {
         dispatch(updateProjectsStatus('login'));
         navigate('/onboarding');
@@ -97,9 +96,10 @@ const LoginModal = () => {
         window.location.reload();
       } else {
         // Dispatch notification
-        dispatchNotification(response, deviceInfo, loginLocation);
-  
-        navigate(`/${response.payload.studio.domain}`);
+        //dispatchNotification(response, deviceInfo, loginLocation);
+        const domain = response.payload.studio.domain;
+        await dispatch(fetchProjects({ currentDomain: domain }));
+        navigate(`/${domain}/home`);
       }
     } catch (error) {
       console.log('Error during sign-in:', error);

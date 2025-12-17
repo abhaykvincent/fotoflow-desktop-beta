@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { Navigate, Route, Routes, Outlet, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import Onboarding from './features/Onboarding/v2/Onboarding';
 
 // Utils
 
@@ -24,7 +23,7 @@ import LoadingScreen from './components/Loading/LoadingScreen';
 // Utils
 import { hideLoading, showLoading } from './app/slices/loadingSlice';
 import { isLightModePage, isPublicPage } from './utils/publicPages';
-import { selectIsAuthenticated, selectUser, selectUserStudio } from './app/slices/authSlice';
+import { selectAuthLoading, selectIsAuthenticated, selectUser, selectUserStudio } from './app/slices/authSlice';
 import { selectProjectsStatus } from './app/slices/projectsSlice';
 import LoginModal from './features/Login/Login';
 import NotFound from './components/NotFound/NotFound';
@@ -37,12 +36,11 @@ export default function App() {
   const dispatch = useDispatch();
   const isAuthenticated = useSelector(selectIsAuthenticated);
   const isLoading = useSelector(selectProjectsStatus);
+  const authLoading = useSelector(selectAuthLoading);
 
   const user = useSelector(selectUser);
-  const defaultStudio = useSelector(selectUserStudio)
-  /* if (authLoading) {
-    return <LoadingLight />;
-  } */
+  const defaultStudio = useSelector(selectUserStudio) || { domain: 'guest' };
+  
  // Wrapper for authenticated routes
 const AuthWrapper = ({ isAuthenticated }) => {
   const location = useLocation();
@@ -51,6 +49,7 @@ const AuthWrapper = ({ isAuthenticated }) => {
   }
   return <Outlet />;
 };
+
  // RENDER
   return (
     <div className={`App ${isLightModePage() && 'light-mode-page'}`}>
@@ -71,21 +70,21 @@ const AuthWrapper = ({ isAuthenticated }) => {
       {
         isLoading!== 'succeeded' && isAuthenticated && user!=='no-studio-found'  ? 
           (
-            isLoading!=='login' && (!isPublicPage()) ?  <Loading/> : <LoadingLight/>
+            isLoading!=='login' && (!isPublicPage()) ?  <Loading/> : <>{/* <LoadingLight/> */}</> 
           ) : 
           (
             <Routes>
               {/* Public Routes */}
               <Route path="/login" element={<LoginModal />} />
-              <Route path="/onboarding" element={<Onboarding />} />
 
               {/* Authenticated Routes */}
               <Route element={<AuthWrapper isAuthenticated={isAuthenticated} />}>
-                <Route path="/" element={<Navigate to={`/${defaultStudio.domain}/home`} replace />} />
+                <Route path="/" element={<Navigate to={`/${defaultStudio?.domain}/home`} replace />} />
 
                 
-                <Route path="/:studioName" element={<Navigate to={`/${defaultStudio.domain}/home`} replace />} />
+                <Route path="/:studioName" element={<Navigate to={`/${defaultStudio?.domain}/home`} replace />} />
                 <Route path="/:studioName/home" element={<Home />} />
+                <Route path="/:studioName/projects" element={<Projects />} />
                 <Route path="/:studioName/projects" element={<Projects />} />
                 
               </Route>

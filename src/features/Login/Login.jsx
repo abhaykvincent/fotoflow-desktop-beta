@@ -7,7 +7,7 @@ import { googleLogin, login, selectUserStudio, setUser } from '../../app/slices/
 import { openModal } from '../../app/slices/modalSlice';
 import { fetchStudiosOfUser } from '../../firebase/functions/studios';
 import { isDeveloper, trackEvent } from '../../analytics/utils';
-import { updateProjectsStatus } from '../../app/slices/projectsSlice';
+import { updateProjectsStatus, fetchProjects } from '../../app/slices/projectsSlice';
 import { Link } from 'react-router-dom';
 import { isAppleDevice } from '../../utils/generalUtils';
 import { createNotification } from '../../app/slices/notificationSlice';
@@ -97,9 +97,9 @@ const LoginModal = () => {
       } else {
         // Dispatch notification
         //dispatchNotification(response, deviceInfo, loginLocation);
-        console.log(response.payload.studio.domain)
-        debugger
-        navigate(`/monalisa/home`);
+        const domain = response.payload.studio.domain;
+        await dispatch(fetchProjects({ currentDomain: domain }));
+        navigate(`/${domain}/home`);
       }
     } catch (error) {
       console.log('Error during sign-in:', error);

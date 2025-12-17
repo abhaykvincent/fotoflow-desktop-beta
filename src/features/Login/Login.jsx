@@ -89,7 +89,7 @@ const LoginModal = () => {
       const loginLocation = await fetchLoginLocation();
 
       console.log('Login response:', response);
-        deebugger
+        debugger
       if (response.payload === 'no-studio-found') {
         dispatch(updateProjectsStatus('login'));
         navigate('/onboarding');

@@ -1,6 +1,7 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const webpack = require('webpack');
+const Dotenv = require('dotenv-webpack');
 
 module.exports = {
   mode: 'development',
@@ -56,6 +57,9 @@ module.exports = {
     }),
     new webpack.ProvidePlugin({
       global: 'globalThis'
+    }),
+    new Dotenv({
+      path: process.env.NODE_ENV === 'production' ? './.env.production' : './.env.development'
     })
   ],
   resolve: {

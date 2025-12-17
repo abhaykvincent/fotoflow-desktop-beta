@@ -73,23 +73,21 @@ const LoginModal = () => {
 
       const studiosResponse = await fetchStudiosOfUser(user.email);
       console.log('Studios response:', studiosResponse);
-      debugger
+
       const serializedUser = {
         email: user.email,
         displayName: user.displayName,
         photoURL: user.photoURL,
         access: studiosResponse,
       };
-      console.log('Login response:', response);
-
+      
       const response = await dispatch(login(serializedUser));
-      const deviceInfo = navigator.userAgentData.platform;
+      const deviceInfo = {}//navigator.userAgentData.platform;
 
       // Fetch login location
-      
+
       //const loginLocation = await fetchLoginLocation();
       const loginLocation = {}
-      console.log('Login response:', response);
         
       if (response.payload === 'no-studio-found') {
         dispatch(updateProjectsStatus('login'));
@@ -98,9 +96,10 @@ const LoginModal = () => {
         window.location.reload();
       } else {
         // Dispatch notification
-        dispatchNotification(response, deviceInfo, loginLocation);
+        //dispatchNotification(response, deviceInfo, loginLocation);
+        console.log(response.payload.studio.domain)
         debugger
-        navigate(`/${response.payload.studio.domain}`);
+        navigate(`/monalisa/home`);
       }
     } catch (error) {
       console.log('Error during sign-in:', error);

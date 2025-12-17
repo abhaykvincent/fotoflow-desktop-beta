@@ -54,7 +54,19 @@ const LoginModal = () => {
     try {
       setLoading(true);
 
-      const result = await signInWithPopup(auth, provider);
+      // const result = await signInWithPopup(auth, provider);
+      const email = window.prompt('Enter your email to login:');
+      if(!email){
+        setLoading(false);
+        return;
+      }
+      const result = {
+        user:{
+          email,
+          displayName:'Test User',
+          photoURL:null
+        }
+      }
       setGoogleSignInResult(result);
 
       // The signed-in user info.

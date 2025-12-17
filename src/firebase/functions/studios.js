@@ -187,14 +187,14 @@ export const checkStudioDomainAvailability = async (domain) => {
 };
 export const fetchStudiosOfUser = async (email) => {
     const usersCollection = collection(db, 'users');
-    const querySnapshot = await getDocs(usersCollection);
-    const usersData = querySnapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-    }));
-    const user = usersData.find((user) => user.email === email);
-    const studio = user?.studio
-    return studio;
+    const q = query(usersCollection, where("email", "==", email));
+    const querySnapshot = await getDocs(q);
+    
+    if (!querySnapshot.empty) {
+        const user = querySnapshot.docs[0].data();
+        return user?.studio;
+    }
+    return undefined;
 };
 export const fetchStudios = async () => {
     const studiosCollection = collection(db, 'studios');

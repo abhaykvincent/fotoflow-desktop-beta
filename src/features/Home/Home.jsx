@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './Home.scss';
 import { getProjectsByEventId, getProjectsByLastUpdated, getProjectsByStatus, getRecentProjects, getUpcommingShoots } from '../../utils/projectFilters';
-import ProjectCard from '../../components/Project/ProjectCard/ProjectCard';
+
 import { useDispatch, useSelector } from 'react-redux';
 import { selectProjects } from '../../app/slices/projectsSlice';
 import { openModal, selectModal, closeModalWithAnimation } from '../../app/slices/modalSlice';
@@ -11,6 +11,7 @@ import SearchInput from '../../components/Search/SearchInput';
 import { trackEvent } from '../../analytics/utils';
 import { getEventTimeAgo } from '../../utils/dateUtils';
 import { fetchUserByEmail } from '../../firebase/functions/firestore';
+import ProjectCard from '../Project/ProjectCard/ProjectCard';
 
 function Home() {
     const dispatch = useDispatch()

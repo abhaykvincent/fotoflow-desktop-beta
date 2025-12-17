@@ -1,0 +1,47 @@
+@import '../../style/_variables.scss';;
+
+    
+    .create-studio{
+        opacity: 0.4; 
+        transform: scale(0.95);
+        transition-duration: 0.1s;   
+        .name-label{
+            color: $dark-0;
+        }        
+        &.active{
+                opacity: 1; 
+                transform: scale(1);
+                transition-duration: 0.2s;
+                transition-delay: 1s;
+                transition-timing-function: ease-out;
+                .name-label{
+                    color: $gray3-accessible-light;
+                }  
+                .section-intro.highlight{
+                    color: $gray4-default-light;
+                    transition-duration: 0.8s;
+                    transition-delay: 1.4s;
+                }
+                .form-group{
+                    display: grid;
+                    justify-items: start;
+                    margin-bottom: 8px*18;
+                    margin-top: 8px*0;
+                    input{
+                        border-bottom: 1px solid $gray-default-dark;
+                        transition-delay: 1.1s;
+                        width: 37rem;
+                        transition-duration: 0.3s;
+                        transition-timing-function: ease-out;
+                        &::placeholder{
+                            color: $gray2-default-dark;
+                        transition-delay: 0.4s;
+                        transition-duration: 0.4s;
+                        transition-timing-function: ease-out;
+                        }
+                }
+            }
+            }
+        
+        
+    }   

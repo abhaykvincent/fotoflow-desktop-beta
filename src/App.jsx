@@ -1,6 +1,9 @@
 import React, { useEffect } from 'react';
 import { Navigate, Route, Routes, Outlet, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import Onboarding from './features/Onboarding/v2/Onboarding';
+
+// Utils
 
 
 // Stylesheets
@@ -20,16 +23,32 @@ import LoadingScreen from './components/Loading/LoadingScreen';
 
 // Utils
 import { hideLoading, showLoading } from './app/slices/loadingSlice';
+import { isLightModePage } from './utils/publicPages';
+import { selectIsAuthenticated, selectUserStudio } from './app/slices/authSlice';
+import { selectProjectsStatus } from './app/slices/projectsSlice';
+import LoginModal from './features/Login/Login';
+import NotFound from './components/NotFound/NotFound';
 
 
 
 // APP
 export default function App() {
   const dispatch = useDispatch();
-  
-  if (authLoading) {
+  const isAuthenticated = useSelector(selectIsAuthenticated);
+  const isLoading = useSelector(selectProjectsStatus);
+
+  const defaultStudio = useSelector(selectUserStudio)
+  /* if (authLoading) {
     return <LoadingLight />;
+  } */
+ // Wrapper for authenticated routes
+const AuthWrapper = ({ isAuthenticated }) => {
+  const location = useLocation();
+  if (!isAuthenticated) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
   }
+  return <Outlet />;
+};
  // RENDER
   return (
     <div className={`App ${isLightModePage() && 'light-mode-page'}`}>
@@ -56,6 +75,7 @@ export default function App() {
             <Routes>
               {/* Public Routes */}
               <Route path="/login" element={<LoginModal />} />
+              <Route path="/onboarding" element={<Onboarding />} />
 
               {/* Authenticated Routes */}
               <Route element={<AuthWrapper isAuthenticated={isAuthenticated} />}>

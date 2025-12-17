@@ -25,12 +25,29 @@ module.exports = {
   module: {
     rules: [
       {
+        test: /\.s[ac]ss$/i,
+        use: [
+          "style-loader",
+          "css-loader",
+          {
+            loader: "sass-loader",
+            options: {
+              sassOptions: {
+                // This allows you to @use 'variables' without full relative paths
+                includePaths: [path.resolve(__dirname, 'src/style')],
+              },
+            },
+          },
+        ],
+      },
+      {
         test: /\.jsx?$/,
         exclude: /node_modules/,
         use: {
           loader: 'babel-loader'
         }
-      }
+      },
+      
     ]
   },
   plugins: [
@@ -42,6 +59,11 @@ module.exports = {
     })
   ],
   resolve: {
-    extensions: ['.js', '.jsx']
-  }
+    extensions: ['.js', '.jsx'],
+    alias: {
+      // This tells Webpack: when you see '@assets', look in src/assets
+      '@assets': path.resolve(__dirname, 'src/assets'),
+      '@styles': path.resolve(__dirname, 'src/style'),
+    }
+  },
 };

@@ -1,0 +1,977 @@
+@use './variables' as *;
+.App .button{
+    display: inline-block;
+    padding: 5px 8px*1.4;
+    padding-bottom: 8px*0.8;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    line-height: 1.1rem;
+	letter-spacing: 0.5px;
+    white-space: nowrap;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+    box-shadow: inset -1px -1px 0px rgba(166, 255, 0, 0.05),inset 1px 1px 1px rgba(0, 0, 0, 0.2), 2px 2px 2px  rgba(0, 0, 0, 0.2);
+    background-color: rgba(119, 119, 119, 0.226);
+    margin: 4px 0px;
+    font-weight: 600;
+    opacity: 0.9;
+    text-align: center;
+        transition-timing-function: ease-in;
+        cursor: pointer;
+    transition-duration: 0.1s;
+    transform:  scale(1);
+    &:hover{
+        opacity: 1;
+        transition-duration: 0.1s;
+        transition-timing-function: ease-out;
+        box-shadow: inset 1px 1px 1px rgba(0, 0, 0, 0.2), 0px 0px 8px 6px rgba(26, 165, 31, 0.1);
+        &.icon{
+            &::before{
+                opacity: 1;
+            }
+        &.icon-right::after{
+                opacity: 1;
+            }
+        }
+    }
+
+        &.small{
+            padding: 4px 8px*0.6;
+            font-size: 0.85rem;
+        }
+    &:active{
+        opacity: 1;
+        transition-duration: 0.1s;
+        transition-timing-function: ease-in-out;
+        transform: translateY(1px) translateX(0px);
+        opacity: 1;
+    }
+    &.primary{
+        background: linear-gradient(110deg, $green-dark-accessible-light 50% , #70ab17 200%);
+        border: 1px solid $green-default-dark;
+        border-left: 1px solid rgb(132, 193, 40);
+        border-top: 1px solid rgb(115, 166, 39);
+        color: white;
+        &.outline {
+            background: none;
+            border: 1px solid $green-dark-accessible-light;
+            color: $green-default-light;
+            font-weight: 400;
+        }
+
+    
+        &.light-mode{
+            background-color: white;
+            border: 1px solid $green-accessible-light;
+            color: rgb(255, 255, 255);
+            &.outline {
+                background: $gray-accessible-dark;
+                border: 2px solid $green-dark-accessible-light;
+                color: $gray-default-dark;
+            }
+              
+        }
+        &.text-only{
+            color: $green-default-light;
+            border: none;
+            background: none;
+            box-shadow: none;
+            padding-right: 4px
+        }
+
+    }
+    &.secondary{
+        background-color: $dark-2;
+        border: 1px solid $gray4-default-dark;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+      border-left: 1px solid rgba(255, 255, 255, 0.3);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0px 0px 16px 6px rgba(0, 0, 0, 0.3);
+
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(8px);
+        &.light-mode{
+            background-color: white;
+            border: 1px solid $gray-accessible-dark;
+            color: $gray2-accessible-light;
+            &.text{
+                color: $gray6-default-dark;
+                font-weight: 400;
+                box-shadow: 0px 0px 2px 6px rgba(0, 0, 0, 0.02);
+            }
+            &.outline {
+
+                background-color: $gray6-accessible-light;
+            color: $gray6-accessible-dark;
+            border: 2px solid $gray5-accessible-dark;
+            }
+        }
+        &.outline{
+            
+            background-color: $dark-1;
+            color: white;
+            &.bold{
+                border: 1px solid $gray4-accessible-light;
+
+            }
+        }
+
+        &.transparent-button{
+            border: 1px solid rgba(255, 255, 255, 0.0)!important;
+            background-color: rgba(128, 128, 128, 0.005) !important;
+            //filter blur backkground
+            backdrop-filter: blur(10px);
+            box-shadow: 1px 1px 1px rgba(57, 57, 57, 0.2);
+        }
+    }
+    &.tertiary{
+        background-color: $dark-1;
+        border: 1px solid $dark-0;
+        &.l2{
+            
+        background-color: $dark-2;
+        border: 1px solid $dark-1-5;
+        color: $gray2-default-light;
+        margin-bottom: 8px;
+        box-shadow: 1px 1px 1px rgba(15, 15, 15, 0.2);
+        &:before{
+            opacity: 0.4;
+        }
+        .icon-right::after{
+            opacity: 0.4;
+
+        }
+        }
+    }
+    &.warnning{
+        padding: 4px 8px;
+        border: 1px solid $gray-default-dark;
+        &:hover{
+            border: 1px solid $red-default-dark;
+        }
+    }
+    &.disabled {
+        
+        opacity: 0.2;
+        cursor: not-allowed;
+    }
+    &.large{
+        height: 8px*4.5;
+        padding: 8px*1 8px*2.5;
+        font-size: 1rem;
+    }
+
+}
+.icon{
+        &.icon-only{
+            padding: 2px 8px;
+            background-color: transparent;
+            border: none;
+            color: transparent;
+            &::before{
+                margin-right: 0;
+                background-position: center;
+            }
+            &.icon-right::after{
+                margin-left: 0;
+                background-position: center;
+            }
+        }
+        &::before{
+            content: '.';
+            margin-right: 4px;
+            margin-left: -4px;
+            width: 8px*3;
+            height: 100%;
+            padding: 2px 8px;
+            color: rgba(255, 255, 255, 0);
+            text-decoration: none;
+            background-size: 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: drop-shadow(1px 1px 1px #ffffff00);
+            text-shadow: none;
+             background-size: 100%;
+                opacity: 0.8;
+             
+               
+        }
+        &.large{
+            &::before,&::after{
+            padding: 8px*2;
+            }
+           }
+
+        &.icon-right{
+            &::after{
+                content: '.';
+                margin-left: 4px;
+                margin-right: -4px;
+                width: 8px*3;
+                height: 100%;
+                padding: 2px 8px;
+                color: transparent;
+                text-decoration: none;
+                background-size: 100%;
+                background-position: center;
+                background-repeat: no-repeat;
+                filter: drop-shadow(1px 1px 1px #ffffff00);
+                text-shadow: none;
+                background-size: 100%;
+                opacity: 0.9;
+            }
+            &::before{
+                display: none;
+            }
+        }
+
+        &.add::before{
+            background-image: url('https://img.icons8.com/ios-filled/500/ffffff/plus-math.png');
+        }
+        &.add-mobile::before{
+            background-image: url('https://img.icons8.com/?size=100&id=QADawoQS3Rcg&format=png&color=FFFFFF');
+        }
+        &.search::before{
+            background-size: 100%;
+
+            background-image: url('https://img.icons8.com/?size=100&id=7695&format=png&color=FFFFFF');
+        }
+        &.open-in-new::before{
+            background-size: 100%;
+
+            background-image: url('https://img.icons8.com/?size=100&id=zWS3SNRj7odb&format=png&color=FFFFFF');
+        }
+        &.user::before{
+            background-size: 100%;
+            background-image: url('https://img.icons8.com/?size=100&id=12438&format=png&color=FFFFFF');
+        }
+        &.archive::before{
+            background-size: 100%;
+            background-image: url('https://img.icons8.com/?size=100&id=Y4LcZ9Qw1Par&format=png&color=FFFFFF');
+            padding-top: 4px;
+            margin-right: 8px;
+            opacity: 0.6;
+        }
+        &.qr-code::before{
+            background-size: 90%;
+            background-image: url('https://img.icons8.com/?size=100&id=eVzJ4kKqXKDy&format=png&color=FFFFFF');
+            padding-top: 4px;
+            margin-right: 8px;
+            opacity: 0.9;
+        }
+        &.public::before{
+            background-size: 100%;
+            background-image: url('https://img.icons8.com/?size=100&id=Kqsi3v5rWFW9&format=png&color=FFFFFF');
+            padding-top: 4px;
+            margin-right: 4px;
+            opacity: 0.6;
+        }
+        &.billing-history::before{
+            background-size: 120%;
+            background-image: url('https://img.icons8.com/?size=100&id=gMLvI9ldT6LR&format=png&color=FFFFFF');
+
+            padding-top: 4px;
+            margin-right: 8px;
+            opacity: 0.6;
+            text-decoration: none;
+        }
+        &.arrow::before{
+            background-size: 100%;
+            background-image: url('https://img.icons8.com/?size=100&id=kHqsQPiFpGjM&format=png&color=FFFFFF');
+
+            padding-top: 4px;
+            margin-right: 8px;
+            opacity: 0.6;
+        }
+        &.arrow-up::before{
+            background-size: 100%;
+            background-image: url('https://img.icons8.com/?size=100&id=lCACQM0xDqsw&format=png&color=FFFFFF');
+
+            padding-top: 4px;
+            margin-right: 8px;
+            opacity: 0.6;
+        }
+        &.link::before{
+            text-decoration: none;
+            background-size: 80%;
+            background-image: url('https://img.icons8.com/?size=100&id=85799&format=png&color=FFFFFF');
+            padding-top: 4px;
+            margin-right: 4px;
+            opacity: 0.7;
+        }
+        &.hand-pointer::before{
+            text-decoration: none;
+            background-size: 80%;
+            background-image: url('https://img.icons8.com/?size=100&id=7pFVTRfCUO3C&format=png&color=FFFFFF');
+            padding-top: 4px;
+            margin-right: 0px;
+            opacity: 0.7;
+        }
+        &.private::before{
+            background-size: 100%;
+            background-image: url('https://img.icons8.com/?size=100&id=Kqsi3v5rWFW9&format=png&color=FFFFFF');
+            padding-top: 4px;
+            margin-right: 4px;
+            opacity: 0.6;
+        }
+        &.qr-code-scan::before{
+            background-size: 100%;
+            background-image: url('https://img.icons8.com/?size=100&id=cHde1Zv1CKnP&format=png&color=FFFFFF');
+            padding-top: 4px;
+            margin-right: 4px;
+            opacity: 1;
+        }
+        &.unarchive::before{
+            background-image: url('https://img.icons8.com/?size=100&id=lZpz4xZ2jAww&format=png&color=FFFFFF');
+            background-size: 100%;
+            transform: rotate(180deg);
+            padding-top: 4px;
+        }
+        &.delete{
+            &:hover{
+                &::before{background-image: url('https://img.icons8.com/?size=100&id=67884&format=png&color=ff6961');
+    
+                }}
+            &::before{
+                background-size: 90%;
+    
+                background-image: url('https://img.icons8.com/?size=100&id=67884&format=png&color=ffffff');
+                
+            }
+        }
+        &.random::before{
+            margin-left: 0px;
+            background-size: 100%;
+            background-image: url('https://img.icons8.com/?size=100&id=RBNIqU8jJHdD&format=png&color=FFFFFF');
+            
+        }
+        &.invitation::before{
+            background-size: 90%;
+
+            background-image: url('https://img.icons8.com/?size=100&id=1074&format=png&color=FFFFFF');
+        }
+        &.edit::before{
+            background-size: 80%;
+            background-image: url('https://img.icons8.com/?size=100&id=114093&format=png&color=FFFFFF');
+        }
+        &.new::before{
+            background-size: 80%;
+            background-image: url('https://img.icons8.com/?size=100&id=Y1Jzb9yc1jLC&format=png&color=FFFFFF');
+        }
+        &.next::after{
+            background-size: 70%;
+            background-image: url('https://img.icons8.com/?size=100&id=7849&format=png&color=FFFFFF');
+        }
+        &.back::before{
+            background-size: 70%;
+            background-image: url('https://img.icons8.com/?size=100&id=40217&format=png&color=FFFFFF');
+        }
+        &.set-focus.dark-icon::before{
+            margin-right: 0;
+            margin-left: 0;
+            background-size: 80%;
+            background-position: center;
+            background-image: url('https://img.icons8.com/?size=100&id=123951&format=png&color=000000');
+        }
+        &.title-position.dark-icon::before{
+            margin-right: 0;
+            margin-left: 0;
+            background-size: 100%;
+            background-position: center;
+            background-image: url('https://img.icons8.com/?size=100&id=N1vYa7LVzeKx&format=png&color=000000');
+        }
+        &.section-settings.dark-icon::before{
+            margin-right: 0;
+            margin-left: 0;
+            background-size: 90%;
+            background-position: center;
+            background-image: url('https://img.icons8.com/?size=100&id=69913&format=png&color=000000');
+        }
+        &.title-font.dark-icon::before{
+            margin-right: 0;
+            margin-left: 0;
+            background-size: 80%;
+            background-position: center;
+            background-image: url('https://img.icons8.com/?size=100&id=24758&format=png&color=1A1A1A');
+        }
+        &.move-up.dark-icon::before{
+            margin-right: 0;
+            margin-left: 0;
+            background-size: 80%;
+            background-position: center;
+            background-image: url('https://img.icons8.com/?size=100&id=39787&format=png&color=000000');
+        }
+        &.move-down.dark-icon::before{
+            margin-right: 0;
+            margin-left: 0;
+            background-size: 80%;
+            background-position: center;
+            background-image: url('https://img.icons8.com/?size=100&id=39786&format=png&color=000000');
+        }
+        &.cover-size.dark-icon::before{
+            margin-right: 0;
+            margin-left: 0;
+            background-size: 60%;
+            background-position: center;
+            background-image: url('https://img.icons8.com/?size=100&id=7790&format=png&color=000000');
+        }
+        &.delete-red.dark-icon::before{
+            margin-right: 0;
+            margin-left: 0;
+            background-size: 90%;
+            background-position: center;
+            background-image: url('https://img.icons8.com/?size=100&id=67884&format=png&color=ff2d55');
+        }
+        &.colour-wheel.dark-icon::before{
+            margin-right: 0;
+            margin-left: 0;
+            background-size: 85%;
+            background-position: center;
+            background-image: url('https://img.icons8.com/?size=100&id=EDu09r33OBsd&format=png&color=000000');
+        }
+        &.image::before{
+            background-size: 80%;
+            background-image: url('https://img.icons8.com/?size=100&id=UVEiJZnIRQiE&format=png&color=FFFFFF');
+        }
+        &.download::before{
+            margin-right: 0px;
+            margin-left:-6px;
+            background-size: 80%;
+            background-position:  center;
+            background-image: url('https://img.icons8.com/?size=100&id=CoWjc6xXzIS8&format=png&color=FFFFFF');
+        }
+        &.filter::before{
+            margin-right: 4px;
+            margin-left:-6px;
+            background-size: 80%;
+            background-position:  center;
+            background-image: url('https://img.icons8.com/?size=100&id=21637&format=png&color=FFFFFF');
+        }
+        &.leads::before{
+            margin-right: 4px;
+            margin-left:-6px;
+            background-size: 100%;
+            background-position:  center;
+            background-image: url('https://img.icons8.com/?size=100&id=NsSZTVqoT8ie&format=png&color=FFFFFF');
+        }
+        &.active-users::before{
+            margin-right: 4px;
+            margin-left:-6px;
+            background-size: 100%;
+            background-position:  center;
+            background-image: url('https://img.icons8.com/?size=100&id=15802&format=png&color=54a134');
+        }
+        &.campaign::before{
+            margin-right: 6px;
+            margin-left:-6px;
+            background-size: 95%;
+            background-position:  center;
+            background-image: url('https://img.icons8.com/?size=100&id=11149&format=png&color=FFFFFF');
+        }
+        &.selected::before{
+            margin-right: 0px;
+            margin-left:-6px;
+            background-size: 100%;
+            background-position:  center;
+            background-image: url('https://img.icons8.com/?size=100&id=qjWObCa2AkgR&format=png&color=000000');
+        }
+        &.upload::before{
+            margin-right: 6px;
+            margin-bottom: -4px;
+            background-size: 70%;
+            background-position: center center;
+            background-image: url('https://img.icons8.com/?size=100&id=71204&format=png&color=FFFFFF');
+            
+        }
+        &.preview-icon::before{
+            margin-right: 6px;
+            margin-bottom: -4px;
+            background-size: 80%;
+            background-position: center center;
+            background-image: url('https://img.icons8.com/?size=100&id=60022&format=png&color=FFFFFF');
+            
+        }
+        &.location::before{
+            opacity: 0.8;
+            margin-right: 6px;
+            margin-bottom: -4px;
+            background-size: 80%;
+            filter: drop-shadow(1px 1px 1px #656565);
+            background-position: center center;
+            background-image: url('https://img.icons8.com/?size=100&id=85353&format=png&color=000000');
+
+        }
+        &.publish-icon::before{
+            margin-right: 6px;
+            margin-bottom: -4px;
+            background-size: 90%;
+            background-position: center center;
+            background-image: url('https://img.icons8.com/?size=100&id=nIyBXaDJIW9G&format=png&color=FFFFFF');
+            
+        }
+        &.pin::before{
+            margin-right: 6px;
+            margin-bottom: -4px;
+            background-size: 80%;
+            background-position: center center;
+            background-image: url('https://img.icons8.com/?size=100&id=10497&format=png&color=FFFFFF');
+            
+        }
+        &.checkmark::before{
+            margin-right: 6px;
+            margin-bottom: -4px;
+            background-size: 90%;
+            background-position: center center;
+            background-image: url('https://img.icons8.com/?size=100&id=114054&format=png&color=228BE6');
+        
+        }
+        &.share::before{
+            margin-right: 6px;
+            margin-bottom: -4px;
+            background-size: 80%;
+            background-position: center center;
+            background-image: url('https://img.icons8.com/?size=100&id=12628&format=png&color=FFFFFF');
+            
+        }
+        &.check{
+            padding:  4px;
+            &::before{
+                margin: 0;
+                background-size: 80%;
+                background-position: center center;
+                background-image: url('https://img.icons8.com/?size=100&id=W9RS5YNuHAdG&format=png&color=FFFFFF');
+                
+            }
+        }
+        &.copy{
+            padding:  4px;
+            &::before{
+                margin: 0;
+                background-size: 90%;
+                background-position: center center;
+                background-image: url('https://img.icons8.com/?size=100&id=8yBXUwihe10f&format=png&color=FFFFFF');
+                
+            }
+        }
+        &.referal{
+            &::before{
+                margin: 0;
+                margin-left: -8px;
+                margin-right: 4px;
+                background-size: 85%;
+                background-position: center center;
+                background-image: url('https://img.icons8.com/?size=100&id=ZsYJzYlThVLD&format=png&color=FFFFFF');
+                
+            }
+        }
+        &.close{
+
+        padding:  4px;
+        &::before{
+            margin: 0;
+
+            background-size: 70%;
+            background-position: center center;
+            background-image: url('https://img.icons8.com/?size=100&id=vu5kHwGC4PNb&format=png&color=FFFFFF');
+        }
+        }
+    }
+.App .pill{
+    display: inline-block;
+    padding: 8px 8px*1.8;
+    padding-bottom: 8px*1;
+    border-radius: 8px*2;
+    font-size: 0.95rem;
+    line-height: 1.1rem;
+	letter-spacing: 0.5px;
+    white-space: nowrap;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+    box-shadow: inset -1px -1px 0px rgba(166, 255, 0, 0.05),inset 1px 1px 1px rgba(0, 0, 0, 0.2), 2px 2px 2px  rgba(0, 0, 0, 0.2);
+    background-color: rgba(119, 119, 119, 0.226);
+    margin: 4px 0px;
+    font-weight: 600;
+    opacity: 0.9;
+    text-align: center;
+    transition-timing-function: ease-in;
+    cursor: pointer;
+    transition-duration: 0.1s;
+    transform:  scale(1);
+    &.secondary{
+        border: 1px solid $gray2-default-dark;
+        background-color: rgba(119, 119, 119, 0.30);
+        &.idle{
+            border: 1px solid $gray5-default-dark;
+            background-color: rgba(119, 119, 119, 0.01);
+            &:hover{
+                border: 1px solid $gray3-default-dark;
+                background-color: rgba(119, 119, 119, 0.2);
+            }
+        }
+    }
+}
+.App.light-mode-page{
+    .button{
+        padding: 8px 8px*2;;
+        padding-left: 8px*1.5;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        box-shadow:  0px 0px 4px 4px rgba(0, 0, 0, 0.05),1px 1px 2px 0px rgba(0, 0, 0, 0.1);
+        &.secondary{
+            background-color: white;
+            border: 1px solid $gray4-accessible-light;
+            color: $gray6-default-dark;
+        }
+
+        &.icon{
+            &::before{
+                content: '.';
+                margin-right: 4px;
+                margin-left: -4px;
+                width: 8px*5;
+                height: 8px*5;
+                padding: 8px*1 8px*1.5;
+                    opacity: 0.8;
+                
+                
+            }
+        }
+    }
+}
+.tab-button{
+    &.icon{
+        &::before{
+        content: '.';
+        margin-right: 4px;
+        margin-left: -4px;
+        width: 8px*3;
+        height: 100%;
+        padding: 8px;
+        color: transparent;
+        background-size: 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+        filter: drop-shadow(1px 1px 1px #222);
+         background-size: 100%;
+         
+           
+    }
+        &.ai::before{
+            background-size: 80%;
+            background-image: url('https://img.icons8.com/?size=100&id=Imv4VIewVo4o&format=png&color=FFFFFF');
+        }
+        &.user::before{
+            background-size: 100%;
+            background-image: url("https://img.icons8.com/?size=100&id=23265&format=png&color=ffffff");
+        }
+        &.referal::before{
+            background-size: 90%;
+            background-image: url("https://img.icons8.com/?size=100&id=ZsYJzYlThVLD&format=png&color=FFFFFF");
+        }
+        &.ticket::before{
+            background-size: 80%;
+            background-image: url("https://img.icons8.com/?size=100&id=8851&format=png&color=FFFFFF");
+        }
+        &.history::before{
+            background-size: 90%;
+            background-image: url("https://img.icons8.com/?size=100&id=PeLgq1OtWrKX&format=png&color=FFFFFF");
+        }
+        &.studio::before{
+            background-size: 90%;
+            background-image: url("https://img.icons8.com/?size=100&id=78230&format=png&color=FFFFFF");
+        }
+    }
+}
+.icon-show{
+    height: 8px*2;
+    width: 8px*2;
+    opacity: 0.8;
+    background-size: auto 100%;
+    background-position: center;
+    // background drop shadow
+    -webkit-filter: drop-shadow(0px 0px 2px #0000008f);
+    &.add{
+        background-image: url('https://img.icons8.com/ios-filled/500/ffffff/plus-math.png');
+
+    }
+    &.edit{
+        background-size: auto 80%;
+        background-image: url('https://img.icons8.com/?size=100&id=8192&format=png&color=FFFFFF');
+    }
+    &.view{
+        height: 8px*2.5;
+        width: 8px*2.5;
+        background-size: auto 80%;
+        background-image: url('https://img.icons8.com/?size=100&id=qakgRGJ6YfEY&format=png&color=FFFFFF');
+    }
+    &.storage{
+        height: 8px*2.5;
+        width: 8px*3;
+        background-size: auto 70%;
+        background-image: url('https://img.icons8.com/?size=100&id=184&format=png&color=FFFFFF');
+    }
+    &.image{
+        height: 8px*2.5;
+        width: 8px*3;
+        background-size: auto 85%;
+        background-image: url('https://img.icons8.com/?size=200&id=XANIzpZcz8xx&format=png&color=FFFFFF');
+    }
+    &.folder{
+        height: 8px*2.5;
+        width: 8px*3;
+        background-size: auto 80%;
+        background-image: url('https://img.icons8.com/?size=100&id=CXSefwAlx5SL&format=png&color=FFFFFF');
+    }
+    &.expire{
+        height: 8px*2.5;
+        width: 8px*3;
+        background-size: auto 90%;
+        background-position: center 90%;
+        background-image: url('https://img.icons8.com/?size=100&id=Y4LcZ9Qw1Par&format=png&color=FFFFFF');
+    }
+    &.archive{
+        height: 8px*2.5;
+        background-image: url('https://img.icons8.com/?size=100&id=51h4JbbEuj8o&format=png&color=FFFFFF');
+        width: 8px*3;
+        background-size: auto 90%;
+    }
+    &.delete{
+        background-image: url('https://img.icons8.com/?size=100&id=KPhFC2OwpbWV&format=png&color=FFFFFF');
+        
+    }
+}
+input,select,textarea{
+    background-color: $dark-3;
+    font-size: 1.2rem;
+    border-radius: 4px;
+    height: 8px*5.4;
+    padding: 4px 8px*1.4;
+    padding-right: 4px;
+    @include boxed;
+    border: 1px solid $gray4-accessible-dark;
+    //placeholder
+    //   color: $gray-default-dark;
+    &::placeholder{
+      color: $gray5-default-dark;
+    }
+
+    &:-webkit-autofill {
+        background-color: rgba(0, 0, 0, 0.5) !important;
+    }
+
+  }
+  .project-status > select {
+    width: auto;
+    padding-left: 8px*3;
+    padding-right: 0px;
+    text-align: start;
+  }
+
+  input{
+
+    border: 1px solid $gray4-accessible-dark;
+    border-bottom: 1px solid $gray2-accessible-dark;
+    border-right: 1px solid $gray2-accessible-dark;
+  }
+.disabled{
+    color: $gray5-accessible-light;
+    opacity: 0.3 !important;
+    *{
+
+        cursor: not-allowed !important;
+    }
+    &:hover{
+        background: $dark-2;
+        transition-duration: 0.1s;
+    }
+}
+.options-menu-button{
+    display: grid;
+    grid-template-columns: auto auto auto;
+    justify-content: end;
+    align-items: end;
+    align-self: flex-end;
+    width: 8px*4;
+    height: 8px*4;
+    color: $gray-accessible-light;
+    color: $dark-0;    .icon.options{
+        transform: rotate(0deg);
+        width: 8px*4;
+        height: 8px*4;
+        background-image: url(https://img.icons8.com/?size=100&id=Mli429zE5QBn&format=png&color=ffffff);
+        background-size: 60%;
+        background-position: center;
+        opacity: 0.5;
+    }
+    &:hover{
+        .icon.options{
+        opacity: 1;
+    }
+    }
+    
+}
+
+[data-radix-popper-content-wrapper]{
+    margin-left: -8px*2;
+    margin-top: 8px*3;
+    padding: 4px 0;
+    background: #1a1a1ae0;
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 4px;
+    border: 1px solid $dark-1-5;
+    border-top: 1px solid $dark-1;
+    border-left: 1px solid $dark-1;
+    box-shadow: 1px 2px 1px 2px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    z-index: 42;
+    [data-radix-collection-item]{
+        display: grid;
+         width:8px*22;
+
+        grid-template-columns: 8px*3 auto;
+        align-items: center;
+        padding: 8px*0.7 8px*1.5;
+        padding-left: 8px;
+        padding-right: 8px*1.5;
+        cursor: pointer;
+        color: $gray4-accessible-light;
+        font-size: 1rem;
+        white-space: nowrap;
+        border: 1px solid transparent;
+        transition-delay: 0.02s;
+        transition-duration: 0.05s;   
+        opacity: 0; 
+        animation: fadeInLeft 0.1s ease-out;
+        animation-fill-mode: forwards;
+        animation-timing-function: ease-in;
+        &:hover{
+            color: $gray6-accessible-light;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid $dark-1-5;
+            border-bottom: 1px solid $dark-1-5;
+            transition-duration: 0.05s;
+            transition-delay: 0s;
+            &:first-child{
+                border-top: 1px solid transparent
+            }
+            &:last-child{
+                border-bottom: 1px solid transparent
+            }
+            .icon-show{
+                opacity: 1;
+            }
+        }
+    }
+}
+button[aria-haspopup=menu] {
+width: 8px*4;
+height: 8px*4;
+background-color: #171717;
+border-radius: 4px;
+border: 0px solid #535353;
+}
+
+.show-icon{
+    width: 8px*2.5;
+    height: 8px*2.5;
+    background-position: center;
+    &.profile{
+        background-size: 90%;
+        background-image: url('https://img.icons8.com/ios/100/FFFFFF/user-male-circle--v1.png');
+    }
+    &.email{
+        background-size: 70%;
+        background-image: url('https://img.icons8.com/?size=100&id=63598&format=png&color=FFFFFF');
+    }
+    &.phone{
+        background-size: 90%;
+        background-image: url('https://img.icons8.com/?size=100&id=9659&format=png&color=FFFFFF');
+    }
+    &.location{
+        background-size: 80%;
+        background-image: url('https://img.icons8.com/?size=100&id=3723&format=png&color=FFFFFF');
+    }
+}
+.coming-soon{
+    display: flex;
+    justify-content: end;
+    width: 100%;
+    opacity: 0.3;
+}
+.coming-soon-tag{
+    display: inline-block;
+    color: $green-default-dark;
+    font-size: 0.5rem;
+    font-weight: 700;
+    padding: 2px 4px;
+    //background-color: $green-accessible-light;
+    border: 1px solid $green-accessible-light;
+    border-radius: 4px;
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9), inset 1px 1px 2px rgba(0, 0, 0, 0.9);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+}
+.loader-wrap{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: -4px;
+    left: -8px;
+    width: calc(100vw );
+    height: calc(100vh );
+    font-size: 1rem;
+    margin: 8px;
+    padding: 8px*4;
+    background-color: $dark-3;
+    border-radius: $border-radius-1;
+    @include boxed;
+    @include boxShadow;
+    opacity: 0;
+    animation-name: fadeIn;
+    animation-duration: 0.2s;
+    animation-delay: 1s;
+    .loader{
+        height: 8px*3;
+        width: 8px*3;
+        margin-right: 8px;
+        //background-image: url('../assets/img/gifs/loading-green-loading.gif');
+        background-position: center;
+        background-size: auto 80%;
+        opacity: 0.5;
+    }
+    .loading-message{
+        color: $gray-default-dark;
+    }
+    &.lightMode{
+        top: 8px*0;
+        left: 8px*0;
+        width: 100vw;
+        height: 100dvh;
+        z-index: 100;
+        margin: 0;
+        background-color: $light-2;
+        border: 1px solid transparent;
+        .loading-message{
+            color: $gray4-default-dark;
+        }
+        
+
+    }
+}
+
+@media only screen and (max-width: 1230px) {
+    .loader-wrap{
+
+    left: $sidebar-width - 8px*16;
+    width: calc(100% - $sidebar-width + 8px*12);
+    }
+}
+@media only screen and (max-width: 520px) {
+    .loader-wrap{
+
+    left: 8px*2;
+    width: calc(100% -  8px*6);
+    height: calc(100% -  8px*16);
+    }
+    .button{
+        font-size: 0.9rem;
+    }
+}

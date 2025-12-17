@@ -119,14 +119,6 @@ const LoginModal = () => {
 
   return (
     <>
-    <DesktopLoginModal 
-      isOpen={showDesktopLogin} 
-      onClose={() => setShowDesktopLogin(false)} 
-      onLogin={(email) => {
-        setShowDesktopLogin(false);
-        performLogin(email);
-      }} 
-    />
     <div className="login-container">
       <div className={`logo ${loading ? 'loading' : ''}`}></div>
       <div className="modal island loginModal">
@@ -143,6 +135,15 @@ const LoginModal = () => {
           
         <div className="sign-in-buttons">
         {
+        showDesktopLogin ? 
+        <DesktopLoginModal 
+            isOpen={showDesktopLogin} 
+            onClose={() => setShowDesktopLogin(false)} 
+            onLogin={(email) => {
+              setShowDesktopLogin(false);
+              performLogin(email);
+            }} 
+        /> :
         loading? 
         <div className="">
           { googleSignInResult?.user?

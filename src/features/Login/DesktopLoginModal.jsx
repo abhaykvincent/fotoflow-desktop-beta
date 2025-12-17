@@ -13,15 +13,14 @@ const DesktopLoginModal = ({ isOpen, onClose, onLogin }) => {
   };
 
   return (
-    <>
-    <div className="modal loginModal emailPassword" style={{ display: 'flex' }}>
-      <div className="modal-header">
+    <div className="desktop-login-inline" style={{ width: '100%', textAlign: 'left' }}>
+      <div className="modal-header" style={{ marginBottom: '1rem' }}>
         <div className="modal-controls">
-        <div className="control close" onClick={onClose}></div>
+          <div className="control close" onClick={onClose}></div>
         </div>
-        Desktop Login
+        <span>Desktop Login</span>
       </div>
-      <div className="modal-body">
+      <div className="modal-body" style={{ padding: 0 }}>
         <div className="form-section">
           <div className="field">
               <label className="" htmlFor="desktop-email">Email Address</label>
@@ -31,22 +30,17 @@ const DesktopLoginModal = ({ isOpen, onClose, onLogin }) => {
                   name="email" 
                   value={email} 
                   type="email"
-                  placeholder="Enter email to simulate login..."
+                  placeholder="Enter email..."
                   autoFocus
                   onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
                   onChange={(e) => setEmail(e.target.value)} />
           </div>
       </div>
-        <div className="actions">
+        <div className="actions" style={{ marginTop: '1rem' }}>
           <div className='button' onClick={handleSubmit} >Login<div className="lock"></div></div>
         </div>
       </div>
-      <div className="logo">
-        
-      </div>
     </div>
-    <div className="modal-backdrop" onClick={onClose}></div>
-    </>
   );
 }
 

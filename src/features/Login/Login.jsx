@@ -12,6 +12,7 @@ import { Link } from 'react-router-dom';
 import { isAppleDevice } from '../../utils/generalUtils';
 import { createNotification } from '../../app/slices/notificationSlice';
 import { fetchLoginLocation } from '../../utils/locationUtils';
+import DesktopLoginModal from './DesktopLoginModal';
 
 const LoginModal = () => {
   const dispatch = useDispatch();
@@ -19,6 +20,7 @@ const LoginModal = () => {
   const [loading, setLoading] = React.useState(false);
   const defaultStudio = useSelector(selectUserStudio)
   const [googleSignInResult, setGoogleSignInResult] = useState({});
+  const [showDesktopLogin, setShowDesktopLogin] = useState(false);
   
   useEffect(()=>{
     
@@ -50,16 +52,10 @@ const LoginModal = () => {
     );
   };
 
-  const handleGoogleSignIn = async () => {
+  const performLogin = async (email) => {
     try {
       setLoading(true);
 
-      // const result = await signInWithPopup(auth, provider);
-      const email = window.prompt('Enter your email to login:');
-      if(!email){
-        setLoading(false);
-        return;
-      }
       const result = {
         user:{
           email,
@@ -111,6 +107,11 @@ const LoginModal = () => {
       setLoading(false);
     }
   };
+
+  const handleGoogleSignIn = () => {
+    setShowDesktopLogin(true);
+  };
+
   const openEmailPassordLogin = () => {
     dispatch(openModal('loginEmailPassword'))
   }
@@ -118,6 +119,14 @@ const LoginModal = () => {
 
   return (
     <>
+    <DesktopLoginModal 
+      isOpen={showDesktopLogin} 
+      onClose={() => setShowDesktopLogin(false)} 
+      onLogin={(email) => {
+        setShowDesktopLogin(false);
+        performLogin(email);
+      }} 
+    />
     <div className="login-container">
       <div className={`logo ${loading ? 'loading' : ''}`}></div>
       <div className="modal island loginModal">

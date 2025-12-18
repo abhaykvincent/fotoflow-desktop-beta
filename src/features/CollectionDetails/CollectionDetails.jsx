@@ -10,7 +10,7 @@ function CollectionDetails() {
     const navigate = useNavigate();
 
     // Mock Data based on reference
-    const projectName = "Design Love Language";
+    const projectName = "Jane John";
     const collectionName = collectionId ? collectionId.charAt(0).toUpperCase() + collectionId.slice(1).replace('-', ' ') : "Collection";
     
     // Mock Selected Folder

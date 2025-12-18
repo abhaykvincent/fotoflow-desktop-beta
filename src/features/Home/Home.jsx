@@ -9,7 +9,7 @@ function Home() {
 
     // Dummy Data to match reference
     const projects = Array(10).fill({
-        name: 'Design Love Language',
+        name: 'Jane & John',
         size: '4.6 GB',
         status: 'synced' // synced, syncing, offline
     }).map((p, i) => ({ ...p, id: i, size: i % 2 === 0 ? '4.6 GB' : '-' }));

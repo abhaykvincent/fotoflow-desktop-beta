@@ -19,7 +19,7 @@ function ProjectDetails() {
     ];
 
     // Mock Project Name lookup
-    const projectName = "Design Love Language"; // This would be dynamic
+    const projectName = "Jane n John"; // This would be dynamic
 
     // Mock Photos
     const photos = Array(12).fill({
@@ -78,6 +78,7 @@ function ProjectDetails() {
 
             <div className="project-content">
                 <div className="section-header">{subFolders.length} Folders</div>
+                
                 <div className={`folders-section ${viewMode}`}>
                     {subFolders.map((folder) => (
                         <div key={folder.id} className="folder-card" onClick={() => handleFolderClick(folder.name)}>

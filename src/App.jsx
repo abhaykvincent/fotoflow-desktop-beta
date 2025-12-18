@@ -22,7 +22,8 @@ import './App.scss';
 import NotFound from './components/NotFound/NotFound'
 import { isPublicPage } from './utils/publicPages';
 import Home from './features/Home/Home';
-
+import Selected from './features/Selected/Selected';
+import MainLayout from './components/Layout/MainLayout';
 
 
 // APP
@@ -56,8 +57,12 @@ export default function App() {
         <Route element={<AuthWrapper isAuthenticated={isAuthenticated} />}>
           <Route path="/" element={<Navigate to={`/${defaultStudio?.domain}/home`} replace />} />
 
-          <Route path="/:studioName" element={<Navigate to={`/${defaultStudio?.domain}/home`} replace />} />
-          <Route path="/:studioName/home" element={<Home />} />
+          {/* Studio Layout Routes */}
+          <Route path="/:studioName" element={<MainLayout />}>
+              <Route index element={<Navigate to="home" replace />} />
+              <Route path="home" element={<Home />} />
+              <Route path="selected" element={<Selected />} />
+          </Route>
           
         </Route>
 

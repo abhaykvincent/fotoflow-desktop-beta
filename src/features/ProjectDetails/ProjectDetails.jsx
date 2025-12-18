@@ -52,10 +52,9 @@ function ProjectDetails() {
                         onBack={handleBack} 
                         onForward={() => window.history.forward()} 
                     />
-                    <div className="breadcrumb">
-                        <h1>Projects</h1>
-                        <span className="separator">/</span>
-                        <span className="project-title">{projectName}</span>
+                    <div className="breadcrumb vertical">
+                        <span className="project-name">Projects</span>
+                        <h1 className="collection-name">{projectName}</h1>
                     </div>
                 </HeaderLeft>
                 

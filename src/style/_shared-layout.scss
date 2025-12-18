@@ -10,6 +10,8 @@
     top: 0;
     background-color: $bg-color;
     z-index: 10;
+    width: 100%;
+    box-sizing: border-box;
 
     .header-left {
         display: flex;
@@ -22,17 +24,30 @@
             .nav-btn {
                 background: none;
                 border: none;
-                font-size: 1.2rem;
                 color: $gray-default-light;
                 cursor: pointer;
                 padding: 0;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                transition: background-color 0.2s;
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                transition: all 0.2s;
                 
-                &:hover { 
+                &:hover:not(:disabled) { 
                     color: $dark-0;
+                    background-color: rgba(0,0,0,0.05);
+                }
+
+                &:disabled {
+                    opacity: 0.3;
+                    cursor: default;
+                }
+
+                svg {
+                    width: 20px;
+                    height: 20px;
                 }
             }
         }
@@ -42,6 +57,42 @@
             font-weight: 700;
             margin: 0;
             color: $dark-0;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            .separator {
+                color: $gray-default-light;
+                font-size: 1.2rem;
+            }
+
+            .project-title {
+                font-size: 1.5rem;
+                font-weight: 400;
+                color: $gray-default-light;
+            }
+
+            // For CollectionDetails style breadcrumb
+            &.vertical {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+                
+                .project-name {
+                    font-size: 0.8rem;
+                    color: $gray-default-light;
+                }
+
+                .collection-name {
+                    font-size: 1.4rem;
+                    font-weight: 700;
+                    color: $dark-0;
+                    line-height: 1.2;
+                }
+            }
         }
     }
 
@@ -66,6 +117,7 @@
                 align-items: center;
                 justify-content: center;
                 color: $gray-default-light;
+                transition: all 0.2s;
 
                 &.active {
                     background-color: #FFFFFF;
@@ -87,11 +139,18 @@
             border-radius: 8px;
             padding: 8px 12px;
             width: 240px;
+            transition: box-shadow 0.2s;
+
+            &:focus-within {
+                box-shadow: 0 0 0 2px rgba($blue-default-light, 0.2);
+            }
 
             .search-icon {
                 color: $gray-default-light;
                 font-size: 0.9rem;
                 margin-right: 8px;
+                display: flex;
+                align-items: center;
             }
 
             input {
@@ -105,6 +164,24 @@
                 &::placeholder {
                     color: $gray-default-light;
                 }
+            }
+        }
+
+        .search-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: $dark-0;
+            padding: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+
+            &:hover {
+                background-color: rgba(0,0,0,0.05);
             }
         }
     }

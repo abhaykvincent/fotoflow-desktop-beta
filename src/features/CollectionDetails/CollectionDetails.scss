@@ -27,44 +27,6 @@ $border-color: #E0E0E0;
     .main-header {
         @include main-header($bg-main, 16px 32px);
         border-bottom: 1px solid $border-color;
-
-        .header-left {
-            // Overrides/Additions
-            .breadcrumb {
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                
-                .project-name {
-                    font-size: 0.8rem;
-                    color: $text-secondary;
-                    margin-bottom: 2px;
-                }
-
-                .collection-name {
-                    font-size: 1.4rem;
-                    font-weight: 700;
-                    color: $text-primary;
-                    line-height: 1.2;
-                }
-            }
-        }
-
-        .header-right {
-            // CollectionDetails has a search button, not the full bar from mixin
-            .search-btn {
-                background: none;
-                border: none;
-                font-size: 1.2rem;
-                cursor: pointer;
-                color: $text-primary;
-                padding: 8px;
-                border-radius: 50%;
-                &:hover {
-                    background-color: rgba(0,0,0,0.05);
-                }
-            }
-        }
     }
 
     .collection-content {

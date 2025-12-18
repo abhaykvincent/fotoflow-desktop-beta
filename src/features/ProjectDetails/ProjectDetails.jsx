@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import MainHeader, { 
+    HeaderLeft, 
+    HeaderRight, 
+    NavigationControls, 
+    ViewControls, 
+    SearchBar 
+} from '../../components/MainHeader/MainHeader';
 import './ProjectDetails.scss';
 
 function ProjectDetails() {
@@ -39,42 +46,28 @@ function ProjectDetails() {
 
     return (
         <main className="project-details-container">
-            <header className="main-header">
-                <div className="header-left">
-                    <div className="navigation-controls">
-                        <button className="nav-btn" onClick={handleBack}>
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M15 18l-6-6 6-6" />
-                            </svg>
-                        </button>
-                    </div>
+            <MainHeader>
+                <HeaderLeft>
+                    <NavigationControls 
+                        onBack={handleBack} 
+                        onForward={() => window.history.forward()} 
+                    />
                     <div className="breadcrumb">
                         <h1>Projects</h1>
                         <span className="separator">/</span>
                         <span className="project-title">{projectName}</span>
                     </div>
-                </div>
+                </HeaderLeft>
                 
-                <div className="header-right">
-                    <div className="view-controls">
-                        <button className={`view-btn ${viewMode === 'grid' ? 'active' : ''}`} onClick={() => setViewMode('grid')}>
-                            <span className="icon-grid">⊞</span>
-                        </button>
-                        <button className={`view-btn ${viewMode === 'list' ? 'active' : ''}`} onClick={() => setViewMode('list')}>
-                            <span className="icon-list">≣</span>
-                        </button>
-                    </div>
-                    <div className="search-bar">
-                        <span className="search-icon">🔍</span>
-                        <input 
-                            type="text" 
-                            placeholder="Search in project" 
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                        />
-                    </div>
-                </div>
-            </header>
+                <HeaderRight>
+                    <ViewControls viewMode={viewMode} setViewMode={setViewMode} />
+                    <SearchBar 
+                        value={searchQuery} 
+                        onChange={setSearchQuery} 
+                        placeholder="Search in project" 
+                    />
+                </HeaderRight>
+            </MainHeader>
 
             <div className="project-content">
                 <div className="section-header">{subFolders.length} Folders</div>

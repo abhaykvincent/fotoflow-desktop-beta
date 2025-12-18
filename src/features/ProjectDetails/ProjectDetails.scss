@@ -26,33 +26,6 @@ $green-success: $green-default-light;
 
     .main-header {
         @include main-header($bg-main);
-
-        // Specific to ProjectDetails
-        .header-left {
-            .breadcrumb {
-                display: flex;
-                align-items: center;
-                gap: 8px;
-
-                h1 {
-                    font-size: 1.5rem;
-                    font-weight: 700;
-                    margin: 0;
-                    color: $text-primary;
-                }
-
-                .separator {
-                    color: $text-secondary;
-                    font-size: 1.2rem;
-                }
-
-                .project-title {
-                    font-size: 1.5rem;
-                    font-weight: 400;
-                    color: $text-secondary;
-                }
-            }
-        }
     }
 
     .project-content {

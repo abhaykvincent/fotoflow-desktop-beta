@@ -125,27 +125,12 @@ $light-3:#FFFFFF;
 
 // Dimentions
 $header-height: 8px*7.5;
-$sidebar-width: 8px*24;
+$sidebar-width: 8px*16;
 
 //Spacing
 $spacing-unit : 8px;
 
 
 
-@media only screen and (max-width: 1080px) {
-  $sidebar-width: 8px*4;
-}
-@media only screen and (max-width: 768px) {
-  $sidebar-width: 8px*4;
-}
-
 $border-radius-1: 8px*1;
 
-
-// UI
-@mixin boxed{
-    border: 1px solid $dark-1;
-  }
-@mixin boxShadow{
-    box-shadow:  -1px 1px 6px rgba(0, 0, 0, 0.2);
-  }

@@ -1,4 +1,5 @@
 @import '../../style/variables';
+@import '../../style/shared-layout';
 
 // Colors based on the reference image
 $bg-main: $light-3;    // White for main content
@@ -18,144 +19,23 @@ $green-success: $green-default-light;
     height: 100%;
 
     .main-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 20px 32px;
-        position: sticky;
-        top: 0;
-        background-color: $bg-main;
-        z-index: 10;
-        // border-bottom: 1px solid rgba(0,0,0,0.05); // Optional, reference doesn't clearly show a line
-
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-
-            .navigation-controls {
-                display: flex;
-                gap: 8px;
-                .nav-btn {
-                    background: none;
-                    border: none;
-                    font-size: 1.2rem;
-                    color: $text-secondary;
-                    cursor: pointer;
-                    padding: 0;
-                    &:hover { color: $text-primary; }
-                }
-            }
-
-            h1 {
-                font-size: 1.5rem;
-                font-weight: 700;
-                margin: 0;
-                color: $text-primary;
-            }
-        }
-
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-
-            .view-controls {
-                display: flex;
-                background-color: $gray6-default-light;
-                border-radius: 8px;
-                padding: 2px;
-                
-                .view-btn {
-                    background: none;
-                    border: none;
-                    padding: 6px 10px;
-                    border-radius: 6px;
-                    cursor: pointer;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    color: $text-secondary;
-
-                    &.active {
-                        background-color: #FFFFFF;
-                        color: $text-primary;
-                        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-                    }
-
-                    .icon-grid, .icon-list {
-                        font-size: 1.2rem;
-                        line-height: 1;
-                    }
-                }
-            }
-
-            .search-bar {
-                display: flex;
-                align-items: center;
-                background-color: $gray6-default-light; // Light gray background
-                border-radius: 8px;
-                padding: 8px 12px;
-                width: 240px;
-
-                .search-icon {
-                    color: $text-secondary;
-                    font-size: 0.9rem;
-                    margin-right: 8px;
-                }
-
-                input {
-                    background: none;
-                    border: none;
-                    outline: none;
-                    font-size: 0.9rem;
-                    width: 100%;
-                    font-family: inherit;
-                    color: $text-primary;
-                    &::placeholder {
-                        color: $text-secondary;
-                    }
-                }
-            }
-        }
+        @include main-header($bg-main);
     }
 
     .folders-section {
         padding: 16px 32px;
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-        gap: 32px 24px; // Row gap, Column gap
+        @include folders-section-grid;
 
         .project-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            cursor: pointer;
-            transition: transform 0.2s;
+            @include folder-card-base;
 
-            &:hover {
-                // transform: translateY(-2px);
-                .folder-icon svg {
-                    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
-                }
-            }
-
-            .folder-icon {
-                margin-bottom: 12px;
-                svg {
-                    width: 100px; // Adjust size
-                    height: auto;
-                    transition: filter 0.2s;
-                    
-                    .folder-light { fill: $folder-blue-light; }
-                    .folder-dark { fill: $folder-blue-dark; }
-                }
+            // Specifics for Home project card
+            .folder-icon svg {
+                .folder-light { fill: $folder-blue-light; }
+                .folder-dark { fill: $folder-blue-dark; }
             }
 
             .project-info {
-                text-align: center;
-                width: 100%;
-
                 .project-name {
                     font-size: 0.95rem;
                     font-weight: 600;

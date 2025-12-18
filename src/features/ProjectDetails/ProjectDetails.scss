@@ -1,4 +1,5 @@
 @import '../../style/variables';
+@import '../../style/shared-layout';
 
 // Colors - Reusing from Home for consistency
 $bg-main: $light-3;
@@ -24,45 +25,10 @@ $green-success: $green-default-light;
     }
 
     .main-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 20px 32px;
-        position: sticky;
-        top: 0;
-        background-color: $bg-main;
-        z-index: 10;
+        @include main-header($bg-main);
 
+        // Specific to ProjectDetails
         .header-left {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-
-            .navigation-controls {
-                display: flex;
-                gap: 8px;
-                .nav-btn {
-                    background: none;
-                    border: none;
-                    font-size: 1.2rem;
-                    color: $text-secondary;
-                    cursor: pointer;
-                    padding: 0;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    width: 32px;
-                    height: 32px;
-                    border-radius: 50%;
-                    transition: background-color 0.2s;
-
-                    &:hover { 
-                        color: $text-primary;
-                        background-color: rgba(0,0,0,0.05);
-                    }
-                }
-            }
-
             .breadcrumb {
                 display: flex;
                 align-items: center;
@@ -82,67 +48,8 @@ $green-success: $green-default-light;
 
                 .project-title {
                     font-size: 1.5rem;
-                    font-weight: 400; // Lighter weight for specific project name
+                    font-weight: 400;
                     color: $text-secondary;
-                }
-            }
-        }
-
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-
-            .view-controls {
-                display: flex;
-                background-color: $gray6-default-light;
-                border-radius: 8px;
-                padding: 2px;
-                
-                .view-btn {
-                    background: none;
-                    border: none;
-                    padding: 6px 10px;
-                    border-radius: 6px;
-                    cursor: pointer;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    color: $text-secondary;
-
-                    &.active {
-                        background-color: #FFFFFF;
-                        color: $text-primary;
-                        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-                    }
-                }
-            }
-
-            .search-bar {
-                display: flex;
-                align-items: center;
-                background-color: $gray6-default-light;
-                border-radius: 8px;
-                padding: 8px 12px;
-                width: 240px;
-
-                .search-icon {
-                    color: $text-secondary;
-                    font-size: 0.9rem;
-                    margin-right: 8px;
-                }
-
-                input {
-                    background: none;
-                    border: none;
-                    outline: none;
-                    font-size: 0.9rem;
-                    width: 100%;
-                    font-family: inherit;
-                    color: $text-primary;
-                    &::placeholder {
-                        color: $text-secondary;
-                    }
                 }
             }
         }
@@ -160,37 +67,22 @@ $green-success: $green-default-light;
         }
         
         .folders-section {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 32px 24px;
+            @include folders-section-grid;
             margin-bottom: 48px;
 
             .folder-card {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                cursor: pointer;
-                transition: transform 0.2s;
+                @include folder-card-base;
 
-                &:hover {
-                    .folder-icon svg {
-                        filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
-                    }
-                }
-
+                // Specific icon colors/size
                 .folder-icon {
-                    margin-bottom: 12px;
                     svg {
                         width: 90px;
-                        height: auto;
                         .folder-body { fill: $folder-blue-dark; }
                         .folder-tab { fill: $folder-blue-light; }
                     }
                 }
 
                 .folder-info {
-                    text-align: center;
-                    
                     .folder-name {
                         font-size: 0.95rem;
                         font-weight: 600;
@@ -208,40 +100,10 @@ $green-success: $green-default-light;
 
         .photos-section {
             .photos-grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-                gap: 24px;
+                @include photos-section-grid;
                 
                 .photo-card {
-                    display: flex;
-                    flex-direction: column;
-                    
-                    .image-container {
-                        width: 100%;
-                        aspect-ratio: 3/2;
-                        background-color: #eee;
-                        border-radius: 6px;
-                        overflow: hidden;
-                        margin-bottom: 8px;
-                        cursor: pointer;
-                        
-                        img {
-                            width: 100%;
-                            height: 100%;
-                            object-fit: cover;
-                            transition: transform 0.2s;
-                            
-                            &:hover {
-                                transform: scale(1.02);
-                            }
-                        }
-                    }
-
-                    .photo-name {
-                        font-size: 0.85rem;
-                        color: $text-primary;
-                        text-align: center;
-                    }
+                    @include photo-card-base;
                 }
             }
         }

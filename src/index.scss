@@ -18,3 +18,18 @@ code {
 .ScreenController{
   border-radius: 0px 8px 8px 0;
 }
+
+// Global Fonts
+@font-face {
+  font-family: 'Product Sans';
+  src: url('./assets/fonts/Product Sans Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Product Sans';
+  src: url('./assets/fonts/Product Sans Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}

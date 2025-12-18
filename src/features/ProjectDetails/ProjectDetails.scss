@@ -150,11 +150,20 @@ $green-success: $green-default-light;
 
     .project-content {
         padding: 16px 32px;
+
+        .section-header {
+            font-size: 0.9rem;
+            color: $text-secondary;
+            margin-bottom: 24px;
+            font-weight: 500;
+            margin-top: 16px;
+        }
         
         .sub-folders-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
             gap: 32px 24px;
+            margin-bottom: 48px;
 
             .folder-card {
                 display: flex;
@@ -192,6 +201,46 @@ $green-success: $green-default-light;
                     .item-count {
                         font-size: 0.8rem;
                         color: $text-secondary;
+                    }
+                }
+            }
+        }
+
+        .photos-section {
+            .photos-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 24px;
+                
+                .photo-card {
+                    display: flex;
+                    flex-direction: column;
+                    
+                    .image-container {
+                        width: 100%;
+                        aspect-ratio: 3/2;
+                        background-color: #eee;
+                        border-radius: 6px;
+                        overflow: hidden;
+                        margin-bottom: 8px;
+                        cursor: pointer;
+                        
+                        img {
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                            transition: transform 0.2s;
+                            
+                            &:hover {
+                                transform: scale(1.02);
+                            }
+                        }
+                    }
+
+                    .photo-name {
+                        font-size: 0.85rem;
+                        color: $text-primary;
+                        text-align: center;
                     }
                 }
             }

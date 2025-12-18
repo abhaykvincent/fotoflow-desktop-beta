@@ -12,14 +12,20 @@ function ProjectDetails() {
     // In a real app, this would come from an API/Redux based on projectId
     const subFolders = [
         { id: 'all', name: 'All Photos', count: 1240 },
-        { id: 'selected', name: 'Selected', count: 85 },
-        { id: 'edited', name: 'Edited', count: 42 },
-        { id: 'delivered', name: 'Delivered', count: 0 },
-        { id: 'trash', name: 'Trash', count: 12 },
+        { id: 'save-the-date', name: 'Save the date', count: 85 },
+        { id: 'engagement', name: 'Engagement', count: 42 },
+        { id: 'wedding-day', name: 'Wedding day', count: 0 },
+        { id: 'reception', name: 'Reception', count: 12 },
     ];
 
     // Mock Project Name lookup
     const projectName = "Design Love Language"; // This would be dynamic
+
+    // Mock Photos
+    const photos = Array(12).fill({
+        name: 'IMG_09321.jpg',
+        url: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'
+    }).map((p, i) => ({ ...p, id: i }));
 
     const handleBack = () => {
         navigate(-1);
@@ -71,6 +77,7 @@ function ProjectDetails() {
             </header>
 
             <div className="project-content">
+                <div className="section-header">{subFolders.length} Folders</div>
                 <div className={`sub-folders-grid ${viewMode}`}>
                     {subFolders.map((folder) => (
                         <div key={folder.id} className="folder-card" onClick={() => handleFolderClick(folder.name)}>
@@ -87,6 +94,20 @@ function ProjectDetails() {
                             </div>
                         </div>
                     ))}
+                </div>
+
+                <div className="section-header">All assets</div>
+                <div className="photos-section">
+                    <div className="photos-grid">
+                        {photos.map((photo) => (
+                            <div key={photo.id} className="photo-card">
+                                <div className="image-container">
+                                    <img src={photo.url} alt={photo.name} loading="lazy" />
+                                </div>
+                                <span className="photo-name">{photo.name}</span>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
         </main>

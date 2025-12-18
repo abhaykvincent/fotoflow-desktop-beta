@@ -1,18 +1,20 @@
 @import './variables';
 
 // Common Main Header Mixin
-@mixin main-header($bg-color: $light-3, $padding: 20px 32px) {
+@mixin main-header($bg-color: $light-3, $padding: 20px 20px) {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: $padding;
     position: sticky;
+    height: 8px*8;
     top: 0;
     background-color: $bg-color;
     z-index: 10;
     width: 100%;
     box-sizing: border-box;
-
+    border-bottom: 1px solid $gray5-default-light;
+    box-shadow: 0px 0px 2px 0px rgba(0, 0, 0, 0.1);
     .header-left {
         display: flex;
         align-items: center;
@@ -138,7 +140,7 @@
             background-color: $gray6-default-light;
             border-radius: 8px;
             padding: 8px 12px;
-            width: 240px;
+            width: 8px*16;
             transition: box-shadow 0.2s;
 
             &:focus-within {

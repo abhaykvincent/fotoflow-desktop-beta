@@ -9,7 +9,8 @@ module.exports = {
   target: 'electron-renderer',
   output: {
     path: path.resolve(__dirname, 'dist'),
-    filename: 'renderer.js'
+    filename: 'renderer.js',
+    publicPath: '/'
   },
   devServer: {
     static: {

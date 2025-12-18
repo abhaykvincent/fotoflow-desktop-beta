@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Home.scss';
 
 function Home() {
+    const navigate = useNavigate();
     const [viewMode, setViewMode] = useState('grid');
     const [searchQuery, setSearchQuery] = useState('');
 
@@ -11,6 +13,12 @@ function Home() {
         size: '4.6 GB',
         status: 'synced' // synced, syncing, offline
     }).map((p, i) => ({ ...p, id: i, size: i % 2 === 0 ? '4.6 GB' : '-' }));
+
+    const handleProjectClick = (projectId) => {
+        // Navigate to sibling route 'project/:projectId'
+        // Since we are at /:studioName/home, we go up one level then to project
+        navigate(`../project/${projectId}`);
+    };
 
     return (
         <main className="home-container">
@@ -46,7 +54,7 @@ function Home() {
 
             <div className={`projects-grid ${viewMode}`}>
                 {projects.map((project) => (
-                    <div key={project.id} className="project-card">
+                    <div key={project.id} className="project-card" onClick={() => handleProjectClick(project.id)}>
                         <div className="folder-icon">
                             {/* Inline SVG for the blue folder to match reference precisely */}
                             <svg width="80" height="70" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">

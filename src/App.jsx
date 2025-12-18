@@ -23,6 +23,8 @@ import NotFound from './components/NotFound/NotFound'
 import { isPublicPage } from './utils/publicPages';
 import Home from './features/Home/Home';
 import Selected from './features/Selected/Selected';
+import ProjectDetails from './features/ProjectDetails/ProjectDetails';
+import CollectionDetails from './features/CollectionDetails/CollectionDetails';
 import MainLayout from './components/Layout/MainLayout';
 
 
@@ -61,6 +63,8 @@ export default function App() {
           <Route path="/:studioName" element={<MainLayout />}>
               <Route index element={<Navigate to="home" replace />} />
               <Route path="home" element={<Home />} />
+              <Route path="project/:projectId" element={<ProjectDetails />} />
+              <Route path="project/:projectId/collection/:collectionId" element={<CollectionDetails />} />
               <Route path="selected" element={<Selected />} />
           </Route>
           

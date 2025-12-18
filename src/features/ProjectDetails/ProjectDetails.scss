@@ -1,0 +1,249 @@
+@import '../../style/variables';
+
+// Colors - Reusing from Home for consistency
+$bg-main: $light-3;
+$text-primary: $dark-0;
+$text-secondary: $gray-default-light;
+$folder-blue-light: $cyan-default-dark;
+$folder-blue-dark: $cyan-default-light;
+$green-success: $green-default-light;
+
+.project-details-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: $bg-main;
+    overflow-y: auto;
+    padding: 0;
+    height: 100%;
+
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .main-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 32px;
+        position: sticky;
+        top: 0;
+        background-color: $bg-main;
+        z-index: 10;
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+
+            .navigation-controls {
+                display: flex;
+                gap: 8px;
+                .nav-btn {
+                    background: none;
+                    border: none;
+                    font-size: 1.2rem;
+                    color: $text-secondary;
+                    cursor: pointer;
+                    padding: 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 50%;
+                    transition: background-color 0.2s;
+
+                    &:hover { 
+                        color: $text-primary;
+                        background-color: rgba(0,0,0,0.05);
+                    }
+                }
+            }
+
+            .breadcrumb {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                h1 {
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                    margin: 0;
+                    color: $text-primary;
+                }
+
+                .separator {
+                    color: $text-secondary;
+                    font-size: 1.2rem;
+                }
+
+                .project-title {
+                    font-size: 1.5rem;
+                    font-weight: 400; // Lighter weight for specific project name
+                    color: $text-secondary;
+                }
+            }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+
+            .view-controls {
+                display: flex;
+                background-color: $gray6-default-light;
+                border-radius: 8px;
+                padding: 2px;
+                
+                .view-btn {
+                    background: none;
+                    border: none;
+                    padding: 6px 10px;
+                    border-radius: 6px;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: $text-secondary;
+
+                    &.active {
+                        background-color: #FFFFFF;
+                        color: $text-primary;
+                        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+                    }
+                }
+            }
+
+            .search-bar {
+                display: flex;
+                align-items: center;
+                background-color: $gray6-default-light;
+                border-radius: 8px;
+                padding: 8px 12px;
+                width: 240px;
+
+                .search-icon {
+                    color: $text-secondary;
+                    font-size: 0.9rem;
+                    margin-right: 8px;
+                }
+
+                input {
+                    background: none;
+                    border: none;
+                    outline: none;
+                    font-size: 0.9rem;
+                    width: 100%;
+                    font-family: inherit;
+                    color: $text-primary;
+                    &::placeholder {
+                        color: $text-secondary;
+                    }
+                }
+            }
+        }
+    }
+
+    .project-content {
+        padding: 16px 32px;
+
+        .section-header {
+            font-size: 0.9rem;
+            color: $text-secondary;
+            margin-bottom: 24px;
+            font-weight: 500;
+            margin-top: 16px;
+        }
+        
+        .sub-folders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 32px 24px;
+            margin-bottom: 48px;
+
+            .folder-card {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                cursor: pointer;
+                transition: transform 0.2s;
+
+                &:hover {
+                    .folder-icon svg {
+                        filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+                    }
+                }
+
+                .folder-icon {
+                    margin-bottom: 12px;
+                    svg {
+                        width: 90px;
+                        height: auto;
+                        .folder-body { fill: $folder-blue-dark; }
+                        .folder-tab { fill: $folder-blue-light; }
+                    }
+                }
+
+                .folder-info {
+                    text-align: center;
+                    
+                    .folder-name {
+                        font-size: 0.95rem;
+                        font-weight: 600;
+                        color: $text-primary;
+                        margin-bottom: 4px;
+                    }
+                    
+                    .item-count {
+                        font-size: 0.8rem;
+                        color: $text-secondary;
+                    }
+                }
+            }
+        }
+
+        .photos-section {
+            .photos-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 24px;
+                
+                .photo-card {
+                    display: flex;
+                    flex-direction: column;
+                    
+                    .image-container {
+                        width: 100%;
+                        aspect-ratio: 3/2;
+                        background-color: #eee;
+                        border-radius: 6px;
+                        overflow: hidden;
+                        margin-bottom: 8px;
+                        cursor: pointer;
+                        
+                        img {
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                            transition: transform 0.2s;
+                            
+                            &:hover {
+                                transform: scale(1.02);
+                            }
+                        }
+                    }
+
+                    .photo-name {
+                        font-size: 0.85rem;
+                        color: $text-primary;
+                        text-align: center;
+                    }
+                }
+            }
+        }
+    }
+}

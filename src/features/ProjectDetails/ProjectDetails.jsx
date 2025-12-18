@@ -78,7 +78,7 @@ function ProjectDetails() {
 
             <div className="project-content">
                 <div className="section-header">{subFolders.length} Folders</div>
-                <div className={`sub-folders-grid ${viewMode}`}>
+                <div className={`folders-section ${viewMode}`}>
                     {subFolders.map((folder) => (
                         <div key={folder.id} className="folder-card" onClick={() => handleFolderClick(folder.name)}>
                             <div className="folder-icon">

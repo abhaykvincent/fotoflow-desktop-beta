@@ -120,11 +120,11 @@ $green-success: $green-default-light;
         }
     }
 
-    .projects-grid {
+    .folders-section {
         padding: 16px 32px;
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-        gap: 40px 24px; // Row gap, Column gap
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 32px 24px; // Row gap, Column gap
 
         .project-card {
             display: flex;

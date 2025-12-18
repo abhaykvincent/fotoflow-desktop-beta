@@ -52,7 +52,7 @@ function Home() {
                 </div>
             </header>
 
-            <div className={`projects-grid ${viewMode}`}>
+            <div className={`folders-section ${viewMode}`}>
                 {projects.map((project) => (
                     <div key={project.id} className="project-card" onClick={() => handleProjectClick(project.id)}>
                         <div className="folder-icon">

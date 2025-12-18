@@ -159,7 +159,7 @@ $green-success: $green-default-light;
             margin-top: 16px;
         }
         
-        .sub-folders-grid {
+        .folders-section {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
             gap: 32px 24px;

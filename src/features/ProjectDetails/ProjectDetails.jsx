@@ -25,6 +25,12 @@ function ProjectDetails() {
         navigate(-1);
     };
 
+    const handleFolderClick = (folderName) => {
+        // Construct a URL-friendly collection ID from the folder name
+        const collectionId = folderName.toLowerCase().replace(/\s+/g, '-');
+        navigate(`collection/${collectionId}`);
+    };
+
     return (
         <main className="project-details-container">
             <header className="main-header">
@@ -67,7 +73,7 @@ function ProjectDetails() {
             <div className="project-content">
                 <div className={`sub-folders-grid ${viewMode}`}>
                     {subFolders.map((folder) => (
-                        <div key={folder.id} className="folder-card" onClick={() => console.log(`Clicked ${folder.name}`)}>
+                        <div key={folder.id} className="folder-card" onClick={() => handleFolderClick(folder.name)}>
                             <div className="folder-icon">
                                 {/* Similar folder icon but maybe slightly different style to indicate sub-folder */}
                                 <svg width="90" height="72" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">

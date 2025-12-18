@@ -1,4 +1,5 @@
 @import '../../style/variables';
+@import '../../style/shared-layout';
 
 // Colors - Reusing from Home/ProjectDetails for consistency
 $bg-main: $light-3;
@@ -24,80 +25,8 @@ $border-color: #E0E0E0;
     }
 
     .main-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 16px 32px;
-        position: sticky;
-        top: 0;
-        background-color: $bg-main;
-        z-index: 10;
+        @include main-header($bg-main, 16px 32px);
         border-bottom: 1px solid $border-color;
-
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-
-            .navigation-controls {
-                display: flex;
-                gap: 8px;
-                .nav-btn {
-                    background: none;
-                    border: none;
-                    font-size: 1.2rem;
-                    color: $text-secondary;
-                    cursor: pointer;
-                    padding: 0;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    width: 32px;
-                    height: 32px;
-                    border-radius: 50%;
-                    transition: background-color 0.2s;
-
-                    &:hover { 
-                        color: $text-primary;
-                        background-color: rgba(0,0,0,0.05);
-                    }
-                }
-            }
-
-            .breadcrumb {
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                
-                .project-name {
-                    font-size: 0.8rem;
-                    color: $text-secondary;
-                    margin-bottom: 2px;
-                }
-
-                .collection-name {
-                    font-size: 1.4rem;
-                    font-weight: 700;
-                    color: $text-primary;
-                    line-height: 1.2;
-                }
-            }
-        }
-
-        .header-right {
-            .search-btn {
-                background: none;
-                border: none;
-                font-size: 1.2rem;
-                cursor: pointer;
-                color: $text-primary;
-                padding: 8px;
-                border-radius: 50%;
-                &:hover {
-                    background-color: rgba(0,0,0,0.05);
-                }
-            }
-        }
     }
 
     .collection-content {
@@ -112,20 +41,17 @@ $border-color: #E0E0E0;
 
         .folders-section {
             margin-bottom: 40px;
+            @include folders-section-grid;
             
             .folder-card {
-                display: inline-flex;
-                flex-direction: column;
-                align-items: flex-start; // Align text to start
-                cursor: pointer;
-                width: 120px;
+                @include folder-card-base;
 
                 .folder-icon {
                     margin-bottom: 8px;
                     svg {
                         width: 100px;
                         height: auto;
-                        .folder-body { fill: $folder-blue-light; } // Using lighter blue for this specific folder as per ref
+                        .folder-body { fill: $folder-blue-light; }
                         .folder-tab { fill: darken($folder-blue-light, 10%); } 
                     }
                 }
@@ -151,40 +77,10 @@ $border-color: #E0E0E0;
 
         .photos-section {
             .photos-grid {
-                display: grid;
-                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-                gap: 24px;
+                @include photos-section-grid;
                 
                 .photo-card {
-                    display: flex;
-                    flex-direction: column;
-                    
-                    .image-container {
-                        width: 100%;
-                        aspect-ratio: 3/2;
-                        background-color: #eee;
-                        border-radius: 6px;
-                        overflow: hidden;
-                        margin-bottom: 8px;
-                        cursor: pointer;
-                        
-                        img {
-                            width: 100%;
-                            height: 100%;
-                            object-fit: cover;
-                            transition: transform 0.2s;
-                            
-                            &:hover {
-                                transform: scale(1.02);
-                            }
-                        }
-                    }
-
-                    .photo-name {
-                        font-size: 0.85rem;
-                        color: $text-primary;
-                        text-align: center;
-                    }
+                    @include photo-card-base;
                 }
             }
         }

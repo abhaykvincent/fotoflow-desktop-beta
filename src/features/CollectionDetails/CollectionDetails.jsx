@@ -1,5 +1,10 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import MainHeader, { 
+    HeaderLeft, 
+    HeaderRight, 
+    NavigationControls 
+} from '../../components/MainHeader/MainHeader';
 import './CollectionDetails.scss';
 
 // Import placeholder images if needed, or use a service. 
@@ -10,7 +15,7 @@ function CollectionDetails() {
     const navigate = useNavigate();
 
     // Mock Data based on reference
-    const projectName = "Design Love Language";
+    const projectName = "Jane John";
     const collectionName = collectionId ? collectionId.charAt(0).toUpperCase() + collectionId.slice(1).replace('-', ' ') : "Collection";
     
     // Mock Selected Folder
@@ -32,32 +37,24 @@ function CollectionDetails() {
 
     return (
         <main className="collection-details-container">
-            <header className="main-header">
-                <div className="header-left">
-                    <div className="navigation-controls">
-                        <button className="nav-btn" onClick={handleBack}>
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M15 18l-6-6 6-6" />
-                            </svg>
-                        </button>
-                        <button className="nav-btn" style={{ transform: 'rotate(180deg)' }}>
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M15 18l-6-6 6-6" />
-                            </svg>
-                        </button>
-                    </div>
-                    <div className="breadcrumb">
+            <MainHeader>
+                <HeaderLeft>
+                    <NavigationControls 
+                        onBack={handleBack} 
+                        onForward={() => window.history.forward()} 
+                    />
+                    <div className="breadcrumb vertical">
                         <span className="project-name">{projectName}</span>
                         <h1 className="collection-name">{collectionName}</h1>
                     </div>
-                </div>
+                </HeaderLeft>
                 
-                <div className="header-right">
+                <HeaderRight>
                     <button className="search-btn">
                         <span role="img" aria-label="search">🔍</span>
                     </button>
-                </div>
-            </header>
+                </HeaderRight>
+            </MainHeader>
 
             <div className="collection-content">
                 {/* Folders Section */}

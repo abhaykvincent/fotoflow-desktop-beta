@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import MainHeader, { 
+    HeaderLeft, 
+    HeaderRight, 
+    NavigationControls, 
+    ViewControls, 
+    SearchBar 
+} from '../../components/MainHeader/MainHeader';
 import './Home.scss';
 
 function Home() {
@@ -9,7 +16,7 @@ function Home() {
 
     // Dummy Data to match reference
     const projects = Array(10).fill({
-        name: 'Design Love Language',
+        name: 'Jane & John',
         size: '4.6 GB',
         status: 'synced' // synced, syncing, offline
     }).map((p, i) => ({ ...p, id: i, size: i % 2 === 0 ? '4.6 GB' : '-' }));
@@ -22,37 +29,26 @@ function Home() {
 
     return (
         <main className="home-container">
-            <header className="main-header">
-                <div className="header-left">
-                    <div className="navigation-controls">
-                        <button className="nav-btn">{'<'}</button>
-                        <button className="nav-btn">{'>'}</button>
-                    </div>
+            <MainHeader>
+                <HeaderLeft>
+                    <NavigationControls 
+                        onBack={() => navigate(-1)} 
+                        onForward={() => window.history.forward()} 
+                    />
                     <h1>Projects</h1>
-                </div>
+                </HeaderLeft>
                 
-                <div className="header-right">
-                    <div className="view-controls">
-                        <button className={`view-btn ${viewMode === 'grid' ? 'active' : ''}`} onClick={() => setViewMode('grid')}>
-                            <span className="icon-grid">⊞</span>
-                        </button>
-                        <button className={`view-btn ${viewMode === 'list' ? 'active' : ''}`} onClick={() => setViewMode('list')}>
-                            <span className="icon-list">≣</span>
-                        </button>
-                    </div>
-                    <div className="search-bar">
-                        <span className="search-icon">🔍</span>
-                        <input 
-                            type="text" 
-                            placeholder="Search" 
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                        />
-                    </div>
-                </div>
-            </header>
+                <HeaderRight>
+                    <ViewControls viewMode={viewMode} setViewMode={setViewMode} />
+                    <SearchBar 
+                        value={searchQuery} 
+                        onChange={setSearchQuery} 
+                        placeholder="Search projects" 
+                    />
+                </HeaderRight>
+            </MainHeader>
 
-            <div className={`projects-grid ${viewMode}`}>
+            <div className={`folders-section ${viewMode}`}>
                 {projects.map((project) => (
                     <div key={project.id} className="project-card" onClick={() => handleProjectClick(project.id)}>
                         <div className="folder-icon">

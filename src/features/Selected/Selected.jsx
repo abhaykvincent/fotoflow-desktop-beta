@@ -1,4 +1,11 @@
 import React, { useState } from 'react';
+import MainHeader, { 
+    HeaderLeft, 
+    HeaderRight, 
+    NavigationControls, 
+    ViewControls, 
+    SearchBar 
+} from '../../components/MainHeader/MainHeader';
 import './Selected.scss';
 
 function Selected() {
@@ -7,35 +14,24 @@ function Selected() {
 
     return (
         <main className="selected-container">
-            <header className="main-header">
-                <div className="header-left">
-                    <div className="navigation-controls">
-                        <button className="nav-btn">{'<'}</button>
-                        <button className="nav-btn">{'>'}</button>
-                    </div>
+            <MainHeader>
+                <HeaderLeft>
+                    <NavigationControls 
+                        onBack={() => window.history.back()} 
+                        onForward={() => window.history.forward()} 
+                    />
                     <h1>Selected Photos</h1>
-                </div>
+                </HeaderLeft>
                 
-                <div className="header-right">
-                    <div className="view-controls">
-                        <button className={`view-btn ${viewMode === 'grid' ? 'active' : ''}`} onClick={() => setViewMode('grid')}>
-                            <span className="icon-grid">⊞</span>
-                        </button>
-                        <button className={`view-btn ${viewMode === 'list' ? 'active' : ''}`} onClick={() => setViewMode('list')}>
-                            <span className="icon-list">≣</span>
-                        </button>
-                    </div>
-                    <div className="search-bar">
-                        <span className="search-icon">🔍</span>
-                        <input 
-                            type="text" 
-                            placeholder="Search" 
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                        />
-                    </div>
-                </div>
-            </header>
+                <HeaderRight>
+                    <ViewControls viewMode={viewMode} setViewMode={setViewMode} />
+                    <SearchBar 
+                        value={searchQuery} 
+                        onChange={setSearchQuery} 
+                        placeholder="Search selected" 
+                    />
+                </HeaderRight>
+            </MainHeader>
 
             <div className="content-placeholder">
                 <p>No selected items yet.</p>

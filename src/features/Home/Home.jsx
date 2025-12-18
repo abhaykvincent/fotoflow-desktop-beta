@@ -47,6 +47,8 @@ function Home() {
                     />
                 </HeaderRight>
             </MainHeader>
+            <div className="projects-content">
+                <div className="section-header">1 Folder</div>
 
             <div className={`folders-section ${viewMode}`}>
                 {projects.map((project) => (
@@ -66,6 +68,8 @@ function Home() {
                         </div>
                     </div>
                 ))}
+            </div>
+
             </div>
         </main>
     );

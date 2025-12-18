@@ -21,9 +21,18 @@ $green-success: $green-default-light;
     .main-header {
         @include main-header($bg-main);
     }
-
+    .projects-content{
+        padding: 8px*2 8px*4;
+    }
+    .section-header {
+        font-size: 0.9rem;
+        color: $text-secondary;
+        margin-bottom: 24px;
+        font-weight: 500;
+        margin-top: 16px;
+    }
+    
     .folders-section {
-        padding: 16px 32px;
         @include folders-section-grid;
 
         .project-card {

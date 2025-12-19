@@ -24,6 +24,8 @@ $green-success: $green-default-light;
     .projects-content{
         padding: 8px*2 8px*4;
     }
+}
+
     .section-header {
         font-size: 0.9rem;
         color: $text-secondary;
@@ -40,8 +42,8 @@ $green-success: $green-default-light;
 
             // Specifics for Home project card
             .folder-icon svg {
-                .folder-light { fill: $folder-blue-light; }
-                .folder-dark { fill: $folder-blue-dark; }
+                        .folder-body { fill: $folder-blue-light; }
+                        .folder-tab { fill: darken($folder-blue-light, 20%); } 
             }
 
             .project-info {
@@ -70,4 +72,3 @@ $green-success: $green-default-light;
             }
         }
     }
-}

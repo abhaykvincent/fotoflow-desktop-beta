@@ -51,9 +51,9 @@ $border-color: #E0E0E0;
                 // Specific icon colors/size
                 .folder-icon {
                     svg {
-                        width: 90px;
-                        .folder-body { fill: $folder-blue-dark; }
-                        .folder-tab { fill: $folder-blue-light; }
+                        width: 100px;
+                        .folder-body { fill: $folder-blue-light; }
+                        .folder-tab { fill: darken($folder-blue-light, 20%); } 
                     }
                 }
 
@@ -63,6 +63,8 @@ $border-color: #E0E0E0;
                         font-weight: 600;
                         color: $text-primary;
                         margin-bottom: 4px;
+                        margin-top: 8px*1;
+
                     }
                     
                     .item-count {

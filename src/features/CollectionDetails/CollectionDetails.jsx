@@ -5,6 +5,7 @@ import MainHeader, {
     HeaderRight, 
     NavigationControls 
 } from '../../components/MainHeader/MainHeader';
+import useNavigationStatus from '../../hooks/useNavigationStatus'; // Import the new hook
 import './CollectionDetails.scss';
 
 // Import placeholder images if needed, or use a service. 
@@ -13,6 +14,7 @@ import './CollectionDetails.scss';
 function CollectionDetails() {
     const { projectId, collectionId } = useParams(); // collectionId might be 'engagement', 'wedding' etc.
     const navigate = useNavigate();
+    const { canGoBack, canGoForward } = useNavigationStatus(); // Use the new hook
 
     // Mock Data based on reference
     const projectName = "Jane John";
@@ -41,7 +43,9 @@ function CollectionDetails() {
                 <HeaderLeft>
                     <NavigationControls 
                         onBack={handleBack} 
-                        onForward={() => window.history.forward()} 
+                        onForward={() => window.history.forward()}
+                        canGoBack={canGoBack} 
+                        canGoForward={canGoForward}
                     />
                     <div className="breadcrumb vertical">
                         <span className="project-name">{projectName}</span>
@@ -62,11 +66,11 @@ function CollectionDetails() {
                 <div className="folders-section">
                     <div className="folder-card">
                         <div className="folder-icon">
-                            {/* Blue Folder Icon */}
-                            <svg width="100" height="80" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="0" y="10" width="100" height="70" rx="4" fill="#29B6F6"/>
-                                <path d="M0 4C0 1.79086 1.79086 0 4 0H40L50 10H0V4Z" fill="#29B6F6"/>
-                            </svg>
+                            {/* Similar folder icon but maybe slightly different style to indicate sub-folder */}
+                                <svg width="100" height="80" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path className="folder-tab" d="M40 0L50 10H95C97.7614 10 100 12.2386 100 15V75C100 77.7614 97.7614 80 95 80H5C2.23858 80 0 77.7614 0 75V5C0 2.23858 2.23858 0 5 0H40Z" />
+                                    <path className="folder-body" d="M0 20H100V75C100 77.7614 97.7614 80 95 80H5C2.23858 80 0 77.7614 0 75V20Z" />
+                                </svg>
                         </div>
                         <div className="folder-info">
                             <h3 className="folder-name">{selectedFolder.name}</h3>

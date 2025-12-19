@@ -83,8 +83,8 @@ function ProjectDetails() {
                 </HeaderRight>
             </MainHeader>
 
-            <div className="project-content">
-                <div className="section-header">{project.collections?.length || 0} Folders</div>
+            <div className="project-content folder-content">
+                <div className="section-header">{project.collections?.length + 1 || 0} Folders</div>
                 
                 <div className={`folders-section ${viewMode}`}>
                     {/* All Photos Folder */}

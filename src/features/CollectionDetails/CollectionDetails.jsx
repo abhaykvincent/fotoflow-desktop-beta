@@ -17,8 +17,7 @@ function CollectionDetails() {
 
     const projects = useSelector(selectProjects);
     const isLoading = useSelector(selectLoading);
-
-    // Find the current project and collection
+// Find the current project and collection
     const project = useMemo(() => projects.find(p => p.id === projectId), [projects, projectId]);
     const collection = useMemo(() => {
         if (collectionId === 'all') {
@@ -30,11 +29,15 @@ function CollectionDetails() {
     // Aggregate photos for this specific collection
     const collectionPhotos = useMemo(() => {
         if (!project || !project.events) return [];
+        
+        const allImages = project.events
+            .filter(event => event.type === 'image-grid')
+            .flatMap(event => event.images || []);
+
         if (collectionId === 'all') {
-            return project.events
-                .filter(event => event.type === 'image-grid')
-                .flatMap(event => event.images || []);
+            return allImages;
         }
+
         return project.events
             .filter(event => event.type === 'image-grid' && event.collectionId === collectionId)
             .flatMap(event => event.images || []);
@@ -83,26 +86,9 @@ function CollectionDetails() {
                 </HeaderRight>
             </MainHeader>
 
-            <div className="collection-content">
-                {/* Folders Section - Showing "Selected" if there are any selections */}
-                <div className="section-header">1 Folder</div>
-                <div className="folders-section">
-                    <div className="folder-card" onClick={() => navigate(`../../selected`)}>
-                        <div className="folder-icon">
-                            <svg width="100" height="80" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path className="folder-tab" d="M40 0L50 10H95C97.7614 10 100 12.2386 100 15V75C100 77.7614 97.7614 80 95 80H5C2.23858 80 0 77.7614 0 75V5C0 2.23858 2.23858 0 5 0H40Z" />
-                                <path className="folder-body" d="M0 20H100V75C100 77.7614 97.7614 80 95 80H5C2.23858 80 0 77.7614 0 75V20Z" />
-                            </svg>
-                        </div>
-                        <div className="folder-info">
-                            <h3 className="folder-name">Selected</h3>
-                            <span className="folder-count">{project.selectedFilesCount || 0} of {project.uploadedFilesCount || 0}</span>
-                        </div>
-                    </div>
-                </div>
-
+            <div className="collection-content folder-content">
                 {/* Photos Section */}
-                <div className="section-header">All {collectionPhotos.length} Photos in {collection.name}</div>
+                <div className="section-header">{`All ${collectionPhotos.length}`} Photos in {collection.name}</div>
                 <div className="photos-section">
                     <div className="photos-grid">
                         {collectionPhotos.map((photo, index) => (

@@ -8,6 +8,7 @@ import MainHeader, {
     NavigationControls 
 } from '../../components/MainHeader/MainHeader';
 import useNavigationStatus from '../../hooks/useNavigationStatus'; // Import the new hook
+import FolderContent from './FolderContent';
 import './CollectionDetails.scss';
 
 function CollectionDetails() {
@@ -24,6 +25,9 @@ function CollectionDetails() {
         if (collectionId === 'all') {
             return { id: 'all', name: 'All Photos', filesCount: project?.uploadedFilesCount };
         }
+        if (collectionId === 'selected') {
+            return { id: 'selected', name: 'Selected Photos', filesCount: project?.selectedFilesCount };
+        }
         return project?.collections?.find(c => c.id === collectionId);
     }, [project, collectionId]);
 
@@ -35,10 +39,25 @@ function CollectionDetails() {
                 .filter(event => event.type === 'image-grid')
                 .flatMap(event => event.images || []);
         }
+        if (collectionId === 'selected') {
+            return project.events
+                .filter(event => event.type === 'image-grid')
+                .flatMap(event => event.images || [])
+                .filter(img => img.status === 'selected');
+        }
         return project.events
             .filter(event => event.type === 'image-grid' && event.collectionId === collectionId)
             .flatMap(event => event.images || []);
     }, [project, collectionId]);
+
+    // Calculate selected photos count for the whole project
+    const selectedPhotosCount = useMemo(() => {
+        if (!project || !project.events) return 0;
+        return project.events
+            .filter(event => event.type === 'image-grid')
+            .flatMap(event => event.images || [])
+            .filter(img => img.status === 'selected').length;
+    }, [project]);
 
     if (isLoading) {
         return (
@@ -85,36 +104,31 @@ function CollectionDetails() {
 
             <div className="collection-content">
                 {/* Folders Section - Showing "Selected" if there are any selections */}
-                <div className="section-header">1 Folder</div>
-                <div className="folders-section">
-                    <div className="folder-card" onClick={() => navigate(`../../selected`)}>
-                        <div className="folder-icon">
-                            <svg width="100" height="80" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path className="folder-tab" d="M40 0L50 10H95C97.7614 10 100 12.2386 100 15V75C100 77.7614 97.7614 80 95 80H5C2.23858 80 0 77.7614 0 75V5C0 2.23858 2.23858 0 5 0H40Z" />
-                                <path className="folder-body" d="M0 20H100V75C100 77.7614 97.7614 80 95 80H5C2.23858 80 0 77.7614 0 75V20Z" />
-                            </svg>
-                        </div>
-                        <div className="folder-info">
-                            <h3 className="folder-name">Selected</h3>
-                            <span className="folder-count">{project.selectedFilesCount || 0} of {project.uploadedFilesCount || 0}</span>
-                        </div>
-                    </div>
-                </div>
-
-                {/* Photos Section */}
-                <div className="section-header">All {collectionPhotos.length} Photos in {collection.name}</div>
-                <div className="photos-section">
-                    <div className="photos-grid">
-                        {collectionPhotos.map((photo, index) => (
-                            <div key={photo.url || index} className="photo-card">
-                                <div className="image-container">
-                                    <img src={photo.url} alt={photo.name} loading="lazy" />
+                {collectionId !== 'selected' && (
+                    <>
+                        <div className="section-header">1 Folder</div>
+                        <div className="folders-section">
+                            <div className="folder-card" onClick={() => navigate(`../selected`)}>
+                                <div className="folder-icon">
+                                    <svg width="100" height="80" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path className="folder-tab" d="M40 0L50 10H95C97.7614 10 100 12.2386 100 15V75C100 77.7614 97.7614 80 95 80H5C2.23858 80 0 77.7614 0 75V5C0 2.23858 2.23858 0 5 0H40Z" />
+                                        <path className="folder-body" d="M0 20H100V75C100 77.7614 97.7614 80 95 80H5C2.23858 80 0 77.7614 0 75V20Z" />
+                                    </svg>
                                 </div>
-                                <span className="photo-name">{photo.name}</span>
+                                <div className="folder-info">
+                                    <h3 className="folder-name">Selected</h3>
+                                    <span className="folder-count">{selectedPhotosCount} of {project.uploadedFilesCount || 0}</span>
+                                </div>
                             </div>
-                        ))}
-                    </div>
-                </div>
+                        </div>
+                    </>
+                )}
+
+                {/* Photos Section using new FolderContent component */}
+                <FolderContent 
+                    images={collectionPhotos} 
+                    title={`All ${collectionPhotos.length} Photos in ${collection.name}`}
+                />
             </div>
         </main>
     );

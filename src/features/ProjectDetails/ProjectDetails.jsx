@@ -10,6 +10,7 @@ import MainHeader, {
     SearchBar 
 } from '../../components/MainHeader/MainHeader';
 import useNavigationStatus from '../../hooks/useNavigationStatus'; // Import the new hook
+import FolderContent from '../CollectionDetails/FolderContent';
 import './ProjectDetails.scss';
 
 function ProjectDetails() {
@@ -32,6 +33,11 @@ function ProjectDetails() {
             .filter(event => event.type === 'image-grid')
             .flatMap(event => event.images || []);
     }, [project]);
+
+    // Calculate selected photos count
+    const selectedPhotosCount = useMemo(() => {
+        return allPhotos.filter(img => img.status === 'selected').length;
+    }, [allPhotos]);
 
     if (isLoading) {
         return (
@@ -101,6 +107,22 @@ function ProjectDetails() {
                         </div>
                     </div>
 
+                    {/* Selected Folder - Show if project status is 'selected' */}
+                    {project.status === 'selected' && (
+                        <div className="folder-card selected" onClick={() => handleFolderClick('selected')}>
+                            <div className="folder-icon">
+                                <svg width="100" height="80" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path className="folder-tab" d="M40 0L50 10H95C97.7614 10 100 12.2386 100 15V75C100 77.7614 97.7614 80 95 80H5C2.23858 80 0 77.7614 0 75V5C0 2.23858 2.23858 0 5 0H40Z" />
+                                    <path className="folder-body" d="M0 20H100V75C100 77.7614 97.7614 80 95 80H5C2.23858 80 0 77.7614 0 75V20Z" />
+                                </svg>
+                            </div>
+                            <div className="folder-info">
+                                <h3 className="folder-name">Selected</h3>
+                                <span className="item-count">{selectedPhotosCount} items</span>
+                            </div>
+                        </div>
+                    )}
+
                     {/* Collection Folders */}
                     {project.collections?.map((collection) => (
                         <div key={collection.id} className="folder-card" onClick={() => handleFolderClick(collection.id)}>
@@ -118,19 +140,11 @@ function ProjectDetails() {
                     ))}
                 </div>
 
-                <div className="section-header">All assets</div>
-                <div className="photos-section">
-                    <div className="photos-grid">
-                        {allPhotos.map((photo, index) => (
-                            <div key={photo.url || index} className="photo-card">
-                                <div className="image-container">
-                                    <img src={photo.url} alt={photo.name} loading="lazy" />
-                                </div>
-                                <span className="photo-name">{photo.name}</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
+                <FolderContent 
+                    images={allPhotos} 
+                    title="All assets" 
+                    viewMode={viewMode} 
+                />
             </div>
         </main>
     );

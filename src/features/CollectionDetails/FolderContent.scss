@@ -1,0 +1,96 @@
+@import '../../style/variables';
+
+.folder-content {
+    padding: 0; // Padding will be handled by the parent container or can be added here if needed
+
+    .section-header {
+        font-size: 0.9rem;
+        color: $gray-default-light;
+        margin-bottom: 16px;
+        font-weight: 500;
+        text-transform: capitalize;
+    }
+
+    .photos-section {
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            
+            .photo-card {
+                background: white;
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+                transition: transform 0.2s;
+
+                &:hover {
+                    transform: translateY(-4px);
+                }
+
+                .image-container {
+                    aspect-ratio: 3/2;
+                    overflow: hidden;
+                    background-color: #f0f0f0;
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                    }
+                }
+
+                .photo-name {
+                    display: block;
+                    padding: 8px 12px;
+                    font-size: 0.8rem;
+                    color: $dark-0;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+            }
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            padding: 40px;
+            text-align: center;
+            color: $gray-default-light;
+            font-size: 0.9rem;
+        }
+
+        &.list {
+            .photos-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+
+                .photo-card {
+                    display: flex;
+                    align-items: center;
+                    padding: 8px 16px;
+                    box-shadow: none;
+                    border-bottom: 1px solid #eee;
+                    border-radius: 0;
+
+                    &:hover {
+                        transform: none;
+                        background-color: #f9f9f9;
+                    }
+
+                    .image-container {
+                        width: 60px;
+                        height: 40px;
+                        aspect-ratio: auto;
+                        border-radius: 4px;
+                        margin-right: 16px;
+                    }
+
+                    .photo-name {
+                        padding: 0;
+                    }
+                }
+            }
+        }
+    }
+}

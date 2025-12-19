@@ -59,17 +59,22 @@ function Home() {
                     projects.map((project) => (
                         <div key={project.id} className="project-card" onClick={() => handleProjectClick(project.id)}>
                             <div className="folder-icon">
-                                
-                                {/* Similar folder icon but maybe slightly different style to indicate sub-folder */}
+                                {project.projectCover ? (
+                                    <div className="project-cover-preview">
+                                        <img src={project.projectCover} alt={project.name} />
+                                    </div>
+                                ) : (
+                                    /* Similar folder icon but maybe slightly different style to indicate sub-folder */
                                     <svg width="100" height="80" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path className="folder-tab" d="M40 0L50 10H95C97.7614 10 100 12.2386 100 15V75C100 77.7614 97.7614 80 95 80H5C2.23858 80 0 77.7614 0 75V5C0 2.23858 2.23858 0 5 0H40Z" />
                                         <path className="folder-body" d="M0 20H100V75C100 77.7614 97.7614 80 95 80H5C2.23858 80 0 77.7614 0 75V20Z" />
                                     </svg>
+                                )}
                             </div>
                             <div className="project-info">
                                 <h3 className="project-name">{project.name}</h3>
-                                <span className={`project-size ${!project.size || project.size === '-' ? 'empty' : 'filled'}`}>
-                                    {project.size || '-'}
+                                <span className={`project-size ${!project.totalFileSize ? 'empty' : 'filled'}`}>
+                                    {project.totalFileSize ? `${project.totalFileSize.toFixed(2)} GB` : '-'}
                                 </span>
                             </div>
                         </div>

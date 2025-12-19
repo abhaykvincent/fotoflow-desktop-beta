@@ -334,7 +334,7 @@ export const updateProjectStatusInFirestore = async (domain, projectId, status) 
 
         if (projectSnapshot.exists()) {
             await updateDoc(projectDocRef, { status });
-            let statusColor = status === 'active' ? '#54a134' : status === 'selected' ? '#b55ee4ff' : status === 'deleted' ? 'red' : 'gray'
+            let statusColor = status === 'active' ? '#54a134' : status === 'deleted' ? 'red' : 'gray'
             console.log(`%cProject status - Updated to "${status}"  %c${projectId}.`, `color: #54a134;`, `color: ${statusColor}; font-weight: bold;`);
         } else {
             console.log(`%cProject ${projectId} does not exist.`, 'color: red;');
@@ -719,108 +719,6 @@ export const deleteFileFromFirestoreAndStorage = async (domain, projectId, colle
         throw error;
     }
 };
-// Photo Selection
-export const addSelectedImagesToFirestore = async (domain, projectId, collectionId, images, page, size, totalPages) => {
-    if (!domain || !projectId || !collectionId || !images) {
-        throw new Error('Domain, Project ID, Collection ID, and Images are required.');
-    }
-
-    let status = page === totalPages ? 'selected' : 'selecting';
-    console.log(`%cUpdating image statuses for project: ${projectId}, collection: ${collectionId}`, `color: #0099ff;`);
-
-    const studioDocRef = doc(db, 'studios', domain);
-    const projectsCollectionRef = collection(studioDocRef, 'projects');
-    const projectDocRef = doc(projectsCollectionRef, projectId);
-    const subCollectionId = collectionId;
-    const collectionDocRef = doc(projectDocRef, 'collections', subCollectionId);
-
-    try {
-        const collectionSnapshot = await getDoc(collectionDocRef);
-
-        if (!collectionSnapshot.exists()) {
-            console.log(`%cCollection ${collectionId} does not exist.`, 'color: red;');
-            throw new Error('Collection does not exist.');
-        }
-
-        const collectionData = collectionSnapshot.data();
-
-        const updatedImages = collectionData.uploadedFiles.map((image, index) => {
-            const startIndex = (page - 1) * size;
-            const endIndex = page * size;
-
-            if (index >= startIndex && index < endIndex) {
-                const isSelected = images.some(img => img.url === image.url);
-                return {
-                    ...image,
-                    status: isSelected ? 'selected' : image.status || 'unselected'
-                };
-            } else {
-                return image; // Retain the status for images outside the current page range
-            }
-        });
-
-        await updateDoc(collectionDocRef, { ...collectionData, uploadedFiles: updatedImages });
-        updateCollectionStatusByCollectionIdInFirestore(domain, projectId, collectionId, status);
-
-        // Update status on the project
-        const projectSnapshot = await getDoc(projectDocRef);
-        if (projectSnapshot.exists()) {
-            const projectData = projectSnapshot.data();
-            await updateDoc(projectDocRef, { ...projectData, status: status });
-            console.log(`%cSelected images status updated successfully for project: ${projectId}.`, `color: #54a134;`);
-        } else {
-            console.log(`%cProject ${projectId} does not exist.`, 'color: red;');
-            throw new Error('Project does not exist.');
-        }
-    } catch (error) {
-        console.error(`%cError updating image status for project: ${projectId}, collection: ${collectionId} - ${error.message}`, 'color: red;');
-        throw error;
-    }
-};
-export const removeUnselectedImagesFromFirestore = async (domain, projectId, collectionId, images, page, size, totalPages) => {
-    if (!domain || !projectId || !collectionId || !images) {
-      throw new Error('Domain, Project ID, Collection ID, and Images are required.');
-    }
-  
-    let status = page === totalPages ? 'selected' : 'selecting';
-    console.log(`Removing unselected image statuses for project: ${projectId}, collection: ${collectionId}`);
-  
-    const studioDocRef = doc(db, 'studios', domain);
-    const projectsCollectionRef = collection(studioDocRef, 'projects');
-    const projectDocRef = doc(projectsCollectionRef, projectId);
-    const collectionDocRef = doc(projectDocRef, 'collections', collectionId);
-  
-    try {
-      const collectionSnapshot = await getDoc(collectionDocRef);
-      if (!collectionSnapshot.exists()) {
-        throw new Error('Collection does not exist.');
-      }
-  
-      const collectionData = collectionSnapshot.data();
-      const updatedImages = collectionData.uploadedFiles.map((image) => {
-        if (images.some(img => img.url === image.url)) {
-          // Mark as unselected if it's in the current unselected images array
-          return { ...image, status: 'unselected' };
-        } else {
-          return image;
-        }
-      });
-  
-      await updateDoc(collectionDocRef, { ...collectionData, uploadedFiles: updatedImages });
-  
-      const projectSnapshot = await getDoc(projectDocRef);
-      if (projectSnapshot.exists()) {
-        const projectData = projectSnapshot.data();
-        await updateDoc(projectDocRef, { ...projectData, status: status });
-        console.log(`Unselected images status updated successfully for project: ${projectId}.`);
-      } else {
-        throw new Error('Project does not exist.');
-      }
-    } catch (error) {
-      console.error(`Error updating unselected images: ${error.message}`);
-      throw error;
-    }
-  };
 // Cover photo
 export const setCoverPhotoInFirestore = async (domain, projectId, image) => {
     if (!domain || !projectId || !image) {
@@ -912,61 +810,6 @@ export const updateCollectionStatusByCollectionIdInFirestore = async (domain, pr
     }
 };
 
-
-export const updateSelectionGalleryStatusByCollectionIdInFirestore = async (domain, projectId, collectionId, status) => {
-    try {
-        const projectRef = doc(db, 'studios', domain, 'projects', projectId);
-        const projectSnapshot = await getDoc(projectRef);
-
-        if (!projectSnapshot.exists()) {
-            throw new Error('Project does not exist.');
-        }
-
-        const projectData = projectSnapshot.data();
-        const updatedCollections = projectData.collections.map(collection => {
-            if (collection.id === collectionId) {
-                return { 
-                    ...collection, 
-                    selectionGallery:status,
-                };
-            }
-            return collection;
-        });
-
-        await updateDoc(projectRef, { collections: updatedCollections });
-        console.log(`Collection ${collectionId} selection gallery status updated to ${status} for project ${projectId}`);
-    } catch (error) {
-        console.error("Error updating collection selection gallery status:", error);
-        throw error;
-    }
-};
-export const updateCollectionSelectionStatusByCollectionIdInFirestore = async (domain, projectId, collectionId, status) => {
-    try {
-        const projectRef = doc(db, 'studios', domain, 'projects', projectId);
-        const projectSnapshot = await getDoc(projectRef);
-
-        if (!projectSnapshot.exists()) {
-            throw new Error('Project does not exist.');
-        }
-
-        const projectData = projectSnapshot.data();
-        const updatedCollections = projectData.collections.map(collection => {
-            if (collection.id === collectionId) {
-                return { 
-                    ...collection, 
-                    selectionStatus:status,
-                };
-            }
-            return collection;
-        });
-
-        await updateDoc(projectRef, { collections: updatedCollections });
-        console.log(`Collection ${collectionId} selection status updated to ${status} for project ${projectId}`);
-    } catch (error) {
-        console.error("Error updating collection selection status:", error);
-        throw error;
-    }
-};
 
 // Event
 export const addEventToFirestore = async (domain, projectId, eventData) => {
@@ -1316,7 +1159,7 @@ export const createDummyProjectsInFirestore = async (domain, n = 5) => {
     const businessNames = ['Elite Events', 'Pixel Perfect Studio', 'Moment Makers', 'Timeless Captures', 'Dream Lens Photography', 'The Artful Shutter', 'Infinite Frames'];
 
     const projectTypes = ['Wedding', 'Baptism', 'Birthday', 'Maternity', 'Newborn', 'Headshot', 'Anniversary', 'Family'];
-    const projectStatuses = ['draft', ' ','active', 'selected', 'completed', 'archived'];
+    const projectStatuses = ['draft', ' ','active', 'completed', 'archived'];
 
     // Helper to get a random timestamp in the past 13 months
     const now = Date.now();

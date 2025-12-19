@@ -12,7 +12,6 @@ import { fetchProjects } from './app/slices/projectsSlice';
 
 // Featuress
 import Home from './features/Home/Home';
-import Selected from './features/Selected/Selected';
 import ProjectDetails from './features/ProjectDetails/ProjectDetails';
 import CollectionDetails from './features/CollectionDetails/CollectionDetails';
 
@@ -68,7 +67,6 @@ export default function App() {
               <Route path="home" element={<Home />} />
               <Route path="project/:projectId" element={<ProjectDetails />} />
               <Route path="project/:projectId/collection/:collectionId" element={<CollectionDetails />} />
-              <Route path="selected" element={<Selected />} />
           </Route>
           
         </Route>

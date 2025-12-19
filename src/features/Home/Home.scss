@@ -41,9 +41,45 @@ $green-success: $green-default-light;
             @include folder-card-base;
 
             // Specifics for Home project card
-            .folder-icon svg {
-                        .folder-body { fill: $folder-blue-light; }
-                        .folder-tab { fill: darken($folder-blue-light, 20%); } 
+            .folder-icon {
+                svg {
+                    .folder-body { fill: $folder-blue-light; }
+                    .folder-tab { fill: darken($folder-blue-light, 20%); } 
+                }
+
+                .project-cover-preview {
+                    width: 100px;
+                    height: 80px;
+                    border-radius: 8px;
+                    overflow: hidden;
+                    background-color: $gray6-default-light;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    position: relative;
+                    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                    }
+
+                    // Optional: add a small folder-like tab effect
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 40px;
+                        height: 10px;
+                        background-color: inherit;
+                        border-top-left-radius: 8px;
+                        border-top-right-radius: 8px;
+                        transform: translateY(-5px);
+                        z-index: -1;
+                    }
+                }
             }
 
             .project-info {

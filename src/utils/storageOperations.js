@@ -60,8 +60,7 @@ export const fetchImageInfo = async (domain, projectId, collectionId) => {
 
             // Pushing image info (name and empty status) into the list
             imageInfoList.push({
-                name: imageName,
-                isSelected: false 
+                name: imageName
             });
         }
     } catch (error) {

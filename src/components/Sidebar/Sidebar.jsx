@@ -23,13 +23,6 @@ const Sidebar = () => {
                         <span className="icon">📂</span>
                         Projects
                     </NavLink>
-                    <NavLink 
-                        to={`/${currentStudio}/selected`} 
-                        className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
-                    >
-                        <span className="icon">✓</span>
-                        Selected
-                    </NavLink>
                 </div>
 
                 <div className="nav-group">

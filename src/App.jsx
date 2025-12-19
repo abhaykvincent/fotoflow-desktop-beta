@@ -8,24 +8,20 @@ import { useDispatch, useSelector } from 'react-redux';
 import './App.scss';
 
 // Redux
+import { fetchProjects } from './app/slices/projectsSlice';
 
 // Featuress
-
-// Components
-
-// Modal Components
-
-// Hooks
-
-// Utils
-
-import NotFound from './components/NotFound/NotFound'
-import { isPublicPage } from './utils/publicPages';
 import Home from './features/Home/Home';
 import Selected from './features/Selected/Selected';
 import ProjectDetails from './features/ProjectDetails/ProjectDetails';
 import CollectionDetails from './features/CollectionDetails/CollectionDetails';
+
+// Components
 import MainLayout from './components/Layout/MainLayout';
+import NotFound from './components/NotFound/NotFound'
+
+// Utils
+import { isPublicPage } from './utils/publicPages';
 
 
 // APP
@@ -34,6 +30,13 @@ export default function App() {
 
   const defaultStudio = {name: "Monalisa", domain:"monalisa"};
   const isAuthenticated = true
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      dispatch(fetchProjects({ currentDomain: defaultStudio.domain }));
+    }
+  }, [dispatch, isAuthenticated, defaultStudio.domain]);
+
   // Wrapper for authenticated routes
   const AuthWrapper = ({ isAuthenticated }) => {
     const location = useLocation();

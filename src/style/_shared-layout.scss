@@ -1,7 +1,7 @@
 @import './variables';
 
 // Common Main Header Mixin
-@mixin main-header($bg-color: $light-3, $padding: 20px 20px) {
+@mixin main-header($bg-color: $light-3, $padding: 20px 8px) {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -48,8 +48,8 @@
                 }
 
                 svg {
-                    width: 20px;
-                    height: 20px;
+                    width: 8px*3.5;
+                    height: 8px*3.5;
                 }
             }
         }
@@ -192,7 +192,7 @@
 // Common Folders Section Grid Mixin
 @mixin folders-section-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
     gap: 32px 24px;
 }
 
@@ -211,7 +211,7 @@
     }
 
     .folder-icon {
-        margin-bottom: 12px;
+        margin-bottom: 0px;
         svg {
             width: 100px; // Default, can be overridden
             height: auto;

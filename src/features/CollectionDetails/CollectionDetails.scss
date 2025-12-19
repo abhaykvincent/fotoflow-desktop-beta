@@ -25,7 +25,7 @@ $border-color: #E0E0E0;
     }
 
     .main-header {
-        @include main-header($bg-main, 16px 32px);
+        @include main-header($bg-main, 16px 8px);
         border-bottom: 1px solid $border-color;
     }
 
@@ -51,8 +51,8 @@ $border-color: #E0E0E0;
                     svg {
                         width: 100px;
                         height: auto;
-                        .folder-body { fill: $folder-blue-light; }
-                        .folder-tab { fill: darken($folder-blue-light, 10%); } 
+                        .folder-body { fill: lighten($folder-blue-light,1%); }
+                        .folder-tab { fill: darken($folder-blue-light, 20%); } 
                     }
                 }
 
@@ -64,6 +64,8 @@ $border-color: #E0E0E0;
                         font-weight: 600;
                         color: $text-primary;
                         margin-bottom: 2px;
+
+                        margin-top: 8px*2;
                     }
                     
                     .folder-count {

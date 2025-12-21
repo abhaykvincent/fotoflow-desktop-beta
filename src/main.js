@@ -186,26 +186,38 @@ ipcMain.handle('open-selected-folder', async (event, { originalPaths, photoNames
       // 3. Search in the parent directory (case where master folder was moved/renamed)
       const parentPath = path.dirname(folderPath);
       if (fs.existsSync(parentPath)) {
-        const targetFolderName = path.basename(folderPath);
         const entries = fs.readdirSync(parentPath, { withFileTypes: true });
         
-        // Look for any "Selected" folder nearby or a folder that might be our master folder
+        // Look for any "Selected" folder nearby
         for (const entry of entries) {
           if (entry.isDirectory()) {
             const possibleSelected = path.join(parentPath, entry.name, 'Selected');
             if (fs.existsSync(possibleSelected)) {
+              // Verify photo existence if names provided
+              if (photoNames && Array.isArray(photoNames)) {
+                const missingCount = photoNames.filter(name => !fs.existsSync(path.join(possibleSelected, name))).length;
+                if (missingCount > 0) {
+                  return {
+                    status: 'error',
+                    code: 'FILES_MISSING',
+                    message: `Found nearby folder but ${missingCount} photos are missing.`,
+                    foundParentPath: path.join(parentPath, entry.name),
+                    missingCount
+                  };
+                }
+              }
               shell.openPath(possibleSelected);
               return { status: 'success' };
             }
           }
         }
-
-        // Fallback: Just open the parent if we're lost
-        shell.openPath(parentPath);
-        return { status: 'success' };
       }
     }
-    return { status: 'error', message: 'None of the saved or nearby paths could be found.' };
+    return { 
+      status: 'error', 
+      code: 'PATH_NOT_FOUND', 
+      message: 'None of the saved or nearby paths could be found.' 
+    };
   } catch (error) {
     console.error('Open folder error:', error);
     return { status: 'error', message: error.message };

@@ -16,7 +16,7 @@ import useNavigationStatus from '../../hooks/useNavigationStatus';
 import './SelectedPhotos.scss';
 
 function SelectedPhotos() {
-    const { projectId } = useParams();
+    const { projectId, collectionId } = useParams();
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const [viewMode, setViewMode] = useState('grid');
@@ -103,6 +103,7 @@ function SelectedPhotos() {
                 dispatch(addOriginalPath({ 
                     domain, 
                     projectId, 
+                    collectionId,
                     path: folderPath 
                 }));
 

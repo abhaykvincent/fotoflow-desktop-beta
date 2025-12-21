@@ -56,21 +56,39 @@ ipcMain.handle('export-photos', async (event, { folderPath, photoNames }) => {
     
     // We use a synchronous walk for simplicity in building the map, 
     // but the actual copying is done with promises.
-    function walk(dir) {
-      const entries = fs.readdirSync(dir, { withFileTypes: true });
-      for (const entry of entries) {
-        const fullPath = path.join(dir, entry.name);
-        if (entry.isDirectory()) {
-          if (entry.name !== 'Selected') {
-            walk(fullPath);
+    function walk(dir, skipDir = null) {
+      if (!fs.existsSync(dir)) return;
+      try {
+        const entries = fs.readdirSync(dir, { withFileTypes: true });
+        for (const entry of entries) {
+          const fullPath = path.join(dir, entry.name);
+          if (entry.isDirectory()) {
+            if (entry.name !== 'Selected' && fullPath !== skipDir) {
+              walk(fullPath, skipDir);
+            }
+          } else {
+            // Only add if not already present to respect the priority of the original folder
+            if (!allFilesMap.has(entry.name.toLowerCase())) {
+              allFilesMap.set(entry.name.toLowerCase(), fullPath);
+            }
           }
-        } else {
-          allFilesMap.set(entry.name.toLowerCase(), fullPath);
         }
+      } catch (err) {
+        console.error(`Error walking directory ${dir}:`, err);
       }
     }
 
+    // 1. Walk the primary directory
     walk(folderPath);
+
+    // 2. If some photos are missing, search in the parent directory (nearby)
+    const missingCount = photoNames.filter(name => !allFilesMap.has(name.toLowerCase())).length;
+    if (missingCount > 0) {
+      const parentPath = path.dirname(folderPath);
+      if (fs.existsSync(parentPath) && parentPath !== folderPath) {
+        walk(parentPath, folderPath); // skip folderPath as it was already scanned
+      }
+    }
 
     // Copy files in parallel or sequence. For local files, sequence or small chunks are better.
     await Promise.all(photoNames.map(async (name) => {

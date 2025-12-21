@@ -148,6 +148,10 @@ function SelectedPhotos() {
                     if (window.confirm(message)) {
                         await performExport(result.foundParentPath);
                     }
+                } else if (result.code === 'PATH_NOT_FOUND') {
+                    if (window.confirm("We couldn't find the original photos or the Selected folder on this computer. Would you like to select the folder manually and export them?")) {
+                        handleExport();
+                    }
                 } else {
                     dispatch(showAlert({
                         type: 'error',

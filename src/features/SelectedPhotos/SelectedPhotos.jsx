@@ -4,6 +4,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { selectProjects, selectLoading, fetchProject, fetchImages } from '../../app/slices/projectsSlice';
 import { selectDomain } from '../../app/slices/authSlice';
 import { openPreview } from '../../app/slices/imagePreviewSlice';
+import { showAlert } from '../../app/slices/alertSlice';
 import MainHeader, { 
     HeaderLeft, 
     HeaderRight, 
@@ -20,6 +21,7 @@ function SelectedPhotos() {
     const dispatch = useDispatch();
     const [viewMode, setViewMode] = useState('grid');
     const [searchQuery, setSearchQuery] = useState('');
+    const [isExporting, setIsExporting] = useState(false);
     const { canGoBack, canGoForward } = useNavigationStatus();
 
     const projects = useSelector(selectProjects);
@@ -75,6 +77,54 @@ function SelectedPhotos() {
         dispatch(openPreview({ images: selectedPhotos, index }));
     };
 
+    const handleExport = async () => {
+        if (selectedPhotos.length === 0) return;
+
+        if (!window.electron) {
+            console.error('Electron bridge (window.electron) not found. Check if the app was restarted and preload.js exists.');
+            dispatch(showAlert({
+                type: 'error',
+                message: 'Native export is not available in this environment. Please restart the app.'
+            }));
+            return;
+        }
+
+        try {
+            const folderPath = await window.electron.selectDirectory();
+            if (!folderPath) return;
+
+            setIsExporting(true);
+            const photoNames = selectedPhotos.map(p => p.name);
+            
+            const result = await window.electron.exportPhotos({ folderPath, photoNames });
+            
+            if (result.status === 'success') {
+                const { success, failed } = result.results;
+                if (failed.length === 0) {
+                    dispatch(showAlert({
+                        type: 'success',
+                        message: `Successfully exported ${success.length} photos to "Selected" folder.`
+                    }));
+                } else {
+                    dispatch(showAlert({
+                        type: 'warning',
+                        message: `Exported ${success.length} photos. ${failed.length} photos were not found in the selected folder.`
+                    }));
+                }
+            } else {
+                throw new Error(result.message);
+            }
+        } catch (error) {
+            console.error('Export failed:', error);
+            dispatch(showAlert({
+                type: 'error',
+                message: `Export failed: ${error.message}`
+            }));
+        } finally {
+            setIsExporting(false);
+        }
+    };
+
     return (
         <main className="selected-photos-container">
             <MainHeader>
@@ -92,6 +142,15 @@ function SelectedPhotos() {
                 </HeaderLeft>
                 
                 <HeaderRight>
+                    {selectedPhotos.length > 0 && (
+                        <button 
+                            className={`export-btn ${isExporting ? 'loading' : ''}`} 
+                            onClick={handleExport}
+                            disabled={isExporting}
+                        >
+                            {isExporting ? 'Exporting...' : 'Export to Computer'}
+                        </button>
+                    )}
                     <ViewControls viewMode={viewMode} setViewMode={setViewMode} />
                     <SearchBar 
                         value={searchQuery} 

@@ -236,6 +236,7 @@
 @mixin photo-card-base {
     display: flex;
     flex-direction: column;
+    cursor: pointer;
     
     .image-container {
         width: 100%;

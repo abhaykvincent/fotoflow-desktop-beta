@@ -6,6 +6,7 @@ import modalReducer from './slices/modalSlice'
 import uploadReducer from './slices/uploadSlice'
 import searchReducer from './slices/searchSlice'
 import loadingReducer from './slices/loadingSlice';
+import imagePreviewReducer from './slices/imagePreviewSlice';
 
 export const store = configureStore({
   reducer: {
@@ -16,5 +17,6 @@ export const store = configureStore({
     modal: modalReducer,
     upload: uploadReducer,
     loading: loadingReducer,
+    imagePreview: imagePreviewReducer,
   },
 });

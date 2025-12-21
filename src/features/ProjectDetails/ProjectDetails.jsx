@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import { selectProjects, selectLoading } from '../../app/slices/projectsSlice';
+import { openPreview } from '../../app/slices/imagePreviewSlice';
 import MainHeader, { 
     HeaderLeft, 
     HeaderRight, 
@@ -15,6 +16,7 @@ import './ProjectDetails.scss';
 function ProjectDetails() {
     const { projectId } = useParams();
     const navigate = useNavigate();
+    const dispatch = useDispatch();
     const [viewMode, setViewMode] = useState('grid');
     const [searchQuery, setSearchQuery] = useState('');
     const { canGoBack, canGoForward } = useNavigationStatus(); // Use the new hook
@@ -55,6 +57,10 @@ function ProjectDetails() {
 
     const handleFolderClick = (collectionId) => {
         navigate(`collection/${collectionId}`);
+    };
+
+    const handlePhotoClick = (index) => {
+        dispatch(openPreview({ images: allPhotos, index }));
     };
 
     return (
@@ -122,7 +128,11 @@ function ProjectDetails() {
                 <div className="photos-section">
                     <div className="photos-grid">
                         {allPhotos.map((photo, index) => (
-                            <div key={photo.url || index} className="photo-card">
+                            <div 
+                                key={photo.url || index} 
+                                className="photo-card"
+                                onClick={() => handlePhotoClick(index)}
+                            >
                                 <div className="image-container">
                                     <img src={photo.url} alt={photo.name} loading="lazy" />
                                 </div>

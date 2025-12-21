@@ -1,7 +1,7 @@
 import React, { useMemo, useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { selectProjects, selectLoading, fetchProject, fetchImages } from '../../app/slices/projectsSlice';
+import { selectProjects, selectLoading, fetchProject, fetchImages, addOriginalPath } from '../../app/slices/projectsSlice';
 import { selectDomain } from '../../app/slices/authSlice';
 import { openPreview } from '../../app/slices/imagePreviewSlice';
 import { showAlert } from '../../app/slices/alertSlice';
@@ -16,7 +16,7 @@ import useNavigationStatus from '../../hooks/useNavigationStatus';
 import './SelectedPhotos.scss';
 
 function SelectedPhotos() {
-    const { projectId } = useParams();
+    const { projectId, collectionId } = useParams();
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const [viewMode, setViewMode] = useState('grid');
@@ -99,6 +99,14 @@ function SelectedPhotos() {
             const result = await window.electron.exportPhotos({ folderPath, photoNames });
             
             if (result.status === 'success') {
+                // Add the folder path to the project's originalPaths in the database
+                dispatch(addOriginalPath({ 
+                    domain, 
+                    projectId, 
+                    collectionId,
+                    path: folderPath 
+                }));
+
                 const { success, failed } = result.results;
                 if (failed.length === 0) {
                     dispatch(showAlert({

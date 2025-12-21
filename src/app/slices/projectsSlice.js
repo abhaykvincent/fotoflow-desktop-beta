@@ -1,6 +1,29 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { fullAccess } from '../../data/teams';
-import { addBudgetToFirestore, addCollectionToFirestore, addCollectionToStudioProject, addCrewToFirestore, addEventToFirestore, addExpenseToFirestore, addPaymentToFirestore, addProjectToStudio, deleteCollectionFromFirestore, deleteFileFromFirestoreAndStorage, deleteProjectFromFirestore, fetchInvitationFromFirebase, fetchProject as fetchProjectFromFirebase, fetchProjectsFromFirestore, fetchImages as fetchImagesFromFirebase, updateCollectionNameInFirestore, updateCollectionStatusByCollectionIdInFirestore, updateInvitationInFirebase, updateProjectNameInFirestore, updateProjectStatusInFirestore, updateProjectStorageToArchive } from '../../firebase/functions/firestore';
+import { 
+  addBudgetToFirestore, 
+  addCollectionToFirestore, 
+  addCollectionToStudioProject, 
+  addCrewToFirestore, 
+  addEventToFirestore, 
+  addExpenseToFirestore, 
+  addPaymentToFirestore, 
+  addProjectToStudio, 
+  addOriginalPathToCollection,
+  deleteCollectionFromFirestore, 
+  deleteFileFromFirestoreAndStorage, 
+  deleteProjectFromFirestore, 
+  fetchInvitationFromFirebase, 
+  fetchProject as fetchProjectFromFirebase, 
+  fetchProjectsFromFirestore, 
+  fetchImages as fetchImagesFromFirebase, 
+  updateCollectionNameInFirestore, 
+  updateCollectionStatusByCollectionIdInFirestore, 
+  updateInvitationInFirebase, 
+  updateProjectNameInFirestore, 
+  updateProjectStatusInFirestore, 
+  updateProjectStorageToArchive 
+} from '../../firebase/functions/firestore';
 import { showAlert } from './alertSlice';
 import { addDoc, collection, doc, updateDoc } from 'firebase/firestore';
 import { db } from '../../firebase/app';
@@ -94,6 +117,14 @@ export const updateProjectName = createAsyncThunk(
     // Call Firestore function to update project name
     await updateProjectNameInFirestore(domain, projectId, newName);
     return { projectId, newName };
+  }
+);
+
+export const addOriginalPath = createAsyncThunk(
+  'projects/addOriginalPath',
+  async ({ domain, projectId, collectionId, path }, { dispatch }) => {
+    await addOriginalPathToCollection(domain, projectId, collectionId, path);
+    return { projectId, collectionId, path };
   }
 );
 
@@ -341,6 +372,34 @@ const projectsSlice = createSlice({
         state.loading = false;
         state.error = action.error.message;
       });
+
+    builder
+      .addCase(addOriginalPath.fulfilled, (state, action) => {
+        const { projectId, collectionId, path } = action.payload;
+        state.data = state.data.map((project) => {
+          if (project.id === projectId) {
+            // Update only the specific collection's originalPaths
+            const updatedCollections = (project.collections || []).map(col => {
+              if (col.id === collectionId) {
+                return {
+                    ...col,
+                    originalPaths: col.originalPaths 
+                        ? (col.originalPaths.includes(path) ? col.originalPaths : [...col.originalPaths, path]) 
+                        : [path]
+                };
+              }
+              return col;
+            });
+
+            return { 
+                ...project, 
+                collections: updatedCollections
+            };
+          }
+          return project;
+        });
+      });
+
       builder
       .addCase(updateProjectStatus.pending, (state) => {
         state.status = 'loading';

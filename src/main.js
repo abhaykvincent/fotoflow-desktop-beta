@@ -130,7 +130,7 @@ ipcMain.handle('reveal-in-explorer', async (event, { fileName, originalPaths }) 
   }
 });
 
-ipcMain.handle('open-selected-folder', async (event, { originalPaths }) => {
+ipcMain.handle('open-selected-folder', async (event, { originalPaths, photoNames }) => {
   try {
     if (!originalPaths || originalPaths.length === 0) return { status: 'error', message: 'No paths saved' };
 
@@ -138,6 +138,19 @@ ipcMain.handle('open-selected-folder', async (event, { originalPaths }) => {
       // 1. Check saved folderPath/Selected
       const selectedPath = path.join(folderPath, 'Selected');
       if (fs.existsSync(selectedPath)) {
+        // If we have photoNames, verify they all exist in the Selected folder
+        if (photoNames && Array.isArray(photoNames)) {
+          const missingCount = photoNames.filter(name => !fs.existsSync(path.join(selectedPath, name))).length;
+          if (missingCount > 0) {
+            return {
+              status: 'error',
+              code: 'FILES_MISSING',
+              message: `${missingCount} photos are missing from the Selected folder.`,
+              foundParentPath: folderPath,
+              missingCount
+            };
+          }
+        }
         shell.openPath(selectedPath);
         return { status: 'success' };
       }
@@ -147,7 +160,7 @@ ipcMain.handle('open-selected-folder', async (event, { originalPaths }) => {
         return { 
           status: 'error', 
           code: 'SELECTED_FOLDER_MISSING', 
-          message: 'Selected folder missing. Re-exporting...',
+          message: 'Selected folder missing.',
           foundParentPath: folderPath
         };
       }

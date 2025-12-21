@@ -133,18 +133,21 @@ function SelectedPhotos() {
         if (!currentCollection || !currentCollection.originalPaths?.length) return;
 
         try {
+            const photoNames = selectedPhotos.map(p => p.name);
             const result = await window.electron.openSelectedFolder({ 
-                originalPaths: currentCollection.originalPaths 
+                originalPaths: currentCollection.originalPaths,
+                photoNames
             });
 
             if (result.status === 'error') {
-                if (result.code === 'SELECTED_FOLDER_MISSING') {
-                    // Automatically re-export if the Selected folder is missing but parent exists
-                    dispatch(showAlert({
-                        type: 'info',
-                        message: 'Selected folder missing. Re-exporting to original location...'
-                    }));
-                    await performExport(result.foundParentPath);
+                if (result.code === 'SELECTED_FOLDER_MISSING' || result.code === 'FILES_MISSING') {
+                    const message = result.code === 'FILES_MISSING' 
+                        ? `Some photos are missing from your computer. Would you like to re-export them now?`
+                        : `The "Selected" folder is missing. Would you like to re-export it now?`;
+
+                    if (window.confirm(message)) {
+                        await performExport(result.foundParentPath);
+                    }
                 } else {
                     dispatch(showAlert({
                         type: 'error',

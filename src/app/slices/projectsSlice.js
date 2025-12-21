@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { fullAccess } from '../../data/teams';
-import { addBudgetToFirestore, addCollectionToFirestore, addCollectionToStudioProject, addCrewToFirestore, addEventToFirestore, addExpenseToFirestore, addPaymentToFirestore, addProjectToStudio, deleteCollectionFromFirestore, deleteFileFromFirestoreAndStorage, deleteProjectFromFirestore, fetchInvitationFromFirebase, fetchProject as fetchProjectFromFirebase, fetchProjectsFromFirestore, updateCollectionNameInFirestore, updateCollectionStatusByCollectionIdInFirestore, updateInvitationInFirebase, updateProjectNameInFirestore, updateProjectStatusInFirestore, updateProjectStorageToArchive } from '../../firebase/functions/firestore';
+import { addBudgetToFirestore, addCollectionToFirestore, addCollectionToStudioProject, addCrewToFirestore, addEventToFirestore, addExpenseToFirestore, addPaymentToFirestore, addProjectToStudio, deleteCollectionFromFirestore, deleteFileFromFirestoreAndStorage, deleteProjectFromFirestore, fetchInvitationFromFirebase, fetchProject as fetchProjectFromFirebase, fetchProjectsFromFirestore, fetchImages as fetchImagesFromFirebase, updateCollectionNameInFirestore, updateCollectionStatusByCollectionIdInFirestore, updateInvitationInFirebase, updateProjectNameInFirestore, updateProjectStatusInFirestore, updateProjectStorageToArchive } from '../../firebase/functions/firestore';
 import { showAlert } from './alertSlice';
 import { addDoc, collection, doc, updateDoc } from 'firebase/firestore';
 import { db } from '../../firebase/app';
@@ -64,6 +64,14 @@ export const fetchProject = createAsyncThunk(
   async ({ domain, projectId }) => {
     const project = await fetchProjectFromFirebase(domain, projectId);
     return convertTimestamps(project);
+  }
+);
+
+export const fetchImages = createAsyncThunk(
+  'projects/fetchImages',
+  async ({ domain, projectId, collectionId }) => {
+    const images = await fetchImagesFromFirebase(domain, projectId, collectionId);
+    return { projectId, collectionId, images };
   }
 );
 
@@ -276,6 +284,24 @@ const projectsSlice = createSlice({
         state.status = 'succeeded';
       })
       .addCase(fetchProject.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      });
+    
+    // Fetch images
+    builder
+      .addCase(fetchImages.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(fetchImages.fulfilled, (state, action) => {
+        const { projectId, images } = action.payload;
+        state.data = state.data.map((project) => 
+          project.id === projectId ? { ...project, collectionImages: images } : project
+        );
+        state.loading = false;
+        state.status = 'succeeded';
+      })
+      .addCase(fetchImages.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
       });

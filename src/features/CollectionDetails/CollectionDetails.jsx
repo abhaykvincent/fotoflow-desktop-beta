@@ -47,20 +47,13 @@ function CollectionDetails() {
         if (collectionId === 'all') {
             return { id: 'all', name: 'All Photos', filesCount: project?.uploadedFilesCount };
         }
-        if (collectionId === 'selected') {
-            return { id: 'selected', name: 'Selected Photos', filesCount: selectedPhotos.length };
-        }
         return project?.collections?.find(c => c.id === collectionId);
-    }, [project, collectionId, selectedPhotos.length]);
+    }, [project, collectionId]);
 
     // Aggregate photos for this specific collection
     const collectionPhotos = useMemo(() => {
         if (!project || !project.events) return [];
         
-        if (collectionId === 'selected') {
-            return selectedPhotos;
-        }
-
         const allImages = project.events
             .filter(event => event.type === 'image-grid')
             .flatMap(event => event.images || []);
@@ -72,7 +65,7 @@ function CollectionDetails() {
         return project.events
             .filter(event => event.type === 'image-grid' && event.collectionId === collectionId)
             .flatMap(event => event.images || []);
-    }, [project, collectionId, selectedPhotos]);
+    }, [project, collectionId]);
 
     if (isLoading && !project) {
         return (

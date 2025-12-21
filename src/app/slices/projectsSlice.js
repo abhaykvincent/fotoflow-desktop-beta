@@ -9,7 +9,7 @@ import {
   addExpenseToFirestore, 
   addPaymentToFirestore, 
   addProjectToStudio, 
-  addOriginalPathToProject,
+  addOriginalPathToCollection,
   deleteCollectionFromFirestore, 
   deleteFileFromFirestoreAndStorage, 
   deleteProjectFromFirestore, 
@@ -122,9 +122,9 @@ export const updateProjectName = createAsyncThunk(
 
 export const addOriginalPath = createAsyncThunk(
   'projects/addOriginalPath',
-  async ({ domain, projectId, path }, { dispatch }) => {
-    await addOriginalPathToProject(domain, projectId, path);
-    return { projectId, path };
+  async ({ domain, projectId, collectionId, path }, { dispatch }) => {
+    await addOriginalPathToCollection(domain, projectId, collectionId, path);
+    return { projectId, collectionId, path };
   }
 );
 
@@ -375,27 +375,24 @@ const projectsSlice = createSlice({
 
     builder
       .addCase(addOriginalPath.fulfilled, (state, action) => {
-        const { projectId, path } = action.payload;
+        const { projectId, collectionId, path } = action.payload;
         state.data = state.data.map((project) => {
           if (project.id === projectId) {
-            const originalPaths = project.originalPaths || [];
-            
-            // Update collections array
-            const updatedCollections = (project.collections || []).map(col => ({
-                ...col,
-                originalPaths: col.originalPaths 
-                    ? Array.from(new Set([...col.originalPaths, path])) 
-                    : [path]
-            }));
-
-            // Only update if path is new to project.originalPaths to avoid unnecessary spread
-            const newOriginalPaths = originalPaths.includes(path) 
-                ? originalPaths 
-                : [...originalPaths, path];
+            // Update only the specific collection's originalPaths
+            const updatedCollections = (project.collections || []).map(col => {
+              if (col.id === collectionId) {
+                return {
+                    ...col,
+                    originalPaths: col.originalPaths 
+                        ? (col.originalPaths.includes(path) ? col.originalPaths : [...col.originalPaths, path]) 
+                        : [path]
+                };
+              }
+              return col;
+            });
 
             return { 
                 ...project, 
-                originalPaths: newOriginalPaths,
                 collections: updatedCollections
             };
           }

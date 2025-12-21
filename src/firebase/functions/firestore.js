@@ -371,9 +371,9 @@ export const updateProjectLastOpenedInFirestore = async (domain, projectId) => {
     }
 };
 
-export const addOriginalPathToProject = async (domain, projectId, path) => {
-    if (!domain || !projectId || !path) {
-        throw new Error('Domain, Project ID, and path are required.');
+export const addOriginalPathToCollection = async (domain, projectId, collectionId, path) => {
+    if (!domain || !projectId || !collectionId || !path) {
+        throw new Error('Domain, Project ID, Collection ID, and path are required.');
     }
 
     const projectDocRef = doc(db, 'studios', domain, 'projects', projectId);
@@ -383,20 +383,24 @@ export const addOriginalPathToProject = async (domain, projectId, path) => {
         if (!projectSnap.exists()) throw new Error("Project not found");
         
         const projectData = projectSnap.data();
-        const updatedCollections = (projectData.collections || []).map(col => ({
-            ...col,
-            originalPaths: col.originalPaths 
-                ? Array.from(new Set([...col.originalPaths, path])) 
-                : [path]
-        }));
+        const updatedCollections = (projectData.collections || []).map(col => {
+            if (col.id === collectionId) {
+                return {
+                    ...col,
+                    originalPaths: col.originalPaths 
+                        ? Array.from(new Set([...col.originalPaths, path])) 
+                        : [path]
+                };
+            }
+            return col;
+        });
 
         await updateDoc(projectDocRef, {
-            originalPaths: arrayUnion(path),
             collections: updatedCollections
         });
-        console.log(`Original path added to project ${projectId} and its collections successfully.`);
+        console.log(`Original path added to collection ${collectionId} successfully.`);
     } catch (error) {
-        console.error('Error adding original path:', error.message);
+        console.error('Error adding original path to collection:', error.message);
         throw error;
     }
 };

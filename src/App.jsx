@@ -14,6 +14,7 @@ import { fetchProjects } from './app/slices/projectsSlice';
 import Home from './features/Home/Home';
 import ProjectDetails from './features/ProjectDetails/ProjectDetails';
 import CollectionDetails from './features/CollectionDetails/CollectionDetails';
+import SelectedPhotos from './features/SelectedPhotos/SelectedPhotos';
 
 // Components
 import MainLayout from './components/Layout/MainLayout';
@@ -68,6 +69,7 @@ export default function App() {
               <Route path="home" element={<Home />} />
               <Route path="project/:projectId" element={<ProjectDetails />} />
               <Route path="project/:projectId/collection/:collectionId" element={<CollectionDetails />} />
+              <Route path="project/:projectId/collection/:collectionId/selected" element={<SelectedPhotos />} />
           </Route>
           
         </Route>

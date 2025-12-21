@@ -1,7 +1,8 @@
 import React, { useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import { selectProjects, selectLoading } from '../../app/slices/projectsSlice';
+import { openPreview } from '../../app/slices/imagePreviewSlice';
 import MainHeader, { 
     HeaderLeft, 
     HeaderRight, 
@@ -13,6 +14,7 @@ import './CollectionDetails.scss';
 function CollectionDetails() {
     const { projectId, collectionId } = useParams();
     const navigate = useNavigate();
+    const dispatch = useDispatch();
     const { canGoBack, canGoForward } = useNavigationStatus(); // Use the new hook
 
     const projects = useSelector(selectProjects);
@@ -63,6 +65,10 @@ function CollectionDetails() {
         navigate(-1);
     };
 
+    const handlePhotoClick = (index) => {
+        dispatch(openPreview({ images: collectionPhotos, index }));
+    };
+
     return (
         <main className="collection-details-container">
             <MainHeader>
@@ -92,7 +98,11 @@ function CollectionDetails() {
                 <div className="photos-section">
                     <div className="photos-grid">
                         {collectionPhotos.map((photo, index) => (
-                            <div key={photo.url || index} className="photo-card">
+                            <div 
+                                key={photo.url || index} 
+                                className="photo-card"
+                                onClick={() => handlePhotoClick(index)}
+                            >
                                 <div className="image-container">
                                     <img src={photo.url} alt={photo.name} loading="lazy" />
                                 </div>

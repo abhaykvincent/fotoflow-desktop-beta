@@ -18,6 +18,7 @@ import CollectionDetails from './features/CollectionDetails/CollectionDetails';
 // Components
 import MainLayout from './components/Layout/MainLayout';
 import NotFound from './components/NotFound/NotFound'
+import ImagePreview from './components/ImagePreview/ImagePreview';
 
 // Utils
 import { isPublicPage } from './utils/publicPages';
@@ -73,7 +74,8 @@ export default function App() {
 
         <Route path="*" element={<NotFound />} />
       </Routes>
-          
+      
+      <ImagePreview />
     </div>
     
   );

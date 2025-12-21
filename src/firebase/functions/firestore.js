@@ -371,6 +371,24 @@ export const updateProjectLastOpenedInFirestore = async (domain, projectId) => {
     }
 };
 
+export const addOriginalPathToProject = async (domain, projectId, path) => {
+    if (!domain || !projectId || !path) {
+        throw new Error('Domain, Project ID, and path are required.');
+    }
+
+    const projectDocRef = doc(db, 'studios', domain, 'projects', projectId);
+
+    try {
+        await updateDoc(projectDocRef, {
+            originalPaths: arrayUnion(path)
+        });
+        console.log(`Original path added to project ${projectId} successfully.`);
+    } catch (error) {
+        console.error('Error adding original path:', error.message);
+        throw error;
+    }
+};
+
 export const updateProjectStorageToArchive = async (domain, projectId) => {
     if (!domain || !projectId) {
         throw new Error('Domain and Project ID are required for archiving.');

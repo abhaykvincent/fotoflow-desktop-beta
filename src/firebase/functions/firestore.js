@@ -371,6 +371,40 @@ export const updateProjectLastOpenedInFirestore = async (domain, projectId) => {
     }
 };
 
+export const addOriginalPathToCollection = async (domain, projectId, collectionId, path) => {
+    if (!domain || !projectId || !collectionId || !path) {
+        throw new Error('Domain, Project ID, Collection ID, and path are required.');
+    }
+
+    const projectDocRef = doc(db, 'studios', domain, 'projects', projectId);
+
+    try {
+        const projectSnap = await getDoc(projectDocRef);
+        if (!projectSnap.exists()) throw new Error("Project not found");
+        
+        const projectData = projectSnap.data();
+        const updatedCollections = (projectData.collections || []).map(col => {
+            if (col.id === collectionId) {
+                return {
+                    ...col,
+                    originalPaths: col.originalPaths 
+                        ? Array.from(new Set([...col.originalPaths, path])) 
+                        : [path]
+                };
+            }
+            return col;
+        });
+
+        await updateDoc(projectDocRef, {
+            collections: updatedCollections
+        });
+        console.log(`Original path added to collection ${collectionId} successfully.`);
+    } catch (error) {
+        console.error('Error adding original path to collection:', error.message);
+        throw error;
+    }
+};
+
 export const updateProjectStorageToArchive = async (domain, projectId) => {
     if (!domain || !projectId) {
         throw new Error('Domain and Project ID are required for archiving.');

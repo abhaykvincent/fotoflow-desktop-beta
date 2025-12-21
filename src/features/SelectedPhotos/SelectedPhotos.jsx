@@ -1,7 +1,7 @@
 import React, { useMemo, useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { selectProjects, selectLoading, fetchProject, fetchImages } from '../../app/slices/projectsSlice';
+import { selectProjects, selectLoading, fetchProject, fetchImages, addOriginalPath } from '../../app/slices/projectsSlice';
 import { selectDomain } from '../../app/slices/authSlice';
 import { openPreview } from '../../app/slices/imagePreviewSlice';
 import { showAlert } from '../../app/slices/alertSlice';
@@ -16,7 +16,7 @@ import useNavigationStatus from '../../hooks/useNavigationStatus';
 import './SelectedPhotos.scss';
 
 function SelectedPhotos() {
-    const { projectId } = useParams();
+    const { projectId, collectionId } = useParams();
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const [viewMode, setViewMode] = useState('grid');
@@ -30,6 +30,11 @@ function SelectedPhotos() {
 
     const project = useMemo(() => projects.find(p => p.id === projectId), [projects, projectId]);
 
+    const currentCollection = useMemo(() => {
+        if (!project || !project.collections) return null;
+        return project.collections.find(c => c.id === collectionId);
+    }, [project, collectionId]);
+
     useEffect(() => {
         if (domain && projectId) {
             dispatch(fetchProject({ domain, projectId }));
@@ -41,7 +46,12 @@ function SelectedPhotos() {
         if (!project || !project.collections) return [];
         
         let photos = project.collections
-            .flatMap(c => c.uploadedFiles || [])
+            .filter(c => c.id === collectionId) // Filter for the current collection
+            .flatMap(c => (c.uploadedFiles || []).map(f => ({
+                ...f,
+                collectionId: c.id,
+                originalPaths: c.originalPaths || []
+            })))
             .filter(f => f.status === 'selected');
 
         if (searchQuery) {
@@ -51,7 +61,7 @@ function SelectedPhotos() {
         }
 
         return photos;
-    }, [project, searchQuery]);
+    }, [project, collectionId, searchQuery]);
 
     if (isLoading && !project) {
         return (
@@ -77,28 +87,22 @@ function SelectedPhotos() {
         dispatch(openPreview({ images: selectedPhotos, index }));
     };
 
-    const handleExport = async () => {
-        if (selectedPhotos.length === 0) return;
-
-        if (!window.electron) {
-            console.error('Electron bridge (window.electron) not found. Check if the app was restarted and preload.js exists.');
-            dispatch(showAlert({
-                type: 'error',
-                message: 'Native export is not available in this environment. Please restart the app.'
-            }));
-            return;
-        }
-
+    const performExport = async (folderPath) => {
         try {
-            const folderPath = await window.electron.selectDirectory();
-            if (!folderPath) return;
-
             setIsExporting(true);
             const photoNames = selectedPhotos.map(p => p.name);
             
             const result = await window.electron.exportPhotos({ folderPath, photoNames });
             
             if (result.status === 'success') {
+                // Add the folder path to the project's originalPaths in the database
+                dispatch(addOriginalPath({ 
+                    domain, 
+                    projectId, 
+                    collectionId,
+                    path: folderPath 
+                }));
+
                 const { success, failed } = result.results;
                 if (failed.length === 0) {
                     dispatch(showAlert({
@@ -125,6 +129,55 @@ function SelectedPhotos() {
         }
     };
 
+    const handleOpenInFinder = async () => {
+        if (!currentCollection || !currentCollection.originalPaths?.length) return;
+
+        try {
+            const photoNames = selectedPhotos.map(p => p.name);
+            const result = await window.electron.openSelectedFolder({ 
+                originalPaths: currentCollection.originalPaths,
+                photoNames
+            });
+
+            if (result.status === 'error') {
+                if (result.code === 'SELECTED_FOLDER_MISSING' || result.code === 'FILES_MISSING') {
+                    const message = result.code === 'FILES_MISSING' 
+                        ? `Some photos are missing from your computer. Would you like to re-export them now?`
+                        : `The "Selected" folder is missing. Would you like to re-export it now?`;
+
+                    if (window.confirm(message)) {
+                        await performExport(result.foundParentPath);
+                    }
+                } else {
+                    dispatch(showAlert({
+                        type: 'error',
+                        message: result.message
+                    }));
+                }
+            }
+        } catch (error) {
+            console.error('Failed to open folder:', error);
+        }
+    };
+
+    const handleExport = async () => {
+        if (selectedPhotos.length === 0) return;
+
+        if (!window.electron) {
+            console.error('Electron bridge (window.electron) not found. Check if the app was restarted and preload.js exists.');
+            dispatch(showAlert({
+                type: 'error',
+                message: 'Native export is not available in this environment. Please restart the app.'
+            }));
+            return;
+        }
+
+        const folderPath = await window.electron.selectDirectory();
+        if (!folderPath) return;
+
+        await performExport(folderPath);
+    };
+
     return (
         <main className="selected-photos-container">
             <MainHeader>
@@ -143,13 +196,22 @@ function SelectedPhotos() {
                 
                 <HeaderRight>
                     {selectedPhotos.length > 0 && (
-                        <button 
-                            className={`export-btn ${isExporting ? 'loading' : ''}`} 
-                            onClick={handleExport}
-                            disabled={isExporting}
-                        >
-                            {isExporting ? 'Exporting...' : 'Export to Computer'}
-                        </button>
+                        currentCollection?.originalPaths?.length > 0 ? (
+                            <button 
+                                className="export-btn" 
+                                onClick={handleOpenInFinder}
+                            >
+                                Open in Finder
+                            </button>
+                        ) : (
+                            <button 
+                                className={`export-btn ${isExporting ? 'loading' : ''}`} 
+                                onClick={handleExport}
+                                disabled={isExporting}
+                            >
+                                {isExporting ? 'Exporting...' : 'Export to Computer'}
+                            </button>
+                        )
                     )}
                     <ViewControls viewMode={viewMode} setViewMode={setViewMode} />
                     <SearchBar 

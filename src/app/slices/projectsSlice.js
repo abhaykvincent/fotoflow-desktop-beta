@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { fullAccess } from '../../data/teams';
-import { addBudgetToFirestore, addCollectionToFirestore, addCollectionToStudioProject, addCrewToFirestore, addEventToFirestore, addExpenseToFirestore, addPaymentToFirestore, addProjectToStudio, deleteCollectionFromFirestore, deleteFileFromFirestoreAndStorage, deleteProjectFromFirestore, fetchInvitationFromFirebase, fetchProjectsFromFirestore, updateCollectionNameInFirestore, updateCollectionStatusByCollectionIdInFirestore, updateInvitationInFirebase, updateProjectNameInFirestore, updateProjectStatusInFirestore, updateProjectStorageToArchive } from '../../firebase/functions/firestore';
+import { addBudgetToFirestore, addCollectionToFirestore, addCollectionToStudioProject, addCrewToFirestore, addEventToFirestore, addExpenseToFirestore, addPaymentToFirestore, addProjectToStudio, deleteCollectionFromFirestore, deleteFileFromFirestoreAndStorage, deleteProjectFromFirestore, fetchInvitationFromFirebase, fetchProject as fetchProjectFromFirebase, fetchProjectsFromFirestore, updateCollectionNameInFirestore, updateCollectionStatusByCollectionIdInFirestore, updateInvitationInFirebase, updateProjectNameInFirestore, updateProjectStatusInFirestore, updateProjectStorageToArchive } from '../../firebase/functions/firestore';
 import { showAlert } from './alertSlice';
 import { addDoc, collection, doc, updateDoc } from 'firebase/firestore';
 import { db } from '../../firebase/app';
@@ -18,6 +18,7 @@ export const fetchProjects = createAsyncThunk(
   'projects/fetchProjects',
   async ({ currentDomain }) => {
     const projects = await fetchProjectsFromFirestore(currentDomain);
+// ... (rest of fetchProjects code)
 
     const threeMonthsAgo = new Date();
     threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
@@ -55,6 +56,14 @@ export const fetchProjects = createAsyncThunk(
     }));
 
     return convertTimestamps(processedProjects);
+  }
+);
+
+export const fetchProject = createAsyncThunk(
+  'projects/fetchProject',
+  async ({ domain, projectId }) => {
+    const project = await fetchProjectFromFirebase(domain, projectId);
+    return convertTimestamps(project);
   }
 );
 
@@ -249,6 +258,24 @@ const projectsSlice = createSlice({
       })
       .addCase(fetchProjects.rejected, (state, action) => {
         state.status = 'failed';
+        state.loading = false;
+        state.error = action.error.message;
+      });
+    
+    // Fetch project (expanded)
+    builder
+      .addCase(fetchProject.pending, (state) => {
+        state.loading = true;
+      })
+      .addCase(fetchProject.fulfilled, (state, action) => {
+        const updatedProject = action.payload;
+        state.data = state.data.map((project) => 
+          project.id === updatedProject.id ? updatedProject : project
+        );
+        state.loading = false;
+        state.status = 'succeeded';
+      })
+      .addCase(fetchProject.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
       });

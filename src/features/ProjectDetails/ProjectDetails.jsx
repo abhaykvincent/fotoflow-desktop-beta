@@ -1,7 +1,8 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { selectProjects, selectLoading } from '../../app/slices/projectsSlice';
+import { selectProjects, selectLoading, fetchProject } from '../../app/slices/projectsSlice';
+import { selectDomain } from '../../app/slices/authSlice';
 import { openPreview } from '../../app/slices/imagePreviewSlice';
 import MainHeader, { 
     HeaderLeft, 
@@ -23,9 +24,16 @@ function ProjectDetails() {
 
     const projects = useSelector(selectProjects);
     const isLoading = useSelector(selectLoading);
+    const domain = useSelector(selectDomain);
 
     // Find the current project
     const project = useMemo(() => projects.find(p => p.id === projectId), [projects, projectId]);
+
+    useEffect(() => {
+        if (domain && projectId) {
+            dispatch(fetchProject({ domain, projectId }));
+        }
+    }, [dispatch, domain, projectId]);
 
     // Aggregate all photos from events
     const allPhotos = useMemo(() => {
@@ -35,7 +43,15 @@ function ProjectDetails() {
             .flatMap(event => event.images || []);
     }, [project]);
 
-    if (isLoading) {
+    // Aggregate selected photos from collections
+    const selectedPhotos = useMemo(() => {
+        if (!project || !project.collections) return [];
+        return project.collections
+            .flatMap(c => c.uploadedFiles || [])
+            .filter(f => f.status === 'selected');
+    }, [project]);
+
+    if (isLoading && !project) {
         return (
             <main className="project-details-container">
                 <div className="loading-state">Loading project details...</div>
@@ -90,7 +106,7 @@ function ProjectDetails() {
             </MainHeader>
 
             <div className="project-content folder-content">
-                <div className="section-header">{project.collections?.length + 1 || 0} Folders</div>
+                <div className="section-header">{ (project.collections?.length || 0) + 1 } Folders</div>
                 
                 <div className={`folders-section ${viewMode}`}>
                     {/* All Photos Folder */}

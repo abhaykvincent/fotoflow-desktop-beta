@@ -48,12 +48,34 @@ $border-color: #E0E0E0;
             .folder-card {
                 @include folder-card-base;
 
+                &.active {
+                    background-color: white;
+                    border: 2px solid $folder-blue-light;
+                }
+
                 // Specific icon colors/size
                 .folder-icon {
+                    position: relative;
                     svg {
                         width: 100px;
                         .folder-body { fill: lighten($folder-blue-light,10%) }
                         .folder-tab { fill: darken($folder-blue-light, 10%); } 
+                    }
+
+                    .status-icon {
+                        position: absolute;
+                        bottom: 15px;
+                        right: 15px;
+                        background: white;
+                        border-radius: 50%;
+                        width: 24px;
+                        height: 24px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 14px;
+                        color: #FFD700;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
                     }
                 }
                 &.all-photos .folder-icon {

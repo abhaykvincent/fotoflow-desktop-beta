@@ -131,8 +131,13 @@ ipcMain.handle('open-selected-folder', async (event, { originalPaths }) => {
         shell.openPath(selectedPath);
         return { status: 'success' };
       } else if (fs.existsSync(folderPath)) {
-        shell.openPath(folderPath);
-        return { status: 'success' };
+        // Parent folder exists but 'Selected' is missing
+        return { 
+          status: 'error', 
+          code: 'SELECTED_FOLDER_MISSING', 
+          message: 'The "Selected" folder was not found. Re-exporting...',
+          foundParentPath: folderPath
+        };
       }
     }
     return { status: 'error', message: 'None of the saved paths could be found on this computer.' };

@@ -87,40 +87,8 @@ function SelectedPhotos() {
         dispatch(openPreview({ images: selectedPhotos, index }));
     };
 
-    const handleOpenInFinder = async () => {
-        if (!currentCollection || !currentCollection.originalPaths?.length) return;
-
+    const performExport = async (folderPath) => {
         try {
-            const result = await window.electron.openSelectedFolder({ 
-                originalPaths: currentCollection.originalPaths 
-            });
-            if (result.status === 'error') {
-                dispatch(showAlert({
-                    type: 'error',
-                    message: result.message
-                }));
-            }
-        } catch (error) {
-            console.error('Failed to open folder:', error);
-        }
-    };
-
-    const handleExport = async () => {
-        if (selectedPhotos.length === 0) return;
-
-        if (!window.electron) {
-            console.error('Electron bridge (window.electron) not found. Check if the app was restarted and preload.js exists.');
-            dispatch(showAlert({
-                type: 'error',
-                message: 'Native export is not available in this environment. Please restart the app.'
-            }));
-            return;
-        }
-
-        try {
-            const folderPath = await window.electron.selectDirectory();
-            if (!folderPath) return;
-
             setIsExporting(true);
             const photoNames = selectedPhotos.map(p => p.name);
             
@@ -159,6 +127,52 @@ function SelectedPhotos() {
         } finally {
             setIsExporting(false);
         }
+    };
+
+    const handleOpenInFinder = async () => {
+        if (!currentCollection || !currentCollection.originalPaths?.length) return;
+
+        try {
+            const result = await window.electron.openSelectedFolder({ 
+                originalPaths: currentCollection.originalPaths 
+            });
+
+            if (result.status === 'error') {
+                if (result.code === 'SELECTED_FOLDER_MISSING') {
+                    // Automatically re-export if the Selected folder is missing but parent exists
+                    dispatch(showAlert({
+                        type: 'info',
+                        message: 'Selected folder missing. Re-exporting to original location...'
+                    }));
+                    await performExport(result.foundParentPath);
+                } else {
+                    dispatch(showAlert({
+                        type: 'error',
+                        message: result.message
+                    }));
+                }
+            }
+        } catch (error) {
+            console.error('Failed to open folder:', error);
+        }
+    };
+
+    const handleExport = async () => {
+        if (selectedPhotos.length === 0) return;
+
+        if (!window.electron) {
+            console.error('Electron bridge (window.electron) not found. Check if the app was restarted and preload.js exists.');
+            dispatch(showAlert({
+                type: 'error',
+                message: 'Native export is not available in this environment. Please restart the app.'
+            }));
+            return;
+        }
+
+        const folderPath = await window.electron.selectDirectory();
+        if (!folderPath) return;
+
+        await performExport(folderPath);
     };
 
     return (

@@ -56,21 +56,39 @@ ipcMain.handle('export-photos', async (event, { folderPath, photoNames }) => {
     
     // We use a synchronous walk for simplicity in building the map, 
     // but the actual copying is done with promises.
-    function walk(dir) {
-      const entries = fs.readdirSync(dir, { withFileTypes: true });
-      for (const entry of entries) {
-        const fullPath = path.join(dir, entry.name);
-        if (entry.isDirectory()) {
-          if (entry.name !== 'Selected') {
-            walk(fullPath);
+    function walk(dir, skipDir = null) {
+      if (!fs.existsSync(dir)) return;
+      try {
+        const entries = fs.readdirSync(dir, { withFileTypes: true });
+        for (const entry of entries) {
+          const fullPath = path.join(dir, entry.name);
+          if (entry.isDirectory()) {
+            if (entry.name !== 'Selected' && fullPath !== skipDir) {
+              walk(fullPath, skipDir);
+            }
+          } else {
+            // Only add if not already present to respect the priority of the original folder
+            if (!allFilesMap.has(entry.name.toLowerCase())) {
+              allFilesMap.set(entry.name.toLowerCase(), fullPath);
+            }
           }
-        } else {
-          allFilesMap.set(entry.name.toLowerCase(), fullPath);
         }
+      } catch (err) {
+        console.error(`Error walking directory ${dir}:`, err);
       }
     }
 
+    // 1. Walk the primary directory
     walk(folderPath);
+
+    // 2. If some photos are missing, search in the parent directory (nearby)
+    const missingCount = photoNames.filter(name => !allFilesMap.has(name.toLowerCase())).length;
+    if (missingCount > 0) {
+      const parentPath = path.dirname(folderPath);
+      if (fs.existsSync(parentPath) && parentPath !== folderPath) {
+        walk(parentPath, folderPath); // skip folderPath as it was already scanned
+      }
+    }
 
     // Copy files in parallel or sequence. For local files, sequence or small chunks are better.
     await Promise.all(photoNames.map(async (name) => {
@@ -130,7 +148,7 @@ ipcMain.handle('reveal-in-explorer', async (event, { fileName, originalPaths }) 
   }
 });
 
-ipcMain.handle('open-selected-folder', async (event, { originalPaths }) => {
+ipcMain.handle('open-selected-folder', async (event, { originalPaths, photoNames }) => {
   try {
     if (!originalPaths || originalPaths.length === 0) return { status: 'error', message: 'No paths saved' };
 
@@ -138,6 +156,19 @@ ipcMain.handle('open-selected-folder', async (event, { originalPaths }) => {
       // 1. Check saved folderPath/Selected
       const selectedPath = path.join(folderPath, 'Selected');
       if (fs.existsSync(selectedPath)) {
+        // If we have photoNames, verify they all exist in the Selected folder
+        if (photoNames && Array.isArray(photoNames)) {
+          const missingCount = photoNames.filter(name => !fs.existsSync(path.join(selectedPath, name))).length;
+          if (missingCount > 0) {
+            return {
+              status: 'error',
+              code: 'FILES_MISSING',
+              message: `${missingCount} photos are missing from the Selected folder.`,
+              foundParentPath: folderPath,
+              missingCount
+            };
+          }
+        }
         shell.openPath(selectedPath);
         return { status: 'success' };
       }
@@ -147,7 +178,7 @@ ipcMain.handle('open-selected-folder', async (event, { originalPaths }) => {
         return { 
           status: 'error', 
           code: 'SELECTED_FOLDER_MISSING', 
-          message: 'Selected folder missing. Re-exporting...',
+          message: 'Selected folder missing.',
           foundParentPath: folderPath
         };
       }

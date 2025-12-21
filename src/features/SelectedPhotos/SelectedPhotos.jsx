@@ -31,15 +31,16 @@ function SelectedPhotos() {
     useEffect(() => {
         if (domain && projectId) {
             dispatch(fetchProject({ domain, projectId }));
-            dispatch(fetchImages({ domain, projectId, collectionId: 'selected' }));
         }
     }, [dispatch, domain, projectId]);
 
-    // Aggregate selected photos from collectionImages
+    // Aggregate selected photos from all collections
     const selectedPhotos = useMemo(() => {
-        if (!project || !project.collectionImages) return [];
+        if (!project || !project.collections) return [];
         
-        let photos = project.collectionImages.filter(f => f.status === 'selected');
+        let photos = project.collections
+            .flatMap(c => c.uploadedFiles || [])
+            .filter(f => f.status === 'selected');
 
         if (searchQuery) {
             photos = photos.filter(photo => 

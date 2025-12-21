@@ -15,7 +15,7 @@ const initialState = {
   },
   currentStudio: {
     name: 'Guest 2024',
-    domain:'guest'
+    domain:'monalisa'
   },
   limits:{
     storage: {

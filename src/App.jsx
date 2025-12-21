@@ -68,8 +68,8 @@ export default function App() {
               <Route index element={<Navigate to="home" replace />} />
               <Route path="home" element={<Home />} />
               <Route path="project/:projectId" element={<ProjectDetails />} />
-              <Route path="project/:projectId/collection/selected" element={<SelectedPhotos />} />
               <Route path="project/:projectId/collection/:collectionId" element={<CollectionDetails />} />
+              <Route path="project/:projectId/collection/:collectionId/selected" element={<SelectedPhotos />} />
           </Route>
           
         </Route>

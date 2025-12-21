@@ -1,6 +1,7 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const webpack = require('webpack');
+const Dotenv = require('dotenv-webpack');
 
 module.exports = {
   mode: 'development',
@@ -8,12 +9,14 @@ module.exports = {
   target: 'electron-renderer',
   output: {
     path: path.resolve(__dirname, 'dist'),
-    filename: 'renderer.js'
+    filename: 'renderer.js',
+    publicPath: '/'
   },
   devServer: {
     static: {
       directory: path.join(__dirname, 'dist'),
     },
+    historyApiFallback: true,
     compress: true,
     port: 8080,
     hot: true,
@@ -30,6 +33,22 @@ module.exports = {
         use: {
           loader: 'babel-loader'
         }
+      },
+      {
+        test: /\.(css|scss|sass)$/,
+        use: [
+          'style-loader',
+          'css-loader',
+          'sass-loader'
+        ]
+      },
+      {
+        test: /\.(png|svg|jpg|jpeg|gif)$/i,
+        type: 'asset/resource',
+      },
+      {
+        test: /\.(woff|woff2|eot|ttf|otf)$/i,
+        type: 'asset/resource',
       }
     ]
   },
@@ -39,6 +58,9 @@ module.exports = {
     }),
     new webpack.ProvidePlugin({
       global: 'globalThis'
+    }),
+    new Dotenv({
+      path: process.env.NODE_ENV === 'production' ? './.env.production' : './.env.development'
     })
   ],
   resolve: {

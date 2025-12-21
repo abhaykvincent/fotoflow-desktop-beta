@@ -1,0 +1,19 @@
+@import '../../style/variables';
+
+.main-layout {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    font-family: 'Product Sans', sans-serif;
+    background-color: #FFFFFF;
+    overflow: hidden;
+
+    .content-area {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden; // Let children handle scroll if needed
+        box-shadow:  1px 0px 2px 0px rgba(0, 0, 0, 0.2);
+
+    }
+}

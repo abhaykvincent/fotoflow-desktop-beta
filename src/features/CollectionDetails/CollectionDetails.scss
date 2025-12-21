@@ -1,0 +1,112 @@
+@import '../../style/variables';
+@import '../../style/shared-layout';
+
+// Colors - Reusing from Home/ProjectDetails for consistency
+$bg-main: $light-3;
+$text-primary: $dark-0;
+$text-secondary: $gray-default-light;
+$folder-blue-light: $cyan-default-dark;
+$folder-blue-dark: $cyan-default-light;
+$green-success: $green-default-light;
+$border-color: #E0E0E0;
+
+.collection-details-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: $bg-main;
+    overflow-y: auto;
+    padding: 0;
+    height: 100%;
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .main-header {
+        @include main-header($bg-main, 16px 8px);
+        border-bottom: 1px solid $border-color;
+    }
+
+    .collection-content {
+        padding: 24px 32px;
+
+        .section-header {
+            font-size: 0.9rem;
+            color: $text-secondary;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .folders-section {
+            margin-bottom: 40px;
+            @include folders-section-grid;
+            
+            .folder-card {
+                @include folder-card-base;
+
+                &.active {
+                    background-color: white;
+                    border: 2px solid $folder-blue-light;
+                }
+
+                .folder-icon {
+                    margin-bottom: 8px;
+                    position: relative;
+                    svg {
+                        width: 100px;
+                        height: auto;
+                        .folder-body { fill: lighten($folder-blue-light,1%); }
+                        .folder-tab { fill: darken($folder-blue-light, 20%); } 
+                    }
+
+                    .status-icon {
+                        position: absolute;
+                        bottom: 10px;
+                        right: 15px;
+                        background: white;
+                        border-radius: 50%;
+                        width: 24px;
+                        height: 24px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 14px;
+                        color: #FFD700;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                    }
+                }
+
+                .folder-info {
+                    text-align: left;
+                    
+                    .folder-name {
+                        font-size: 0.95rem;
+                        font-weight: 600;
+                        color: $text-primary;
+                        margin-bottom: 2px;
+
+                        margin-top: 8px*2;
+                    }
+                    
+                    .folder-count {
+                        font-size: 0.75rem;
+                        color: $green-success;
+                        font-weight: 500;
+                    }
+                }
+            }
+        }
+
+        .photos-section {
+            .photos-grid {
+                @include photos-section-grid;
+                
+                .photo-card {
+                    @include photo-card-base;
+                }
+            }
+        }
+    }
+}

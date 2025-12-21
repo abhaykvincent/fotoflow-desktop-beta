@@ -1,13 +1,24 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
 const path = require('path');
+const fs = require('fs');
 
 function createWindow() {
+  const preloadPath = path.join(app.getAppPath(), 'src', 'preload.js');
+  console.log('Main process dir:', __dirname);
+  console.log('App path:', app.getAppPath());
+  console.log('Attempting to load preload from:', preloadPath);
+  
+  if (!fs.existsSync(preloadPath)) {
+    console.error('CRITICAL: Preload script NOT FOUND at:', preloadPath);
+  }
+
   const win = new BrowserWindow({
     width: 1200,
     height: 800,
     webPreferences: {
       nodeIntegration: true,
-      contextIsolation: false
+      contextIsolation: false,
+      preload: path.join(__dirname, 'preload.js')
     }
   });
 
@@ -19,6 +30,76 @@ function createWindow() {
     win.loadFile(path.join(__dirname, '../dist/index.html'));
   }
 }
+
+// IPC Handlers
+ipcMain.handle('select-directory', async () => {
+  const result = await dialog.showOpenDialog({
+    properties: ['openDirectory']
+  });
+  if (result.canceled) return null;
+  return result.filePaths[0];
+});
+
+ipcMain.handle('export-photos', async (event, { folderPath, photoNames }) => {
+  try {
+    const selectedDir = path.join(folderPath, 'Selected');
+    if (!fs.existsSync(selectedDir)) {
+      await fs.promises.mkdir(selectedDir, { recursive: true });
+    }
+
+    const results = {
+      success: [],
+      failed: []
+    };
+
+    const allFilesMap = new Map();
+    
+    // We use a synchronous walk for simplicity in building the map, 
+    // but the actual copying is done with promises.
+    function walk(dir) {
+      const entries = fs.readdirSync(dir, { withFileTypes: true });
+      for (const entry of entries) {
+        const fullPath = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          if (entry.name !== 'Selected') {
+            walk(fullPath);
+          }
+        } else {
+          allFilesMap.set(entry.name.toLowerCase(), fullPath);
+        }
+      }
+    }
+
+    walk(folderPath);
+
+    // Copy files in parallel or sequence. For local files, sequence or small chunks are better.
+    await Promise.all(photoNames.map(async (name) => {
+      const sourcePath = allFilesMap.get(name.toLowerCase());
+      if (sourcePath) {
+        const destPath = path.join(selectedDir, name);
+        try {
+          await fs.promises.copyFile(sourcePath, destPath);
+          results.success.push(name);
+        } catch (copyErr) {
+          console.error(`Failed to copy ${name}:`, copyErr);
+          results.failed.push(name);
+        }
+      } else {
+        results.failed.push(name);
+      }
+    }));
+
+    // Open the folder in native file explorer
+    if (results.success.length > 0) {
+      shell.openPath(selectedDir);
+    }
+
+    return { status: 'success', results };
+  } catch (error) {
+    console.error('Export error:', error);
+    return { status: 'error', message: error.message };
+  }
+});
 
 app.whenReady().then(createWindow);
 

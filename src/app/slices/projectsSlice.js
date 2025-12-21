@@ -379,9 +379,25 @@ const projectsSlice = createSlice({
         state.data = state.data.map((project) => {
           if (project.id === projectId) {
             const originalPaths = project.originalPaths || [];
-            if (!originalPaths.includes(path)) {
-              return { ...project, originalPaths: [...originalPaths, path] };
-            }
+            
+            // Update collections array
+            const updatedCollections = (project.collections || []).map(col => ({
+                ...col,
+                originalPaths: col.originalPaths 
+                    ? Array.from(new Set([...col.originalPaths, path])) 
+                    : [path]
+            }));
+
+            // Only update if path is new to project.originalPaths to avoid unnecessary spread
+            const newOriginalPaths = originalPaths.includes(path) 
+                ? originalPaths 
+                : [...originalPaths, path];
+
+            return { 
+                ...project, 
+                originalPaths: newOriginalPaths,
+                collections: updatedCollections
+            };
           }
           return project;
         });

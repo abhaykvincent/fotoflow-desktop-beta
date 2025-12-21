@@ -379,10 +379,22 @@ export const addOriginalPathToProject = async (domain, projectId, path) => {
     const projectDocRef = doc(db, 'studios', domain, 'projects', projectId);
 
     try {
+        const projectSnap = await getDoc(projectDocRef);
+        if (!projectSnap.exists()) throw new Error("Project not found");
+        
+        const projectData = projectSnap.data();
+        const updatedCollections = (projectData.collections || []).map(col => ({
+            ...col,
+            originalPaths: col.originalPaths 
+                ? Array.from(new Set([...col.originalPaths, path])) 
+                : [path]
+        }));
+
         await updateDoc(projectDocRef, {
-            originalPaths: arrayUnion(path)
+            originalPaths: arrayUnion(path),
+            collections: updatedCollections
         });
-        console.log(`Original path added to project ${projectId} successfully.`);
+        console.log(`Original path added to project ${projectId} and its collections successfully.`);
     } catch (error) {
         console.error('Error adding original path:', error.message);
         throw error;

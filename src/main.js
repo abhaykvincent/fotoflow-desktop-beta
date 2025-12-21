@@ -1,14 +1,23 @@
-const { app, BrowserWindow, ipcMain, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
 function createWindow() {
+  const preloadPath = path.join(app.getAppPath(), 'src', 'preload.js');
+  console.log('Main process dir:', __dirname);
+  console.log('App path:', app.getAppPath());
+  console.log('Attempting to load preload from:', preloadPath);
+  
+  if (!fs.existsSync(preloadPath)) {
+    console.error('CRITICAL: Preload script NOT FOUND at:', preloadPath);
+  }
+
   const win = new BrowserWindow({
     width: 1200,
     height: 800,
     webPreferences: {
-      nodeIntegration: false,
-      contextIsolation: true,
+      nodeIntegration: true,
+      contextIsolation: false,
       preload: path.join(__dirname, 'preload.js')
     }
   });

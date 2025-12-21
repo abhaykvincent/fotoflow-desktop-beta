@@ -80,6 +80,15 @@ function SelectedPhotos() {
     const handleExport = async () => {
         if (selectedPhotos.length === 0) return;
 
+        if (!window.electron) {
+            console.error('Electron bridge (window.electron) not found. Check if the app was restarted and preload.js exists.');
+            dispatch(showAlert({
+                type: 'error',
+                message: 'Native export is not available in this environment. Please restart the app.'
+            }));
+            return;
+        }
+
         try {
             const folderPath = await window.electron.selectDirectory();
             if (!folderPath) return;

@@ -1,6 +1,10 @@
-const { contextBridge, ipcRenderer } = require('electron');
+const { ipcRenderer } = require('electron');
 
-contextBridge.exposeInMainWorld('electron', {
+console.log('--- PRELOAD SCRIPT INITIALIZING (COMPAT MODE) ---');
+
+window.electron = {
     selectDirectory: () => ipcRenderer.invoke('select-directory'),
     exportPhotos: (data) => ipcRenderer.invoke('export-photos', data)
-});
+};
+
+console.log('--- PRELOAD SCRIPT LOADED ---');

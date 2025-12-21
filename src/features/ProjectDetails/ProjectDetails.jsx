@@ -94,7 +94,7 @@ function ProjectDetails() {
                 
                 <div className={`folders-section ${viewMode}`}>
                     {/* All Photos Folder */}
-                    <div className="folder-card" onClick={() => handleFolderClick('all')}>
+                    <div className="folder-card all-photos" onClick={() => handleFolderClick('all')}>
                         <div className="folder-icon">
                             <svg width="100" height="80" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path className="folder-tab" d="M40 0L50 10H95C97.7614 10 100 12.2386 100 15V75C100 77.7614 97.7614 80 95 80H5C2.23858 80 0 77.7614 0 75V5C0 2.23858 2.23858 0 5 0H40Z" />

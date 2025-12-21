@@ -52,8 +52,15 @@ $border-color: #E0E0E0;
                 .folder-icon {
                     svg {
                         width: 100px;
-                        .folder-body { fill: $folder-blue-light; }
-                        .folder-tab { fill: darken($folder-blue-light, 20%); } 
+                        .folder-body { fill: lighten($folder-blue-light,10%) }
+                        .folder-tab { fill: darken($folder-blue-light, 10%); } 
+                    }
+                }
+                &.all-photos .folder-icon {
+                    svg {
+                        width: 100px;
+                        .folder-body { fill: lighten($folder-blue-light,0%) }
+                        .folder-tab { fill: darken($folder-blue-light, 10%); } 
                     }
                 }
 

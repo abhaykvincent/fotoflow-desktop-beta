@@ -133,24 +133,17 @@ function SelectedPhotos() {
         if (!currentCollection || !currentCollection.originalPaths?.length) return;
 
         try {
+            const photoNames = selectedPhotos.map(p => p.name);
             const result = await window.electron.openSelectedFolder({ 
-                originalPaths: currentCollection.originalPaths 
+                originalPaths: currentCollection.originalPaths,
+                photoNames
             });
 
             if (result.status === 'error') {
-                if (result.code === 'SELECTED_FOLDER_MISSING') {
-                    // Automatically re-export if the Selected folder is missing but parent exists
-                    dispatch(showAlert({
-                        type: 'info',
-                        message: 'Selected folder missing. Re-exporting to original location...'
-                    }));
-                    await performExport(result.foundParentPath);
-                } else {
-                    dispatch(showAlert({
-                        type: 'error',
-                        message: result.message
-                    }));
-                }
+                dispatch(showAlert({
+                    type: 'error',
+                    message: result.message
+                }));
             }
         } catch (error) {
             console.error('Failed to open folder:', error);

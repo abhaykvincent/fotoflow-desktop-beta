@@ -49,7 +49,8 @@ ipcMain.handle('export-photos', async (event, { folderPath, photoNames }) => {
 
     const results = {
       success: [],
-      failed: []
+      failed: [],
+      skipped: []
     };
 
     const allFilesMap = new Map();
@@ -74,9 +75,15 @@ ipcMain.handle('export-photos', async (event, { folderPath, photoNames }) => {
 
     // Copy files in parallel or sequence. For local files, sequence or small chunks are better.
     await Promise.all(photoNames.map(async (name) => {
+      const destPath = path.join(selectedDir, name);
+      
+      if (fs.existsSync(destPath)) {
+        results.skipped.push(name);
+        return;
+      }
+
       const sourcePath = allFilesMap.get(name.toLowerCase());
       if (sourcePath) {
-        const destPath = path.join(selectedDir, name);
         try {
           await fs.promises.copyFile(sourcePath, destPath);
           results.success.push(name);
@@ -90,7 +97,7 @@ ipcMain.handle('export-photos', async (event, { folderPath, photoNames }) => {
     }));
 
     // Open the folder in native file explorer
-    if (results.success.length > 0) {
+    if (results.success.length > 0 || results.skipped.length > 0) {
       shell.openPath(selectedDir);
     }
 
@@ -130,7 +137,7 @@ ipcMain.handle('reveal-in-explorer', async (event, { fileName, originalPaths }) 
   }
 });
 
-ipcMain.handle('open-selected-folder', async (event, { originalPaths }) => {
+ipcMain.handle('open-selected-folder', async (event, { originalPaths, photoNames }) => {
   try {
     if (!originalPaths || originalPaths.length === 0) return { status: 'error', message: 'No paths saved' };
 
@@ -138,18 +145,80 @@ ipcMain.handle('open-selected-folder', async (event, { originalPaths }) => {
       // 1. Check saved folderPath/Selected
       const selectedPath = path.join(folderPath, 'Selected');
       if (fs.existsSync(selectedPath)) {
+        // Repair Logic: Check if any selected photos are missing in the folder
+        const existingFiles = new Set(fs.readdirSync(selectedPath).map(n => n.toLowerCase()));
+        const missingFiles = photoNames.filter(name => !existingFiles.has(name.toLowerCase()));
+
+        if (missingFiles.length > 0) {
+          console.log(`Repairing folder: ${missingFiles.length} files missing.`);
+          const allFilesMap = new Map();
+          function walk(dir) {
+            if (!fs.existsSync(dir)) return;
+            const entries = fs.readdirSync(dir, { withFileTypes: true });
+            for (const entry of entries) {
+              const fullPath = path.join(dir, entry.name);
+              if (entry.isDirectory()) {
+                if (entry.name !== 'Selected') walk(fullPath);
+              } else {
+                allFilesMap.set(entry.name.toLowerCase(), fullPath);
+              }
+            }
+          }
+          walk(folderPath);
+
+          // If some still missing, try parent master (vicinity search)
+          if (missingFiles.some(m => !allFilesMap.has(m.toLowerCase()))) {
+            walk(path.dirname(folderPath));
+          }
+
+          for (const name of missingFiles) {
+            const sourcePath = allFilesMap.get(name.toLowerCase());
+            if (sourcePath) {
+              try {
+                await fs.promises.copyFile(sourcePath, path.join(selectedPath, name));
+              } catch (e) {}
+            }
+          }
+        }
+
         shell.openPath(selectedPath);
         return { status: 'success' };
       }
 
       // 2. Check saved folderPath itself
       if (fs.existsSync(folderPath)) {
-        return { 
-          status: 'error', 
-          code: 'SELECTED_FOLDER_MISSING', 
-          message: 'Selected folder missing. Re-exporting...',
-          foundParentPath: folderPath
-        };
+        // Automatically re-export/create if Selected is missing but parent exists
+        const selectedPath = path.join(folderPath, 'Selected');
+        if (!fs.existsSync(selectedPath)) {
+          fs.mkdirSync(selectedPath, { recursive: true });
+        }
+        
+        // Use a simple repair logic here too
+        const allFilesMap = new Map();
+        function walk(dir) {
+          const entries = fs.readdirSync(dir, { withFileTypes: true });
+          for (const entry of entries) {
+            const fullPath = path.join(dir, entry.name);
+            if (entry.isDirectory()) {
+              if (entry.name !== 'Selected') walk(fullPath);
+            } else {
+              allFilesMap.set(entry.name.toLowerCase(), fullPath);
+            }
+          }
+        }
+        walk(folderPath);
+
+        for (const name of photoNames) {
+          const sourcePath = allFilesMap.get(name.toLowerCase());
+          if (sourcePath) {
+            try {
+              await fs.promises.copyFile(sourcePath, path.join(selectedPath, name));
+            } catch (e) {}
+          }
+        }
+
+        shell.openPath(selectedPath);
+        return { status: 'success' };
       }
 
       // 3. Search in the parent directory (case where master folder was moved/renamed)

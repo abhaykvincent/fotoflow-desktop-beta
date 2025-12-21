@@ -73,7 +73,7 @@ ipcMain.handle('export-photos', async (event, { folderPath, photoNames }) => {
     walk(folderPath);
 
     // Copy files in parallel or sequence. For local files, sequence or small chunks are better.
-    for (const name of photoNames) {
+    await Promise.all(photoNames.map(async (name) => {
       const sourcePath = allFilesMap.get(name.toLowerCase());
       if (sourcePath) {
         const destPath = path.join(selectedDir, name);
@@ -87,6 +87,11 @@ ipcMain.handle('export-photos', async (event, { folderPath, photoNames }) => {
       } else {
         results.failed.push(name);
       }
+    }));
+
+    // Open the folder in native file explorer
+    if (results.success.length > 0) {
+      shell.openPath(selectedDir);
     }
 
     return { status: 'success', results };

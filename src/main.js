@@ -106,15 +106,24 @@ ipcMain.handle('reveal-in-explorer', async (event, { fileName, originalPaths }) 
     if (!originalPaths || originalPaths.length === 0) return { status: 'error', message: 'No original paths found' };
 
     for (const folderPath of originalPaths) {
-      // Search recursively in each original path
-      const foundPath = findFileRecursive(folderPath, fileName);
+      // 1. Try exact/recursive search in saved path
+      let foundPath = fs.existsSync(folderPath) ? findFileRecursive(folderPath, fileName) : null;
+      
+      // 2. If not found, search in the parent and siblings (one level up)
+      if (!foundPath) {
+        const parentPath = path.dirname(folderPath);
+        if (fs.existsSync(parentPath) && parentPath !== folderPath) {
+          foundPath = findFileRecursive(parentPath, fileName);
+        }
+      }
+
       if (foundPath) {
         shell.showItemInFolder(foundPath);
         return { status: 'success' };
       }
     }
 
-    return { status: 'error', message: 'File not found in any of the original paths' };
+    return { status: 'error', message: 'File could not be located in the original or nearby folders.' };
   } catch (error) {
     console.error('Reveal error:', error);
     return { status: 'error', message: error.message };
@@ -126,21 +135,46 @@ ipcMain.handle('open-selected-folder', async (event, { originalPaths }) => {
     if (!originalPaths || originalPaths.length === 0) return { status: 'error', message: 'No paths saved' };
 
     for (const folderPath of originalPaths) {
+      // 1. Check saved folderPath/Selected
       const selectedPath = path.join(folderPath, 'Selected');
       if (fs.existsSync(selectedPath)) {
         shell.openPath(selectedPath);
         return { status: 'success' };
-      } else if (fs.existsSync(folderPath)) {
-        // Parent folder exists but 'Selected' is missing
+      }
+
+      // 2. Check saved folderPath itself
+      if (fs.existsSync(folderPath)) {
         return { 
           status: 'error', 
           code: 'SELECTED_FOLDER_MISSING', 
-          message: 'The "Selected" folder was not found. Re-exporting...',
+          message: 'Selected folder missing. Re-exporting...',
           foundParentPath: folderPath
         };
       }
+
+      // 3. Search in the parent directory (case where master folder was moved/renamed)
+      const parentPath = path.dirname(folderPath);
+      if (fs.existsSync(parentPath)) {
+        const targetFolderName = path.basename(folderPath);
+        const entries = fs.readdirSync(parentPath, { withFileTypes: true });
+        
+        // Look for any "Selected" folder nearby or a folder that might be our master folder
+        for (const entry of entries) {
+          if (entry.isDirectory()) {
+            const possibleSelected = path.join(parentPath, entry.name, 'Selected');
+            if (fs.existsSync(possibleSelected)) {
+              shell.openPath(possibleSelected);
+              return { status: 'success' };
+            }
+          }
+        }
+
+        // Fallback: Just open the parent if we're lost
+        shell.openPath(parentPath);
+        return { status: 'success' };
+      }
     }
-    return { status: 'error', message: 'None of the saved paths could be found on this computer.' };
+    return { status: 'error', message: 'None of the saved or nearby paths could be found.' };
   } catch (error) {
     console.error('Open folder error:', error);
     return { status: 'error', message: error.message };

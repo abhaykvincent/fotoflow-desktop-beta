@@ -4,7 +4,8 @@ console.log('--- PRELOAD SCRIPT INITIALIZING (COMPAT MODE) ---');
 
 window.electron = {
     selectDirectory: () => ipcRenderer.invoke('select-directory'),
-    exportPhotos: (data) => ipcRenderer.invoke('export-photos', data)
+    exportPhotos: (data) => ipcRenderer.invoke('export-photos', data),
+    revealInExplorer: (data) => ipcRenderer.invoke('reveal-in-explorer', data)
 };
 
 console.log('--- PRELOAD SCRIPT LOADED ---');

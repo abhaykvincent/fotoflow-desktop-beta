@@ -101,6 +101,41 @@ ipcMain.handle('export-photos', async (event, { folderPath, photoNames }) => {
   }
 });
 
+ipcMain.handle('reveal-in-explorer', async (event, { fileName, originalPaths }) => {
+  try {
+    if (!originalPaths || originalPaths.length === 0) return { status: 'error', message: 'No original paths found' };
+
+    for (const folderPath of originalPaths) {
+      // Search recursively in each original path
+      const foundPath = findFileRecursive(folderPath, fileName);
+      if (foundPath) {
+        shell.showItemInFolder(foundPath);
+        return { status: 'success' };
+      }
+    }
+
+    return { status: 'error', message: 'File not found in any of the original paths' };
+  } catch (error) {
+    console.error('Reveal error:', error);
+    return { status: 'error', message: error.message };
+  }
+});
+
+// Helper function to find a file recursively
+function findFileRecursive(dir, fileName) {
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      const found = findFileRecursive(fullPath, fileName);
+      if (found) return found;
+    } else if (entry.name.toLowerCase() === fileName.toLowerCase()) {
+      return fullPath;
+    }
+  }
+  return null;
+}
+
 app.whenReady().then(createWindow);
 
 app.on('window-all-closed', () => {

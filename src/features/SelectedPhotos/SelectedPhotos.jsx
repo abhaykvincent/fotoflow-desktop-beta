@@ -41,7 +41,11 @@ function SelectedPhotos() {
         if (!project || !project.collections) return [];
         
         let photos = project.collections
-            .flatMap(c => c.uploadedFiles || [])
+            .flatMap(c => (c.uploadedFiles || []).map(f => ({
+                ...f,
+                collectionId: c.id,
+                originalPaths: c.originalPaths || []
+            })))
             .filter(f => f.status === 'selected');
 
         if (searchQuery) {

@@ -30,6 +30,11 @@ function SelectedPhotos() {
 
     const project = useMemo(() => projects.find(p => p.id === projectId), [projects, projectId]);
 
+    const currentCollection = useMemo(() => {
+        if (!project || !project.collections) return null;
+        return project.collections.find(c => c.id === collectionId);
+    }, [project, collectionId]);
+
     useEffect(() => {
         if (domain && projectId) {
             dispatch(fetchProject({ domain, projectId }));
@@ -41,6 +46,7 @@ function SelectedPhotos() {
         if (!project || !project.collections) return [];
         
         let photos = project.collections
+            .filter(c => c.id === collectionId) // Filter for the current collection
             .flatMap(c => (c.uploadedFiles || []).map(f => ({
                 ...f,
                 collectionId: c.id,
@@ -55,7 +61,7 @@ function SelectedPhotos() {
         }
 
         return photos;
-    }, [project, searchQuery]);
+    }, [project, collectionId, searchQuery]);
 
     if (isLoading && !project) {
         return (
@@ -79,6 +85,24 @@ function SelectedPhotos() {
 
     const handlePhotoClick = (index) => {
         dispatch(openPreview({ images: selectedPhotos, index }));
+    };
+
+    const handleOpenInFinder = async () => {
+        if (!currentCollection || !currentCollection.originalPaths?.length) return;
+
+        try {
+            const result = await window.electron.openSelectedFolder({ 
+                originalPaths: currentCollection.originalPaths 
+            });
+            if (result.status === 'error') {
+                dispatch(showAlert({
+                    type: 'error',
+                    message: result.message
+                }));
+            }
+        } catch (error) {
+            console.error('Failed to open folder:', error);
+        }
     };
 
     const handleExport = async () => {
@@ -155,13 +179,22 @@ function SelectedPhotos() {
                 
                 <HeaderRight>
                     {selectedPhotos.length > 0 && (
-                        <button 
-                            className={`export-btn ${isExporting ? 'loading' : ''}`} 
-                            onClick={handleExport}
-                            disabled={isExporting}
-                        >
-                            {isExporting ? 'Exporting...' : 'Export to Computer'}
-                        </button>
+                        currentCollection?.originalPaths?.length > 0 ? (
+                            <button 
+                                className="export-btn" 
+                                onClick={handleOpenInFinder}
+                            >
+                                Open in Finder
+                            </button>
+                        ) : (
+                            <button 
+                                className={`export-btn ${isExporting ? 'loading' : ''}`} 
+                                onClick={handleExport}
+                                disabled={isExporting}
+                            >
+                                {isExporting ? 'Exporting...' : 'Export to Computer'}
+                            </button>
+                        )
                     )}
                     <ViewControls viewMode={viewMode} setViewMode={setViewMode} />
                     <SearchBar 

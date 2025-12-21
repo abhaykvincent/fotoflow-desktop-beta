@@ -121,6 +121,27 @@ ipcMain.handle('reveal-in-explorer', async (event, { fileName, originalPaths }) 
   }
 });
 
+ipcMain.handle('open-selected-folder', async (event, { originalPaths }) => {
+  try {
+    if (!originalPaths || originalPaths.length === 0) return { status: 'error', message: 'No paths saved' };
+
+    for (const folderPath of originalPaths) {
+      const selectedPath = path.join(folderPath, 'Selected');
+      if (fs.existsSync(selectedPath)) {
+        shell.openPath(selectedPath);
+        return { status: 'success' };
+      } else if (fs.existsSync(folderPath)) {
+        shell.openPath(folderPath);
+        return { status: 'success' };
+      }
+    }
+    return { status: 'error', message: 'None of the saved paths could be found on this computer.' };
+  } catch (error) {
+    console.error('Open folder error:', error);
+    return { status: 'error', message: error.message };
+  }
+});
+
 // Helper function to find a file recursively
 function findFileRecursive(dir, fileName) {
   const entries = fs.readdirSync(dir, { withFileTypes: true });

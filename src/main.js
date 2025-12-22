@@ -50,6 +50,16 @@ if (!gotTheLock) {
 function handleAuthRedirect(url) {
   console.log('Auth redirect received:', url);
   if (mainWindow) {
+    // Bring to front and focus
+    if (mainWindow.isMinimized()) mainWindow.restore();
+    mainWindow.show();
+    mainWindow.focus();
+    
+    // On macOS, explicitly bring the app to the foreground
+    if (process.platform === 'darwin') {
+      app.focus({ steal: true });
+    }
+
     mainWindow.webContents.send('auth-callback', url);
   }
 }

@@ -22,8 +22,9 @@ if (!gotTheLock) {
       if (mainWindow.isMinimized()) mainWindow.restore();
       mainWindow.focus();
       
-      const url = commandLine.pop();
-      if (url && url.startsWith('fotoflow://')) {
+      // Find the URL in the command line arguments
+      const url = commandLine.find(arg => arg.startsWith('fotoflow://'));
+      if (url) {
         handleAuthRedirect(url);
       }
     }

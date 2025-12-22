@@ -2,36 +2,108 @@ const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
-function createWindow() {
-  const preloadPath = path.join(app.getAppPath(), 'src', 'preload.js');
-  console.log('Main process dir:', __dirname);
-  console.log('App path:', app.getAppPath());
-  console.log('Attempting to load preload from:', preloadPath);
-  
-  if (!fs.existsSync(preloadPath)) {
-    console.error('CRITICAL: Preload script NOT FOUND at:', preloadPath);
-  }
+// Set a unique name for the app
+app.name = 'FotoFlow-Desktop-Beta';
 
-  const win = new BrowserWindow({
+// setAppUserModelId is primarily for Windows taskbar grouping
+if (process.platform === 'win32') {
+  app.setAppUserModelId('com.fotoflow.desktop.beta');
+}
+
+console.log('--- Electron App Identity ---');
+console.log('App Name:', app.name);
+console.log('Executable Path:', process.execPath);
+console.log('-----------------------------');
+
+let mainWindow;
+
+const PROTOCOL = 'ff-beta-auth';
+
+if (process.defaultApp) {
+  if (process.argv.length >= 2) {
+    const success = app.setAsDefaultProtocolClient(PROTOCOL, process.execPath, [path.resolve(process.argv[1])]);
+    console.log(`Protocol [${PROTOCOL}] registration: ${success ? 'SUCCESS' : 'FAILED'}`);
+  }
+} else {
+  const success = app.setAsDefaultProtocolClient(PROTOCOL);
+  console.log(`Protocol [${PROTOCOL}] registration: ${success ? 'SUCCESS' : 'FAILED'}`);
+}
+
+const gotTheLock = app.requestSingleInstanceLock();
+
+if (!gotTheLock) {
+  app.quit();
+} else {
+  app.on('second-instance', (event, commandLine, workingDirectory) => {
+    if (mainWindow) {
+      if (mainWindow.isMinimized()) mainWindow.restore();
+      mainWindow.focus();
+      
+      const url = commandLine.find(arg => arg.startsWith(`${PROTOCOL}://`));
+      if (url) {
+        handleAuthRedirect(url);
+      }
+    }
+  });
+}
+
+function handleAuthRedirect(url) {
+  console.log('Auth redirect received:', url);
+  if (mainWindow) {
+    // Bring to front and focus
+    if (mainWindow.isMinimized()) mainWindow.restore();
+    mainWindow.show();
+    mainWindow.focus();
+    
+    // On macOS, explicitly bring the app to the foreground
+    if (process.platform === 'darwin') {
+      app.focus({ steal: true });
+    }
+
+    mainWindow.webContents.send('auth-callback', url);
+  }
+}
+
+function createWindow() {
+  mainWindow = new BrowserWindow({
     width: 1200,
     height: 800,
+    title: "FotoFlow Desktop Beta",
     webPreferences: {
-      nodeIntegration: true,
-      contextIsolation: false,
+      nodeIntegration: false,
+      contextIsolation: true,
       preload: path.join(__dirname, 'preload.js')
     }
   });
 
-  // Load the index.html from a url in development
   if (process.env.NODE_ENV === 'development') {
-    win.loadURL('http://localhost:8080');
-    win.webContents.openDevTools();
+    mainWindow.loadURL('http://localhost:8080');
   } else {
-    win.loadFile(path.join(__dirname, '../dist/index.html'));
+    mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
+  }
+
+  // Check if app was launched with a deep link
+  const url = process.argv.find(arg => arg.startsWith(`${PROTOCOL}://`));
+  if (url) {
+    mainWindow.webContents.on('did-finish-load', () => {
+      handleAuthRedirect(url);
+    });
   }
 }
 
+// macOS deep link handler
+app.on('open-url', (event, url) => {
+  event.preventDefault();
+  if (url.startsWith(`${PROTOCOL}://`)) {
+    handleAuthRedirect(url);
+  }
+});
+
 // IPC Handlers
+ipcMain.handle('open-external', async (event, url) => {
+  shell.openExternal(url);
+});
+
 ipcMain.handle('select-directory', async () => {
   const result = await dialog.showOpenDialog({
     properties: ['openDirectory']

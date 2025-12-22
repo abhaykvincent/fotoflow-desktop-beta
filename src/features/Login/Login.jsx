@@ -45,9 +45,10 @@ const LoginModal = () => {
       setLoading(true);
       trackEvent('login_attempt', { method: provider });
 
-      // The URL of the hosted auth handler that will redirect back to fotoflow://
-      // In a real scenario, this would be a Firebase Hosting URL
-      const authUrl = `https://fotoflow-studio.firebaseapp.com/desktop-auth?provider=${provider}&redirect=fotoflow://auth`;
+      // In development, we use the local Firebase Hosting emulator
+      const authUrl = process.env.NODE_ENV === 'development' 
+        ? `http://localhost:5000/desktop-auth?provider=${provider}&redirect=fotoflow://auth`
+        : `https://fotoflow-studio.firebaseapp.com/desktop-auth?provider=${provider}&redirect=fotoflow://auth`;
       
       if (window.electron && window.electron.openExternal) {
         await window.electron.openExternal(authUrl);

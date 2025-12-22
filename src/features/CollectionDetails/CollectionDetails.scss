@@ -78,22 +78,35 @@ $border-color: #E0E0E0;
                     }
                 }
 
+                
                 .folder-info {
-                    text-align: left;
-                    
                     .folder-name {
                         font-size: 0.95rem;
                         font-weight: 600;
                         color: $text-primary;
-                        margin-bottom: 2px;
+                        margin-bottom: 4px;
+                        margin-top: 8px*1;
 
-                        margin-top: 8px*2;
                     }
                     
-                    .folder-count {
-                        font-size: 0.75rem;
-                        color: $green-success;
-                        font-weight: 500;
+                    .item-count {
+                        font-size: 0.8rem;
+                        color: $text-secondary;
+                    }
+                }
+                .folder-info {
+                    .folder-name {
+                        font-size: 0.95rem;
+                        font-weight: 600;
+                        color: $text-primary;
+                        margin-bottom: 4px;
+                        margin-top: 8px*1;
+
+                    }
+                    
+                    .item-count {
+                        font-size: 0.8rem;
+                        color: $text-secondary;
                     }
                 }
             }

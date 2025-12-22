@@ -21,7 +21,7 @@ import ImagePreview from './components/ImagePreview/ImagePreview';
 
 // Utils
 import { isPublicPage } from './utils/publicPages';
-
+import './App.scss'
 export default function App() {
   const dispatch = useDispatch();
   const themeMode = useSelector(selectThemeMode);

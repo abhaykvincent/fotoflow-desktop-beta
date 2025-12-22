@@ -13,13 +13,14 @@ $green-success: $green-default-light;
     flex: 1;
     display: flex;
     flex-direction: column;
-    background-color: $bg-main;
+    background-color: var(--bg-primary);
     overflow-y: auto;
     padding: 0;
     height: 100%;
+    transition: background-color 0.3s ease;
 
     .main-header {
-        @include main-header($bg-main);
+        @include main-header(var(--header-bg));
     }
     .projects-content{
         padding: 8px*2 8px*4;
@@ -28,7 +29,7 @@ $green-success: $green-default-light;
 
     .section-header {
         font-size: 0.9rem;
-        color: $text-secondary;
+        color: var(--text-secondary);
         margin-bottom: 24px;
         font-weight: 500;
         margin-top: 16px;
@@ -43,8 +44,8 @@ $green-success: $green-default-light;
             // Specifics for Home project card
             .folder-icon {
                 svg {
-                    .folder-body { fill: $folder-blue-light; }
-                    .folder-tab { fill: darken($folder-blue-light, 20%); } 
+                    .folder-body { fill: var(--folder-body); }
+                    .folder-tab { fill: var(--folder-tab); } 
                 }
 
                 .project-cover-preview {
@@ -52,7 +53,7 @@ $green-success: $green-default-light;
                     height: 80px;
                     border-radius: 8px;
                     overflow: hidden;
-                    background-color: $gray6-default-light;
+                    background-color: var(--view-control-bg);
                     display: flex;
                     align-items: center;
                     justify-content: center;
@@ -86,7 +87,7 @@ $green-success: $green-default-light;
                 .project-name {
                     font-size: 0.95rem;
                     font-weight: 600;
-                    color: $text-primary;
+                    color: var(--text-primary);
                     margin: 0 0 4px 0;
                     white-space: nowrap;
                     overflow: hidden;
@@ -102,7 +103,7 @@ $green-success: $green-default-light;
                         color: $green-success;
                     }
                     &.empty {
-                        color: $text-secondary;
+                        color: var(--text-secondary);
                     }
                 }
             }

@@ -7,6 +7,7 @@ import uploadReducer from './slices/uploadSlice'
 import searchReducer from './slices/searchSlice'
 import loadingReducer from './slices/loadingSlice';
 import imagePreviewReducer from './slices/imagePreviewSlice';
+import themeReducer from './slices/themeSlice';
 
 export const store = configureStore({
   reducer: {
@@ -18,5 +19,6 @@ export const store = configureStore({
     upload: uploadReducer,
     loading: loadingReducer,
     imagePreview: imagePreviewReducer,
+    theme: themeReducer,
   },
 });

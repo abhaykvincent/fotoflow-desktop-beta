@@ -2,13 +2,9 @@ import React, { useEffect } from 'react';
 import { Navigate, Route, Routes, Outlet, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 
-// Utils
-
-// Stylesheets
-import './App.scss';
-
 // Redux
 import { fetchProjects } from './app/slices/projectsSlice';
+import { selectThemeMode } from './app/slices/themeSlice';
 
 // Featuress
 import Home from './features/Home/Home';
@@ -28,9 +24,29 @@ import { isPublicPage } from './utils/publicPages';
 // APP
 export default function App() {
   const dispatch = useDispatch();
+  const themeMode = useSelector(selectThemeMode);
 
   const defaultStudio = {name: "Monalisa", domain:"monalisa"};
   const isAuthenticated = true
+
+  useEffect(() => {
+    const applyTheme = (mode) => {
+      let theme = mode;
+      if (mode === 'system') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    };
+
+    applyTheme(themeMode);
+
+    if (themeMode === 'system') {
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      const handleChange = () => applyTheme('system');
+      mediaQuery.addEventListener('change', handleChange);
+      return () => mediaQuery.removeEventListener('change', handleChange);
+    }
+  }, [themeMode]);
 
   useEffect(() => {
     if (isAuthenticated) {

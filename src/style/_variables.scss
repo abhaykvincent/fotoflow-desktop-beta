@@ -134,3 +134,38 @@ $spacing-unit : 8px;
 
 $border-radius-1: 8px*1;
 
+:root {
+  --bg-primary: #{$light-3};
+  --bg-secondary: #{$light-1};
+  --bg-sidebar: #F7F7F7;
+  --text-primary: #{$dark-0};
+  --text-secondary: #{$gray-default-light};
+  --border-color: rgba(0, 0, 0, 0.05);
+  --header-bg: #{$light-3};
+  --card-bg: #{$light-3};
+  --hover-bg: rgba(0, 0, 0, 0.03);
+  --active-bg: #E5E5EA;
+  --folder-tab: #{darken($cyan-default-dark, 10%)};
+  --folder-body: #{$cyan-default-dark};
+  --view-control-bg: #{$gray6-default-light};
+  --view-control-active: #FFFFFF;
+}
+
+[data-theme='dark'] {
+  --bg-primary: #{$dark-2};
+  --bg-secondary: #{$dark-3};
+  --bg-sidebar: #{$dark-1-5};
+  --text-primary: #{$light-0};
+  --text-secondary: #{$gray2-default-light};
+  --border-color: rgba(255, 255, 255, 0.1);
+  --header-bg: #{$dark-2};
+  --card-bg: #{$dark-1-5};
+  --hover-bg: rgba(255, 255, 255, 0.05);
+  --active-bg: #{$dark-0};
+  --folder-tab: #{$cyan-accessible-dark};
+  --folder-body: #{$cyan-default-light};
+  --view-control-bg: #{$dark-0};
+  --view-control-active: #{$dark-1};
+}
+
+

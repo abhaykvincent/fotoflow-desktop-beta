@@ -10,7 +10,7 @@ $green-success: $green-default-light;
 
  .section-header {
         font-size: 0.9rem;
-        color: $text-secondary;
+        color: var(--text-secondary);
         margin-bottom: 24px;
         font-weight: 500;
         margin-top: 16px;
@@ -24,15 +24,15 @@ $green-success: $green-default-light;
 
             // Specifics for Home project card
             .folder-icon svg {
-                        .folder-body { fill: $folder-blue-light; }
-                        .folder-tab { fill: darken($folder-blue-light, 10%); } 
+                        .folder-body { fill: var(--folder-body); }
+                        .folder-tab { fill: var(--folder-tab); } 
             }
 
             .project-info {
                 .project-name {
                     font-size: 0.95rem;
                     font-weight: 600;
-                    color: $text-primary;
+                    color: var(--text-primary);
                     margin: 0 0 4px 0;
                     white-space: nowrap;
                     overflow: hidden;
@@ -48,7 +48,7 @@ $green-success: $green-default-light;
                         color: $green-success;
                     }
                     &.empty {
-                        color: $text-secondary;
+                        color: var(--text-secondary);
                     }
                 }
             }

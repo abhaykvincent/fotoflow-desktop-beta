@@ -7,6 +7,7 @@ import { fetchStudiosOfUser } from '../../firebase/functions/studios';
 import { trackEvent } from '../../analytics/utils';
 import { Link } from 'react-router-dom';
 import { isAppleDevice } from '../../utils/generalUtils';
+import './Login.scss';
 
 const LoginModal = () => {
   const dispatch = useDispatch();

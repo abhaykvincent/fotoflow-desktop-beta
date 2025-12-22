@@ -15632,3 +15632,83 @@ Issues? Report them at https://github.com/firebase/firebase-tools/issues and att
 [info] i  hosting: 127.0.0.1 - - [22/Dec/2025:06:49:43 +0000] "GET /desktop-auth?provider=google&redirect=ff-beta-auth://auth HTTP/1.1" 200 - "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [22/Dec/2025:06:49:43 +0000] \"GET /desktop-auth?provider=google&redirect=ff-beta-auth://auth HTTP/1.1\" 200 - \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\""}}
 [info] i  hosting: 127.0.0.1 - - [22/Dec/2025:06:49:43 +0000] "GET /favicon.ico HTTP/1.1" 304 - "http://localhost:5000/desktop-auth?provider=google&redirect=ff-beta-auth://auth" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [22/Dec/2025:06:49:43 +0000] \"GET /favicon.ico HTTP/1.1\" 304 - \"http://localhost:5000/desktop-auth?provider=google&redirect=ff-beta-auth://auth\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\""}}
 [info] i  hosting: 127.0.0.1 - - [22/Dec/2025:06:53:19 +0000] "GET /desktop-auth?provider=google&redirect=ff-beta-auth://auth HTTP/1.1" 304 - "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [22/Dec/2025:06:53:19 +0000] \"GET /desktop-auth?provider=google&redirect=ff-beta-auth://auth HTTP/1.1\" 304 - \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\""}}
+[debug] [2025-12-22T17:51:40.577Z] ----------------------------------------------------------------------
+[debug] [2025-12-22T17:51:40.581Z] Command:       /Users/abhayvincent/.nvm/versions/node/v22.20.0/bin/node /Users/abhayvincent/.nvm/versions/node/v22.20.0/bin/firebase emulators:start --only hosting
+[debug] [2025-12-22T17:51:40.581Z] CLI Version:   14.27.0
+[debug] [2025-12-22T17:51:40.582Z] Platform:      darwin
+[debug] [2025-12-22T17:51:40.582Z] Node Version:  v22.20.0
+[debug] [2025-12-22T17:51:40.582Z] Time:          Mon Dec 22 2025 23:21:40 GMT+0530 (India Standard Time)
+[debug] [2025-12-22T17:51:40.582Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-12-22T17:51:40.829Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-12-22T17:51:40.829Z] > authorizing via signed-in user (fotoflow.cloud@gmail.com)
+[info] i  emulators: Starting emulators: hosting {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: hosting"}}
+[debug] [2025-12-22T17:51:41.219Z] [hosting] Hosting Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[warn] ⚠  hub: emulator hub unable to start on port 4400, starting on 4401 instead. {"metadata":{"emulator":{"name":"hub"},"message":"emulator hub unable to start on port 4400, starting on 4401 instead."}}
+[warn] ⚠  logging: Logging Emulator unable to start on port 4500, starting on 4501 instead. {"metadata":{"emulator":{"name":"logging"},"message":"Logging Emulator unable to start on port 4500, starting on 4501 instead."}}
+[debug] [2025-12-22T17:51:41.219Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2025-12-22T17:51:41.220Z] assigned listening specs for emulators {"user":{"hosting":[{"address":"127.0.0.1","family":"IPv4","port":5000}],"hub":[{"address":"127.0.0.1","family":"IPv4","port":4401},{"address":"::1","family":"IPv6","port":4401}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4501}]},"metadata":{"message":"assigned listening specs for emulators"}}
+[debug] [2025-12-22T17:51:41.226Z] Emulator locator file path: /var/folders/k4/9hzxkms1151bb4ljdjxjrtvr0000gn/T/hub-fotoflow-cloud.json
+[debug] [2025-12-22T17:51:41.226Z] [hub] writing locator at /var/folders/k4/9hzxkms1151bb4ljdjxjrtvr0000gn/T/hub-fotoflow-cloud.json
+[debug] [2025-12-22T17:51:41.254Z] Checked if tokens are valid: false, expires at: 1766388876809
+[debug] [2025-12-22T17:51:41.254Z] Checked if tokens are valid: false, expires at: 1766388876809
+[debug] [2025-12-22T17:51:41.254Z] > refreshing access token with scopes: []
+[debug] [2025-12-22T17:51:41.256Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2025-12-22T17:51:41.256Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-12-22T17:51:41.259Z] *** [apiv2] error from fetch(https://www.googleapis.com/oauth2/v3/token, {"headers":{},"method":"POST","body":{"_overheadLength":545,"_valueLength":212,"_valuesToMeasure":[],"writable":false,"readable":true,"dataSize":0,"maxDataSize":2097152,"pauseStreams":true,"_released":true,"_streams":[],"_currentStream":null,"_insideLoop":false,"_pendingNext":false,"_boundary":"--------------------------cf160e1a2a649f35aba68983","_events":{},"_eventsCount":1}}): FetchError: request to https://www.googleapis.com/oauth2/v3/token failed, reason: getaddrinfo ENOTFOUND www.googleapis.com
+[error] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[debug] [2025-12-22T17:51:41.260Z] Failed to list hosting sites
+[debug] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[debug] [2025-12-22T17:51:41.260Z] Checked if tokens are valid: false, expires at: 1766388876809
+[debug] [2025-12-22T17:51:41.260Z] Checked if tokens are valid: false, expires at: 1766388876809
+[debug] [2025-12-22T17:51:41.260Z] > refreshing access token with scopes: []
+[debug] [2025-12-22T17:51:41.260Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2025-12-22T17:51:41.260Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-12-22T17:51:41.263Z] *** [apiv2] error from fetch(https://www.googleapis.com/oauth2/v3/token, {"headers":{},"method":"POST","body":{"_overheadLength":545,"_valueLength":212,"_valuesToMeasure":[],"writable":false,"readable":true,"dataSize":0,"maxDataSize":2097152,"pauseStreams":true,"_released":true,"_streams":[],"_currentStream":null,"_insideLoop":false,"_pendingNext":false,"_boundary":"--------------------------baf53045c8ce988224ccf845","_events":{},"_eventsCount":1}}): FetchError: request to https://www.googleapis.com/oauth2/v3/token failed, reason: getaddrinfo ENOTFOUND www.googleapis.com
+[error] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[debug] [2025-12-22T17:51:41.263Z] fetchWebSetup error: FirebaseError: Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[warn] ⚠  hosting: Using web app configuration from cache. 
+[debug] [2025-12-22T17:51:41.264Z] Checked if tokens are valid: false, expires at: 1766388876809
+[debug] [2025-12-22T17:51:41.264Z] Checked if tokens are valid: false, expires at: 1766388876809
+[debug] [2025-12-22T17:51:41.264Z] > refreshing access token with scopes: []
+[debug] [2025-12-22T17:51:41.265Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2025-12-22T17:51:41.265Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-12-22T17:51:41.266Z] *** [apiv2] error from fetch(https://www.googleapis.com/oauth2/v3/token, {"headers":{},"method":"POST","body":{"_overheadLength":545,"_valueLength":212,"_valuesToMeasure":[],"writable":false,"readable":true,"dataSize":0,"maxDataSize":2097152,"pauseStreams":true,"_released":true,"_streams":[],"_currentStream":null,"_insideLoop":false,"_pendingNext":false,"_boundary":"--------------------------3e531f5edde0aac0887c5e3e","_events":{},"_eventsCount":1}}): FetchError: request to https://www.googleapis.com/oauth2/v3/token failed, reason: getaddrinfo ENOTFOUND www.googleapis.com
+[error] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[debug] [2025-12-22T17:51:41.267Z] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[info] i  hosting[fotoflow-cloud]: Serving hosting files from: public {"metadata":{"emulator":{"name":"hosting"},"message":"Serving hosting files from: \u001b[1mpublic\u001b[22m"}}
+[info] ✔  hosting[fotoflow-cloud]: Local server: http://127.0.0.1:5000 {"metadata":{"emulator":{"name":"hosting"},"message":"Local server: \u001b[4m\u001b[1mhttp://127.0.0.1:5000\u001b[22m\u001b[24m"}}
+[warn] ⚠  emulators: The Emulator UI is not starting because none of the running emulators have a UI component. {"metadata":{"emulator":{"name":"hub"},"message":"The Emulator UI is not starting because none of the running emulators have a UI component."}}
+[debug] [2025-12-22T17:51:41.343Z] Could not find VSCode notification endpoint: FetchError: request to http://localhost:40001/vscode/notify failed, reason: . If you are not running the Firebase Data Connect VSCode extension, this is expected and not an issue.
+[info] 
+┌─────────────────────────────────────────────────────────────┐
+│ ✔  All emulators ready! It is now safe to connect your app. │
+└─────────────────────────────────────────────────────────────┘
+
+┌──────────┬────────────────┐
+│ Emulator │ Host:Port      │
+├──────────┼────────────────┤
+│ Hosting  │ 127.0.0.1:5000 │
+└──────────┴────────────────┘
+  Emulator Hub host: 127.0.0.1 port: 4401
+  Other reserved ports: 4501
+
+Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.
+ 
+[info] i  hosting: 127.0.0.1 - - [22/Dec/2025:17:58:58 +0000] "GET /desktop-auth?provider=google&redirect=ff-beta-auth://auth HTTP/1.1" 304 - "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [22/Dec/2025:17:58:58 +0000] \"GET /desktop-auth?provider=google&redirect=ff-beta-auth://auth HTTP/1.1\" 304 - \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\""}}
+[info] i  hosting: 127.0.0.1 - - [22/Dec/2025:17:58:59 +0000] "GET /favicon.ico HTTP/1.1" 304 - "http://localhost:5000/desktop-auth?provider=google&redirect=ff-beta-auth://auth" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [22/Dec/2025:17:58:59 +0000] \"GET /favicon.ico HTTP/1.1\" 304 - \"http://localhost:5000/desktop-auth?provider=google&redirect=ff-beta-auth://auth\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\""}}
+[info] i  hosting: 127.0.0.1 - - [22/Dec/2025:17:59:25 +0000] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 187 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [22/Dec/2025:17:59:25 +0000] \"GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1\" 404 187 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\""}}
+[info] i  hosting: 127.0.0.1 - - [22/Dec/2025:19:07:51 +0000] "GET /desktop-auth?provider=google&redirect=ff-beta-auth://auth HTTP/1.1" 304 - "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [22/Dec/2025:19:07:51 +0000] \"GET /desktop-auth?provider=google&redirect=ff-beta-auth://auth HTTP/1.1\" 304 - \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\""}}
+[info] i  hosting: 127.0.0.1 - - [22/Dec/2025:19:12:42 +0000] "GET /favicon.ico HTTP/1.1" 304 - "http://localhost:5000/desktop-auth?provider=google&redirect=ff-beta-auth://auth" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [22/Dec/2025:19:12:42 +0000] \"GET /favicon.ico HTTP/1.1\" 304 - \"http://localhost:5000/desktop-auth?provider=google&redirect=ff-beta-auth://auth\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\""}}

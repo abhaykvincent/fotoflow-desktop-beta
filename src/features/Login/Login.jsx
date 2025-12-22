@@ -20,14 +20,22 @@ const LoginModal = () => {
           setLoading(true);
           const urlObj = new URL(url);
           const userDataParam = urlObj.searchParams.get('user');
+            debugger
           
           if (userDataParam) {
             const serializedUser = JSON.parse(decodeURIComponent(userDataParam));
             const response = await dispatch(loginWithSerializedUser(serializedUser));
 
             if (response.payload === 'no-studio-found') {
+            debugger
+
               navigate('/onboarding');
             } else {
+              
+            console.log(response)
+            console.log(response.payload)
+            console.log(response.payload.studio.domain)
+            debugger
               navigate(`/${response.payload.studio.domain}/home`);
             }
           }
@@ -68,9 +76,9 @@ const LoginModal = () => {
       <div className="modal island loginModal">
         <div className="actions">
           <h3 className="login-title-section">
-            <span>FotoFlow<span>.</span></span>
+            <span>FotoFlow Desktop<span></span></span>
           </h3>
-          <h3 className="login-subtitle">Sign in or Create an account</h3>
+          <h3 className="login-subtitle">Sign in</h3>
 
           <div className="sign-in-buttons">
             {loading ? (

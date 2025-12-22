@@ -1,0 +1,299 @@
+.loginModal{
+    left: 50vw;
+    bottom: calc(50vh + 8px*8);
+    padding: 0;
+    transform: translate(-50%, -40%);
+    opacity: 0;
+    min-height: 8px*53;
+    animation-name: login-popup;
+    animation-delay: 0.5s;
+    animation-duration: 0.2s;
+    animation-fill-mode: forwards;
+    border: none;
+    overflow: visible;
+    background: none;
+    box-shadow: none;
+    @keyframes login-popup {
+    0%{
+    transform: translate(-50%, calc(50% + 8px*12)) scale(0);
+    opacity: 0;
+    }
+    100%{
+        transform: translate(-50%, calc(50% + 8px*12))scale(1);
+        opacity: 1;
+    }
+    }
+    p span.opening-loader{
+    color: transparent !important;
+    width: 8px*4;
+    height: 8px*4;
+    padding: 8px;
+    margin-right: 8px*1;
+    background-image: url('../../assets/img/gifs/loading-green-loading.gif');
+    background-position: center;
+    background-size: auto 60%;
+    opacity: 0.5;
+    }
+    .auth-cancel{
+    margin-left: 8px*2;
+    cursor: pointer;
+    text-decoration: underline;
+    }
+    &.emailPassword{
+    width: 8px*42;
+    }
+    .form-section{
+    min-width: 8px*30;
+    margin: 0;
+    p{
+        margin: 8px*2 8px;
+        text-align: center;
+    }
+    }
+    .actions{
+    display: grid;
+    position: relative;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.1);
+    border: 1px solid $gray6-default-dark;
+    border-left: 1px solid $gray5-default-dark;
+    border-top: 1px solid $gray5-default-dark;
+    padding: 8px*4.5 8px*8;
+    padding-bottom: 8px*1;
+    box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.5);
+    border-radius: 8px*1.5;
+    .login-title{
+    color: $gray-default-dark;
+    opacity: 0;
+    animation: fadeInUp 0.3s ease-out 0.55s;
+    animation-fill-mode: forwards;
+    span{
+        color: $gray4-default-dark;
+
+    }
+    }
+    .login-subtitle{
+    width: 100%;
+    color: $gray3-default-dark;
+    text-align: center;
+    margin-top: 8px*1.5;
+    margin-bottom: 8px*2;
+    margin-left: 8px*0;
+    font-size: 1rem;
+    line-height: 1rem;
+    font-weight: 200;
+    opacity: 0;
+    animation: fadeInUp 0.2s ease-in 0.7s;
+    animation-fill-mode: forwards;
+    .green-label{
+        color: $green-default-dark;
+        font-size: 1rem;
+        text-decoration: underline;
+    }
+    }
+    .login-title-section{
+    color: white;
+    font-size: 1.8rem;
+    line-height: 1.7rem;
+    font-weight:600;
+    text-align: center;
+    margin-bottom: -8px*1.2;
+    margin-left: 8px;
+    opacity: 0;
+    animation: fadeInUp 0.3s ease-in 0.6s;
+    animation-fill-mode: forwards;
+    text-shadow: 1px 1px 1px black;
+    }
+    p{
+    margin-left: 8px*0;
+    text-align: center;
+    span{
+        color: $green-accessible-dark;
+    }
+    }
+    .sign-in-buttons{
+      display: grid;
+      justify-items: center;
+    }
+    .button{
+        height: 8px*7;
+        display: grid;
+        grid-template-columns: 8px*6 auto;
+        align-items: center;
+        justify-content: center;
+        padding: 8px*1 8px*4;
+        padding-left: 0;
+        margin-bottom: 8px*1.618;
+        gap: 8px*1.5;
+        background-color: $dark-1;
+        border: 1px solid $dark-0;
+        color: $gray4-default-light;
+        font-size: 1rem;
+        font-weight: 200;
+        transition-duration: 0.1s;
+        box-shadow: 2px 2px 4px rgba(0, 0, 0, 1);
+        transform: scale(1);
+        transition-timing-function: ease-out;
+        transition-delay: 0.02s;
+        &:hover{
+        transition-delay: 0.01s;
+        transition-duration: 0.02s;
+        border: 1px solid $gray5-accessible-light;
+        transition-timing-function: ease-in;
+        } 
+        .logo-container{
+        display: grid;
+        justify-content: center;
+        }
+        &.google{
+        background: linear-gradient(345deg, black 30%,#1b25133c 85%, #27352270 100%);
+        box-shadow:
+         2px 4px 4px rgba(0, 0, 0, 0.1);
+        padding-top: 11px;
+        border-top: 1px solid #212c1eec;
+        border-left: 1px solid #212c1eec;
+        border-right: 1px solid #49723fec;
+        border-bottom: 1px solid #212c1eec;
+        opacity: 0;
+        animation: primary-action-signin  0.35s ease-in 1s;
+        animation-fill-mode: forwards;
+        text-shadow: 1px 1px 3px black;
+        &:hover{
+        border: 1px solid $gray6-accessible-light;
+        } 
+        @keyframes primary-action-signin {
+            0% {
+              opacity: 0;
+              transform: translateY(2px);
+              box-shadow:
+                
+                  2px 4px 4px rgba(0, 0, 0, 0.1);  
+            }
+            100% {
+              opacity: 1;
+              transform: translateY(0);
+              box-shadow:
+              2px 4px 4px rgba(0, 0, 0, 0.8),
+              inset 2px 2px 2px #20151f9d,
+              inset 4px 4px 8px #3a493542;
+            }
+          }
+        }
+        &.apple{
+        color: $gray3-default-dark;
+        grid-template-columns: 8px*4 auto;
+        opacity: 0;
+        height: 8px*6;
+        padding: 4px;
+        width: calc(100% - 8px*2);
+
+        border: 1px solid $gray5-accessible-dark;
+        transform: scale(0.98);
+        animation: fadeInUp 0.35s ease-in 0.9s;
+        animation-fill-mode: forwards;
+
+        box-shadow: 2px 2px 1px rgba(0, 0, 0, 0.0);
+        background-color: $dark-2-5;
+        &:hover{
+        border: 1px solid $gray-accessible-light;
+        } 
+        }
+        &.disabled{
+        opacity: 0.2;
+
+        }
+        
+        .google-logo{
+        width: 8px*3;
+        height: 8px*3;
+        border: none;
+        margin-top: -4px;
+        background-image: url('../../assets/img/google-logo.png');
+        background-position: center center;
+        background-size: 100%;
+        }
+        .apple-logo{
+        width: 8px*3;
+        height: 8px*3;
+        margin-top: -4px;
+        border: none;
+        background-image: url('https://upload.wikimedia.org/wikipedia/commons/1/1b/Apple_logo_grey.svg');
+        background-position: center center;
+        background-size: 80%;
+        opacity: 0.2;
+        }
+        .lock{
+        width: 8px*4;
+        height: 8px*4;
+        border: none;
+        background-image: url('https://img.icons8.com/?size=100&id=2862&format=png&color=FFFFFF');
+        background-size: 50%;
+        background-position: center 30%;
+        
+        }
+        &:active{
+        .lock{
+            background-image: url('https://img.icons8.com/?size=100&id=3721&format=png&color=FFFFFF');
+
+        }
+        }
+        &.secondary{
+        background-color: $dark-2;
+        border: 1px solid $dark-1;
+        }
+    }
+    .login-helper-options{
+        display: flex;
+        justify-content: center;
+        gap: 8px*0.5;
+        margin-top: 8px*1;
+        margin-bottom: 8px*1;
+        opacity: 0;
+        animation: fadeInLeft 0.25s ease-out 1.7s;
+        animation-fill-mode: forwards;
+        p{
+        }
+        .create-studio-link{
+        width: 100%;
+        margin: 0;
+        padding: 8px*2 ;
+        padding-bottom: 8px;
+        padding-top: 8px;
+        margin-top: -8px;
+        opacity: 0.3; 
+        font-size: 0.9rem;
+        color: white;
+        text-align: center;
+        transition-duration: 0.2s;
+        cursor: pointer;
+        &.fade{
+            opacity: 0.4;
+        }
+        &:hover{
+            opacity: 1;
+
+        }
+        }
+        
+        
+    }
+}
+
+    .loader{
+    height: 8px*3;
+    width: 100%;
+    margin-right: 8px;
+    background-image: url('../../assets/img/gifs/loading-green-loading.gif');
+    background-position: center;
+    background-size: auto 80%;
+    opacity: 0.5;
+}
+p.open-with-login-label{
+    margin-bottom: 0px;
+}
+
+            .google-signin-loading{
+              width: 100vw;
+              background-size: 80%;
+            }
+}

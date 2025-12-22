@@ -5,29 +5,33 @@ import { useDispatch, useSelector } from 'react-redux';
 // Redux
 import { fetchProjects } from './app/slices/projectsSlice';
 import { selectThemeMode } from './app/slices/themeSlice';
+import { selectIsAuthenticated, selectUserStudio, verifyAuth, selectAuthLoading } from './app/slices/authSlice';
 
-// Featuress
+// Features
 import Home from './features/Home/Home';
 import ProjectDetails from './features/ProjectDetails/ProjectDetails';
 import CollectionDetails from './features/CollectionDetails/CollectionDetails';
 import SelectedPhotos from './features/SelectedPhotos/SelectedPhotos';
+import LoginModal from './features/Login/Login';
 
 // Components
 import MainLayout from './components/Layout/MainLayout';
-import NotFound from './components/NotFound/NotFound'
+import NotFound from './components/NotFound/NotFound';
 import ImagePreview from './components/ImagePreview/ImagePreview';
 
 // Utils
 import { isPublicPage } from './utils/publicPages';
 
-
-// APP
 export default function App() {
   const dispatch = useDispatch();
   const themeMode = useSelector(selectThemeMode);
+  const isAuthenticated = useSelector(selectIsAuthenticated);
+  const defaultStudio = useSelector(selectUserStudio);
+  const authLoading = useSelector(selectAuthLoading);
 
-  const defaultStudio = {name: "Monalisa", domain:"monalisa"};
-  const isAuthenticated = true
+  useEffect(() => {
+    dispatch(verifyAuth());
+  }, [dispatch]);
 
   useEffect(() => {
     const applyTheme = (mode) => {
@@ -49,10 +53,14 @@ export default function App() {
   }, [themeMode]);
 
   useEffect(() => {
-    if (isAuthenticated) {
+    if (isAuthenticated && defaultStudio?.domain) {
       dispatch(fetchProjects({ currentDomain: defaultStudio.domain }));
     }
-  }, [dispatch, isAuthenticated, defaultStudio.domain]);
+  }, [dispatch, isAuthenticated, defaultStudio?.domain]);
+
+  if (authLoading) {
+    return <div className="app-loading-screen">Loading...</div>;
+  }
 
   // Wrapper for authenticated routes
   const AuthWrapper = ({ isAuthenticated }) => {
@@ -63,17 +71,11 @@ export default function App() {
     return <Outlet />;
   };
 
-  // RENDER
   return (
-    <div className={`App `}>
-      {isAuthenticated && (!isPublicPage()) && (
-        <>
-        </>
-      )}
-
+    <div className="App">
       <Routes>
         {/* Public Routes */}
-        {/* <Route path="/login" element={<LoginModal />} /> */}
+        <Route path="/login" element={isAuthenticated ? <Navigate to={`/${defaultStudio?.domain}/home`} replace /> : <LoginModal />} />
 
         {/* Authenticated Routes */}
         <Route element={<AuthWrapper isAuthenticated={isAuthenticated} />}>
@@ -81,13 +83,12 @@ export default function App() {
 
           {/* Studio Layout Routes */}
           <Route path="/:studioName" element={<MainLayout />}>
-              <Route index element={<Navigate to="home" replace />} />
-              <Route path="home" element={<Home />} />
-              <Route path="project/:projectId" element={<ProjectDetails />} />
-              <Route path="project/:projectId/collection/:collectionId" element={<CollectionDetails />} />
-              <Route path="project/:projectId/collection/:collectionId/selected" element={<SelectedPhotos />} />
+            <Route index element={<Navigate to="home" replace />} />
+            <Route path="home" element={<Home />} />
+            <Route path="project/:projectId" element={<ProjectDetails />} />
+            <Route path="project/:projectId/collection/:collectionId" element={<CollectionDetails />} />
+            <Route path="project/:projectId/collection/:collectionId/selected" element={<SelectedPhotos />} />
           </Route>
-          
         </Route>
 
         <Route path="*" element={<NotFound />} />
@@ -95,6 +96,5 @@ export default function App() {
       
       <ImagePreview />
     </div>
-    
   );
 }

@@ -63,8 +63,8 @@ export const logout = createAsyncThunk(
   }
 );
 
-export const login = createAsyncThunk(
-  'auth/login',
+export const loginWithSerializedUser = createAsyncThunk(
+  'auth/loginWithSerializedUser',
   async (serializedUser, { rejectWithValue }) => {
     try {
       const users = await fetchUsers();
@@ -79,11 +79,9 @@ export const login = createAsyncThunk(
         return user;
       }
       
-      // If no user found in database but authenticated via Google
       localStorage.setItem('authenticated', 'true');
       localStorage.setItem('user', JSON.stringify(serializedUser));
       return 'no-studio-found';
-      
     } catch (error) {
       return rejectWithValue(error.message);
     }
@@ -133,6 +131,24 @@ const authSlice = createSlice({
         }
       })
       .addCase(login.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      .addCase(loginWithSerializedUser.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(loginWithSerializedUser.fulfilled, (state, action) => {
+        state.loading = false;
+        state.isAuthenticated = true;
+        if (action.payload === 'no-studio-found') {
+          state.user = JSON.parse(localStorage.getItem('user'));
+        } else {
+          state.user = action.payload;
+          state.currentStudio = action.payload.studio || state.currentStudio;
+        }
+      })
+      .addCase(loginWithSerializedUser.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })

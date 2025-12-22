@@ -1,9 +1,7 @@
-import React, { useState } from 'react';
-import { provider, auth, signInWithPopup } from '../../firebase/app';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import { useDispatch } from 'react-redux';
-import { login } from '../../app/slices/authSlice';
-import { fetchStudiosOfUser } from '../../firebase/functions/studios';
+import { loginWithSerializedUser } from '../../app/slices/authSlice';
 import { trackEvent } from '../../analytics/utils';
 import { Link } from 'react-router-dom';
 import { isAppleDevice } from '../../utils/generalUtils';
@@ -14,34 +12,51 @@ const LoginModal = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
 
-  const handleGoogleSignIn = async () => {
+  useEffect(() => {
+    // Listen for authentication callback from Electron main process
+    if (window.electron && window.electron.onAuthCallback) {
+      window.electron.onAuthCallback(async (url) => {
+        try {
+          setLoading(true);
+          const urlObj = new URL(url);
+          const userDataParam = urlObj.searchParams.get('user');
+          
+          if (userDataParam) {
+            const serializedUser = JSON.parse(decodeURIComponent(userDataParam));
+            const response = await dispatch(loginWithSerializedUser(serializedUser));
+
+            if (response.payload === 'no-studio-found') {
+              navigate('/onboarding');
+            } else {
+              navigate(`/${response.payload.studio.domain}/home`);
+            }
+          }
+        } catch (error) {
+          console.error('Failed to parse auth callback:', error);
+        } finally {
+          setLoading(false);
+        }
+      });
+    }
+  }, [dispatch, navigate]);
+
+  const handleExternalLogin = async (provider) => {
     try {
       setLoading(true);
+      trackEvent('login_attempt', { method: provider });
 
-      const result = await signInWithPopup(auth, provider);
-      const user = result.user;
+      // The URL of the hosted auth handler that will redirect back to fotoflow://
+      // In a real scenario, this would be a Firebase Hosting URL
+      const authUrl = `https://fotoflow-studio.firebaseapp.com/desktop-auth?provider=${provider}&redirect=fotoflow://auth`;
       
-      trackEvent('login', { method: 'Google' });
-
-      const studiosResponse = await fetchStudiosOfUser(user.email);
-
-      const serializedUser = {
-        email: user.email,
-        displayName: user.displayName,
-        photoURL: user.photoURL,
-        access: studiosResponse,
-      };
-
-      const response = await dispatch(login(serializedUser));
-
-      if (response.payload === 'no-studio-found') {
-        navigate('/onboarding');
+      if (window.electron && window.electron.openExternal) {
+        await window.electron.openExternal(authUrl);
       } else {
-        navigate(`/${response.payload.studio.domain}/home`);
+        // Fallback for web testing
+        window.open(authUrl, '_blank');
       }
     } catch (error) {
-      console.error('Error during sign-in:', error);
-    } finally {
+      console.error('Error opening external login:', error);
       setLoading(false);
     }
   };
@@ -60,19 +75,19 @@ const LoginModal = () => {
             {loading ? (
               <div className="google-signin-loading">
                 <p>
-                  <span className="opening-loader">... </span>Opening Google Sign-in 
+                  <span className="opening-loader">... </span>Authenticating...
                   <span className="auth-cancel" onClick={() => setLoading(false)}> Cancel</span>
                 </p>
               </div>
             ) : (
               <>
-                <div className={`button apple ${isAppleDevice() ? '' : ''}`} onClick={handleGoogleSignIn}>
+                <div className={`button apple ${isAppleDevice() ? '' : ''}`} onClick={() => handleExternalLogin('apple')}>
                   <div className="logo-container">
                     <div className="apple-logo"></div>
                   </div>
                   Continue with Apple
                 </div>
-                <div className="button google" onClick={handleGoogleSignIn}>
+                <div className="button google" onClick={() => handleExternalLogin('google')}>
                   <div className="logo-container">
                     <div className="google-logo"></div>
                   </div>
@@ -87,6 +102,7 @@ const LoginModal = () => {
             </div>
           </div>
         </div>
+
 
         <div className="login-footer">
           <div className="footer-cta">

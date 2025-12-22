@@ -2,36 +2,80 @@ const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
-function createWindow() {
-  const preloadPath = path.join(app.getAppPath(), 'src', 'preload.js');
-  console.log('Main process dir:', __dirname);
-  console.log('App path:', app.getAppPath());
-  console.log('Attempting to load preload from:', preloadPath);
-  
-  if (!fs.existsSync(preloadPath)) {
-    console.error('CRITICAL: Preload script NOT FOUND at:', preloadPath);
-  }
+let mainWindow;
 
-  const win = new BrowserWindow({
+if (process.defaultApp) {
+  if (process.argv.length >= 2) {
+    app.setAsDefaultProtocolClient('fotoflow', process.execPath, [path.resolve(process.argv[1])]);
+  }
+} else {
+  app.setAsDefaultProtocolClient('fotoflow');
+}
+
+const gotTheLock = app.requestSingleInstanceLock();
+
+if (!gotTheLock) {
+  app.quit();
+} else {
+  app.on('second-instance', (event, commandLine, workingDirectory) => {
+    if (mainWindow) {
+      if (mainWindow.isMinimized()) mainWindow.restore();
+      mainWindow.focus();
+      
+      const url = commandLine.pop();
+      if (url && url.startsWith('fotoflow://')) {
+        handleAuthRedirect(url);
+      }
+    }
+  });
+}
+
+function handleAuthRedirect(url) {
+  if (mainWindow) {
+    mainWindow.webContents.send('auth-callback', url);
+  }
+}
+
+function createWindow() {
+  mainWindow = new BrowserWindow({
     width: 1200,
     height: 800,
     webPreferences: {
-      nodeIntegration: true,
-      contextIsolation: false,
+      nodeIntegration: false,
+      contextIsolation: true,
       preload: path.join(__dirname, 'preload.js')
     }
   });
 
-  // Load the index.html from a url in development
   if (process.env.NODE_ENV === 'development') {
-    win.loadURL('http://localhost:8080');
-    win.webContents.openDevTools();
+    mainWindow.loadURL('http://localhost:8080');
+    mainWindow.webContents.openDevTools();
   } else {
-    win.loadFile(path.join(__dirname, '../dist/index.html'));
+    mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
+  }
+
+  // Check if app was launched with a deep link
+  const url = process.argv.find(arg => arg.startsWith('fotoflow://'));
+  if (url) {
+    mainWindow.webContents.on('did-finish-load', () => {
+      handleAuthRedirect(url);
+    });
   }
 }
 
+// macOS deep link handler
+app.on('open-url', (event, url) => {
+  event.preventDefault();
+  if (url.startsWith('fotoflow://')) {
+    handleAuthRedirect(url);
+  }
+});
+
 // IPC Handlers
+ipcMain.handle('open-external', async (event, url) => {
+  shell.openExternal(url);
+});
+
 ipcMain.handle('select-directory', async () => {
   const result = await dialog.showOpenDialog({
     properties: ['openDirectory']

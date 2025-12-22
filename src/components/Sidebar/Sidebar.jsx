@@ -1,12 +1,19 @@
 import React from 'react';
 import './Sidebar.scss';
-import { NavLink } from 'react-router-dom';
-import { useParams } from 'react-router-dom';
+import { NavLink, useParams } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { setThemeMode, selectThemeMode } from '../../app/slices/themeSlice';
 
 const Sidebar = () => {
     const { studioName } = useParams();
+    const dispatch = useDispatch();
+    const themeMode = useSelector(selectThemeMode);
     // Fallback or use a context/selector if studioName is needed dynamically
     const currentStudio = studioName || "monalisa"; 
+
+    const handleThemeChange = (mode) => {
+        dispatch(setThemeMode(mode));
+    };
 
     return (
         <aside className="sidebar">
@@ -44,6 +51,29 @@ const Sidebar = () => {
             </nav>
 
             <div className="sidebar-footer">
+                <div className="theme-toggle">
+                    <button 
+                        className={`theme-btn ${themeMode === 'light' ? 'active' : ''}`}
+                        onClick={() => handleThemeChange('light')}
+                        title="Light Mode"
+                    >
+                        ☀️
+                    </button>
+                    <button 
+                        className={`theme-btn ${themeMode === 'dark' ? 'active' : ''}`}
+                        onClick={() => handleThemeChange('dark')}
+                        title="Dark Mode"
+                    >
+                        🌙
+                    </button>
+                    <button 
+                        className={`theme-btn ${themeMode === 'system' ? 'active' : ''}`}
+                        onClick={() => handleThemeChange('system')}
+                        title="System Default"
+                    >
+                        🖥️
+                    </button>
+                </div>
                 <div className="user-profile">
                     <div className="avatar">
                         <img src={`https://ui-avatars.com/api/?name=${currentStudio}&background=random`} alt="User" />

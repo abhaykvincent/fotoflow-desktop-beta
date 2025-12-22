@@ -19,35 +19,33 @@
     padding: 2px 8px*2;
     border-radius: 8px;
 
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-left:1px solid rgba(255, 255, 255, 0.4);
-    border-right:1px solid rgba(255, 255, 255, 0.4);
-    background-color: rgba(255, 255, 255, 0.8);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-color);
+    background-color: var(--header-bg);
+    box-shadow: 0 4px 12px var(--shadow-color);
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
-    
+    opacity: 0.9;
   }
   button.button.icon {
-    background-color: #fff;
+    background-color: transparent;
     border: none;
     padding: 8px 6px;
     border-radius: 5px;
     cursor: pointer;
+    color: var(--text-primary);
 
     box-shadow: none;
     opacity: 1;
-    background-color: transparent;
     
     &::before{
       opacity: 1 !important;
       transform: scale(1);
       padding: 8px*1.5;
-      filter: drop-shadow(1px 1px 1px #666666);
+      filter: drop-shadow(1px 1px 1px var(--border-color));
     }
     &:hover{
-    background-color: white ;
-    box-shadow: 0px 1px 2px 1px rgba(41, 41, 41, 0.1);
+    background-color: var(--hover-bg);
+    box-shadow: 0px 1px 2px 1px var(--shadow-color);
       &::before{
         opacity: 1;
         transform: scale(1.2);
@@ -63,13 +61,12 @@
     padding: 8px*1  8px;
     gap:4px;
     border-radius: 8px*1.6;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-left:1px solid rgba(255, 255, 255, 0.4);
-    border-right:1px solid rgba(255, 255, 255, 0.4);
-    background-color: rgba(255, 255, 255, 0.3);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-color);
+    background-color: var(--header-bg);
+    box-shadow: 0 4px 12px var(--shadow-color);
           -webkit-backdrop-filter: blur(4px);
           backdrop-filter: blur(4px);
+          opacity: 0.9;
     &:first-of-type{
       
     margin-top: 8px*4;

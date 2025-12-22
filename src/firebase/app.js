@@ -79,9 +79,9 @@ if (process.env.NODE_ENV === 'development') {
     const EMULATOR_AUTH_PORT = process.env.REACT_APP_EMULATOR_AUTH_PORT || 9099;
     const EMULATOR_STORAGE_PORT = process.env.REACT_APP_EMULATOR_PORT || 9199;
     
-    // connectStorageEmulator(storage, EMULATOR_HOST, EMULATOR_STORAGE_PORT);
-    // connectFirestoreEmulator(db, EMULATOR_HOST, EMULATOR_FIRESTORE_PORT);
-    // connectAuthEmulator(auth, `http://${EMULATOR_HOST}:${EMULATOR_AUTH_PORT}`);
+    connectStorageEmulator(storage, EMULATOR_HOST, EMULATOR_STORAGE_PORT);
+    connectFirestoreEmulator(db, EMULATOR_HOST, EMULATOR_FIRESTORE_PORT);
+    connectAuthEmulator(auth, `http://${EMULATOR_HOST}:${EMULATOR_AUTH_PORT}`);
 } else {
     analytics = getAnalytics(app);
 }

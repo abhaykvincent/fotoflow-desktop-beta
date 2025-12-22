@@ -1,0 +1,70 @@
+[debug] [2025-12-22T05:42:27.965Z] ----------------------------------------------------------------------
+[debug] [2025-12-22T05:42:27.969Z] Command:       /Users/abhayvincent/.nvm/versions/node/v22.20.0/bin/node /Users/abhayvincent/.nvm/versions/node/v22.20.0/bin/firebase emulators:start --only hosting
+[debug] [2025-12-22T05:42:27.969Z] CLI Version:   14.27.0
+[debug] [2025-12-22T05:42:27.970Z] Platform:      darwin
+[debug] [2025-12-22T05:42:27.970Z] Node Version:  v22.20.0
+[debug] [2025-12-22T05:42:27.970Z] Time:          Mon Dec 22 2025 11:12:27 GMT+0530 (India Standard Time)
+[debug] [2025-12-22T05:42:27.970Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-12-22T05:42:27.972Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2025-12-22T05:42:28.239Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-12-22T05:42:28.239Z] > authorizing via signed-in user (fotoflow.cloud@gmail.com)
+[info] i  emulators: Starting emulators: hosting {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: hosting"}}
+[debug] [2025-12-22T05:42:28.686Z] [hosting] Hosting Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[warn] ⚠  hub: emulator hub unable to start on port 4400, starting on 4401 instead. {"metadata":{"emulator":{"name":"hub"},"message":"emulator hub unable to start on port 4400, starting on 4401 instead."}}
+[warn] ⚠  logging: Logging Emulator unable to start on port 4500, starting on 4501 instead. {"metadata":{"emulator":{"name":"logging"},"message":"Logging Emulator unable to start on port 4500, starting on 4501 instead."}}
+[debug] [2025-12-22T05:42:28.686Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2025-12-22T05:42:28.687Z] assigned listening specs for emulators {"user":{"hosting":[{"address":"127.0.0.1","family":"IPv4","port":5000}],"hub":[{"address":"127.0.0.1","family":"IPv4","port":4401},{"address":"::1","family":"IPv6","port":4401}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4501}]},"metadata":{"message":"assigned listening specs for emulators"}}
+[debug] [2025-12-22T05:42:28.691Z] Emulator locator file path: /var/folders/k4/9hzxkms1151bb4ljdjxjrtvr0000gn/T/hub-fotoflow-cloud.json
+[debug] [2025-12-22T05:42:28.698Z] [hub] writing locator at /var/folders/k4/9hzxkms1151bb4ljdjxjrtvr0000gn/T/hub-fotoflow-cloud.json
+[debug] [2025-12-22T05:42:28.711Z] Checked if tokens are valid: false, expires at: 1766163424776
+[debug] [2025-12-22T05:42:28.711Z] Checked if tokens are valid: false, expires at: 1766163424776
+[debug] [2025-12-22T05:42:28.711Z] > refreshing access token with scopes: []
+[debug] [2025-12-22T05:42:28.712Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2025-12-22T05:42:28.712Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-12-22T05:42:30.565Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2025-12-22T05:42:30.566Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2025-12-22T05:42:30.631Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/fotoflow-cloud/sites 
+[debug] [2025-12-22T05:42:32.088Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2025-12-22T05:42:32.089Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[debug] [2025-12-22T05:42:33.594Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/fotoflow-cloud/sites 403
+[debug] [2025-12-22T05:42:33.594Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/fotoflow-cloud/sites {"error":{"code":403,"message":"Permission 'firebasehosting.sites.get' denied on resource 'projects/fotoflow-cloud' (or it may not exist)","status":"PERMISSION_DENIED"}}
+[debug] [2025-12-22T05:42:33.595Z] Failed to list hosting sites
+[debug] Request to https://firebasehosting.googleapis.com/v1beta1/projects/fotoflow-cloud/sites had HTTP Error: 403, Permission 'firebasehosting.sites.get' denied on resource 'projects/fotoflow-cloud' (or it may not exist)
+[debug] [2025-12-22T05:42:33.596Z] Checked if tokens are valid: true, expires at: 1766385749566
+[debug] [2025-12-22T05:42:33.596Z] Checked if tokens are valid: true, expires at: 1766385749566
+[debug] [2025-12-22T05:42:33.596Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/fotoflow-cloud/webApps/-/config [none]
+[debug] [2025-12-22T05:42:36.295Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/fotoflow-cloud/webApps/-/config 403
+[debug] [2025-12-22T05:42:36.295Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/fotoflow-cloud/webApps/-/config {"error":{"code":403,"message":"The caller does not have permission","status":"PERMISSION_DENIED"}}
+[debug] [2025-12-22T05:42:36.295Z] fetchWebSetup error: FirebaseError: Request to https://firebase.googleapis.com/v1beta1/projects/fotoflow-cloud/webApps/-/config had HTTP Error: 403, The caller does not have permission
+[warn] ⚠  hosting: Authentication error when trying to fetch your current web app configuration, have you run firebase login? 
+[warn] ⚠  hosting: Using web app configuration from cache. 
+[debug] [2025-12-22T05:42:36.298Z] Checked if tokens are valid: true, expires at: 1766385749566
+[debug] [2025-12-22T05:42:36.298Z] Checked if tokens are valid: true, expires at: 1766385749566
+[debug] [2025-12-22T05:42:36.299Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/fotoflow-cloud [none]
+[debug] [2025-12-22T05:42:37.516Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/fotoflow-cloud 403
+[debug] [2025-12-22T05:42:37.516Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/fotoflow-cloud {"error":{"code":403,"message":"The caller does not have permission","status":"PERMISSION_DENIED"}}
+[debug] [2025-12-22T05:42:37.516Z] Request to https://firebase.googleapis.com/v1beta1/projects/fotoflow-cloud had HTTP Error: 403, The caller does not have permission
+[info] i  hosting[fotoflow-cloud]: Serving hosting files from: dist {"metadata":{"emulator":{"name":"hosting"},"message":"Serving hosting files from: \u001b[1mdist\u001b[22m"}}
+[info] ✔  hosting[fotoflow-cloud]: Local server: http://127.0.0.1:5000 {"metadata":{"emulator":{"name":"hosting"},"message":"Local server: \u001b[4m\u001b[1mhttp://127.0.0.1:5000\u001b[22m\u001b[24m"}}
+[warn] ⚠  emulators: The Emulator UI is not starting because none of the running emulators have a UI component. {"metadata":{"emulator":{"name":"hub"},"message":"The Emulator UI is not starting because none of the running emulators have a UI component."}}
+[debug] [2025-12-22T05:42:37.597Z] Could not find VSCode notification endpoint: FetchError: request to http://localhost:40001/vscode/notify failed, reason: . If you are not running the Firebase Data Connect VSCode extension, this is expected and not an issue.
+[info] 
+┌─────────────────────────────────────────────────────────────┐
+│ ✔  All emulators ready! It is now safe to connect your app. │
+└─────────────────────────────────────────────────────────────┘
+
+┌──────────┬────────────────┐
+│ Emulator │ Host:Port      │
+├──────────┼────────────────┤
+│ Hosting  │ 127.0.0.1:5000 │
+└──────────┴────────────────┘
+  Emulator Hub host: 127.0.0.1 port: 4401
+  Other reserved ports: 4501
+
+Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.
+ 
+[info] i  hosting: 127.0.0.1 - - [22/Dec/2025:05:43:57 +0000] "GET / HTTP/1.1" 200 604 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [22/Dec/2025:05:43:57 +0000] \"GET / HTTP/1.1\" 200 604 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\""}}
+[info] i  hosting: 127.0.0.1 - - [22/Dec/2025:05:43:58 +0000] "GET /renderer.js HTTP/1.1" 200 - "http://127.0.0.1:5000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [22/Dec/2025:05:43:58 +0000] \"GET /renderer.js HTTP/1.1\" 200 - \"http://127.0.0.1:5000/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\""}}
+[info] i  hosting: 127.0.0.1 - - [22/Dec/2025:05:43:58 +0000] "GET /favicon.ico HTTP/1.1" 200 604 "http://127.0.0.1:5000/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [22/Dec/2025:05:43:58 +0000] \"GET /favicon.ico HTTP/1.1\" 200 604 \"http://127.0.0.1:5000/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\""}}
+[info] i  hosting: 127.0.0.1 - - [22/Dec/2025:05:52:46 +0000] "GET /desktop-auth?provider=google&redirect=fotoflow://auth HTTP/1.1" 404 151 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [22/Dec/2025:05:52:46 +0000] \"GET /desktop-auth?provider=google&redirect=fotoflow://auth HTTP/1.1\" 404 151 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\""}}

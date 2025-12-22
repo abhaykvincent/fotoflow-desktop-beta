@@ -116,24 +116,6 @@ const authSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(login.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      })
-      .addCase(login.fulfilled, (state, action) => {
-        state.loading = false;
-        state.isAuthenticated = true;
-        if (action.payload === 'no-studio-found') {
-          state.user = JSON.parse(localStorage.getItem('user'));
-        } else {
-          state.user = action.payload;
-          state.currentStudio = action.payload.studio || state.currentStudio;
-        }
-      })
-      .addCase(login.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
-      })
       .addCase(loginWithSerializedUser.pending, (state) => {
         state.loading = true;
         state.error = null;

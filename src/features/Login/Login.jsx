@@ -47,8 +47,8 @@ const LoginModal = () => {
 
       // In development, we use the local Firebase Hosting emulator
       const authUrl = process.env.NODE_ENV === 'development' 
-        ? `http://localhost:5000/desktop-auth?provider=${provider}&redirect=fotoflow://auth`
-        : `https://fotoflow-studio.firebaseapp.com/desktop-auth?provider=${provider}&redirect=fotoflow://auth`;
+        ? `http://localhost:5000/desktop-auth?provider=${provider}&redirect=ff-beta-auth://auth`
+        : `https://fotoflow-studio.firebaseapp.com/desktop-auth?provider=${provider}&redirect=ff-beta-auth://auth`;
       
       if (window.electron && window.electron.openExternal) {
         await window.electron.openExternal(authUrl);

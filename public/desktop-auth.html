@@ -74,7 +74,7 @@
                 document.getElementById('message').innerText = "Transferring session to your desktop app.";
                 
                 const userData = encodeURIComponent(JSON.stringify(serializedUser));
-                window.location.href = `fotoflow://auth?user=${userData}`;
+                window.location.href = `ff-beta-auth://auth?user=${userData}`;
 
                 setTimeout(() => {
                     document.getElementById('status').innerText = "Done!";

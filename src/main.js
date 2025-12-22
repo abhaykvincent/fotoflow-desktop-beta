@@ -2,14 +2,31 @@ const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
+// Set a unique name for the app
+app.name = 'FotoFlow-Desktop-Beta';
+
+// setAppUserModelId is primarily for Windows taskbar grouping
+if (process.platform === 'win32') {
+  app.setAppUserModelId('com.fotoflow.desktop.beta');
+}
+
+console.log('--- Electron App Identity ---');
+console.log('App Name:', app.name);
+console.log('Executable Path:', process.execPath);
+console.log('-----------------------------');
+
 let mainWindow;
+
+const PROTOCOL = 'ff-beta-auth';
 
 if (process.defaultApp) {
   if (process.argv.length >= 2) {
-    app.setAsDefaultProtocolClient('fotoflow', process.execPath, [path.resolve(process.argv[1])]);
+    const success = app.setAsDefaultProtocolClient(PROTOCOL, process.execPath, [path.resolve(process.argv[1])]);
+    console.log(`Protocol [${PROTOCOL}] registration: ${success ? 'SUCCESS' : 'FAILED'}`);
   }
 } else {
-  app.setAsDefaultProtocolClient('fotoflow');
+  const success = app.setAsDefaultProtocolClient(PROTOCOL);
+  console.log(`Protocol [${PROTOCOL}] registration: ${success ? 'SUCCESS' : 'FAILED'}`);
 }
 
 const gotTheLock = app.requestSingleInstanceLock();
@@ -22,8 +39,8 @@ if (!gotTheLock) {
       if (mainWindow.isMinimized()) mainWindow.restore();
       mainWindow.focus();
       
-      const url = commandLine.pop();
-      if (url && url.startsWith('fotoflow://')) {
+      const url = commandLine.find(arg => arg.startsWith(`${PROTOCOL}://`));
+      if (url) {
         handleAuthRedirect(url);
       }
     }
@@ -31,6 +48,7 @@ if (!gotTheLock) {
 }
 
 function handleAuthRedirect(url) {
+  console.log('Auth redirect received:', url);
   if (mainWindow) {
     mainWindow.webContents.send('auth-callback', url);
   }
@@ -40,6 +58,7 @@ function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1200,
     height: 800,
+    title: "FotoFlow Desktop Beta",
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
@@ -49,13 +68,12 @@ function createWindow() {
 
   if (process.env.NODE_ENV === 'development') {
     mainWindow.loadURL('http://localhost:8080');
-    mainWindow.webContents.openDevTools();
   } else {
     mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
   }
 
   // Check if app was launched with a deep link
-  const url = process.argv.find(arg => arg.startsWith('fotoflow://'));
+  const url = process.argv.find(arg => arg.startsWith(`${PROTOCOL}://`));
   if (url) {
     mainWindow.webContents.on('did-finish-load', () => {
       handleAuthRedirect(url);
@@ -66,7 +84,7 @@ function createWindow() {
 // macOS deep link handler
 app.on('open-url', (event, url) => {
   event.preventDefault();
-  if (url.startsWith('fotoflow://')) {
+  if (url.startsWith(`${PROTOCOL}://`)) {
     handleAuthRedirect(url);
   }
 });

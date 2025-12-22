@@ -1,12 +1,10 @@
-const { ipcRenderer } = require('electron');
+const { contextBridge, ipcRenderer } = require('electron');
 
-console.log('--- PRELOAD SCRIPT INITIALIZING (COMPAT MODE) ---');
-
-window.electron = {
+contextBridge.exposeInMainWorld('electron', {
     selectDirectory: () => ipcRenderer.invoke('select-directory'),
     exportPhotos: (data) => ipcRenderer.invoke('export-photos', data),
     revealInExplorer: (data) => ipcRenderer.invoke('reveal-in-explorer', data),
-    openSelectedFolder: (data) => ipcRenderer.invoke('open-selected-folder', data)
-};
-
-console.log('--- PRELOAD SCRIPT LOADED ---');
+    openSelectedFolder: (data) => ipcRenderer.invoke('open-selected-folder', data),
+    openExternal: (url) => ipcRenderer.invoke('open-external', url),
+    onAuthCallback: (callback) => ipcRenderer.on('auth-callback', (event, url) => callback(url))
+});

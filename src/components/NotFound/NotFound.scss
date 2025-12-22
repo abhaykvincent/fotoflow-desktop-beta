@@ -9,12 +9,15 @@
   height: 80vh;
   text-align: center;
   font-family: 'Product Sans', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
 
   .not-found-content {
     h1 {
       font-size: 8rem;
       font-weight: 700;
-      color: $green-accessible-light;
+      color: $green-default-light;
       margin: 0;
       line-height: 1;
     }
@@ -23,12 +26,12 @@
       font-size: 1.75rem;
       font-weight: 400;
       margin: 20px 0 10px;
-      color: #333;
+      color: var(--text-primary);
     }
 
     p {
       font-size: 1.1rem;
-      color: #666;
+      color: var(--text-secondary);
       margin-bottom: 40px;
     }
 
@@ -38,14 +41,14 @@
       font-size: 1rem;
       font-weight: 700;
       color: #fff;
-      background-color: $green-accessible-dark;
+      background-color: var(--folder-body);
       border: none;
       border-radius: 25px;
       text-decoration: none;
       transition: background-color 0.3s ease, transform 0.2s ease;
 
       &:hover {
-        background-color: #357ae8;
+        background-color: var(--folder-tab);
         transform: translateY(-2px);
       }
 

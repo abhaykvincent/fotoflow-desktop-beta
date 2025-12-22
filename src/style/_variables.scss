@@ -149,6 +149,7 @@ $border-radius-1: 8px*1;
   --folder-body: #{$cyan-default-dark};
   --view-control-bg: #{$gray6-default-light};
   --view-control-active: #FFFFFF;
+  --shadow-color: rgba(0, 0, 0, 0.1);
 }
 
 [data-theme='dark'] {
@@ -166,6 +167,7 @@ $border-radius-1: 8px*1;
   --folder-body: #{$cyan-default-light};
   --view-control-bg: #{$dark-0};
   --view-control-active: #{$dark-1};
+  --shadow-color: rgba(0, 0, 0, 0.4);
 }
 
 

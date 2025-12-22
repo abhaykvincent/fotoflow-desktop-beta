@@ -1,12 +1,5 @@
 @import './variables';
 @import './shared-layout';
-// Colors based on the reference image
-$bg-main: $light-3;    // White for main content
-$text-primary: $dark-0;
-$text-secondary: $gray-default-light;
-$folder-blue-light: $cyan-default-dark;
-$folder-blue-dark: $cyan-default-light;
-$green-success: $green-default-light;
 
  .section-header {
         font-size: 0.9rem;
@@ -45,7 +38,7 @@ $green-success: $green-default-light;
                     font-weight: 500;
                     
                     &.filled {
-                        color: $green-success;
+                        color: $green-default-light;
                     }
                     &.empty {
                         color: var(--text-secondary);

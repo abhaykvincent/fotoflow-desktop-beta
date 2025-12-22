@@ -1,10 +1,5 @@
 @import '../../style/variables';
 
-// Colors based on the reference image
-$bg-sidebar: #F7F7F7; // Very light gray for sidebar
-$text-primary: #333333;
-$text-secondary: #8E8E93;
-
 .sidebar {
     width: 8px*16;
     background-color: var(--bg-sidebar);
@@ -104,7 +99,7 @@ $text-secondary: #8E8E93;
 
                 &.active {
                     background-color: var(--view-control-active);
-                    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+                    box-shadow: 0 1px 3px var(--border-color);
                 }
 
                 &:hover:not(.active) {

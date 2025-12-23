@@ -15,7 +15,7 @@ const LoginModal = () => {
   useEffect(() => {
     // Listen for authentication callback from Electron main process
     if (window.electron && window.electron.onAuthCallback) {
-      window.electron.onAuthCallback(async (url) => {
+      const removeListener = window.electron.onAuthCallback(async (url) => {
         try {
           setLoading(true);
           const urlObj = new URL(url);
@@ -47,6 +47,10 @@ const LoginModal = () => {
           setLoading(false);
         }
       });
+
+      return () => {
+        if (removeListener) removeListener();
+      };
     }
   }, [dispatch, navigate]);
 

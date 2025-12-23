@@ -37,11 +37,19 @@ const LoginModal = () => {
                   window.open(onboardingUrl, '_blank');
                 }
 
-            } else if (response.payload?.studio?.domain) {
-                navigate(`/${response.payload.studio.domain}/home`);
+            } else if (response.payload?.studio?.domain && response.payload.studio.domain.trim() !== '') {
+              navigate(`/${response.payload.studio.domain}/home`);
             } else {
-              console.error('Login successful but no studio domain found:', response.payload);
-              debugger
+              console.warn('Login successful but no valid studio domain found. Redirecting to onboarding.');
+              const onboardingUrl = process.env.NODE_ENV === 'development'
+                ? 'http://localhost:3000/onboarding'
+                : 'https://fotoflow-studio.firebaseapp.com/onboarding';
+              
+              if (window.electron && window.electron.openExternal) {
+                await window.electron.openExternal(onboardingUrl);
+              } else {
+                window.open(onboardingUrl, '_blank');
+              }
             }
           }
         } catch (error) {

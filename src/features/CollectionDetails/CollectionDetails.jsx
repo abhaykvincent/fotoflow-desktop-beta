@@ -89,7 +89,6 @@ function CollectionDetails() {
 
     const handleSelectedFolderClick = (id) => {
         console.log(`${domain}/project/${projectId}/${id}/selected`)
-            debugger
         navigate(`/${domain}/project/${projectId}/collection/${id}/selected`);
     };
 

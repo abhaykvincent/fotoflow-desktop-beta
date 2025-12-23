@@ -17,7 +17,7 @@ const Sidebar = () => {
     const accountMenuRef = useRef(null);
 
     // Use actual studio domain from Redux or params
-    const currentStudioDomain = studio?.domain || studioName || "monalisa";
+    const currentStudioDomain = studio?.domain || studioName ;
     const currentStudioName = studio?.name || (currentStudioDomain.charAt(0).toUpperCase() + currentStudioDomain.slice(1));
 
     const handleThemeChange = (mode) => {

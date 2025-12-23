@@ -26,17 +26,22 @@ const LoginModal = () => {
             const response = await dispatch(loginWithSerializedUser(serializedUser));
 
             if (response.payload === 'no-studio-found') {
-              const onboardingUrl = process.env.NODE_ENV === 'development'
-                ? 'http://localhost:3000/onboarding'
-                : 'https://fotoflow-studio.firebaseapp.com/onboarding';
 
-              if (window.electron && window.electron.openExternal) {
-                await window.electron.openExternal(onboardingUrl);
-              } else {
-                window.open(onboardingUrl, '_blank');
-              }
+                const onboardingUrl = process.env.NODE_ENV === 'development'
+                  ? 'http://localhost:3000/onboarding'
+                  : 'https://fotoflow-studio.firebaseapp.com/onboarding';
+
+                if (window.electron && window.electron.openExternal) {
+                  await window.electron.openExternal(onboardingUrl);
+                } else {
+                  window.open(onboardingUrl, '_blank');
+                }
+
+            } else if (response.payload?.studio?.domain) {
+                navigate(`/${response.payload.studio.domain}/home`);
             } else {
-              navigate(`/${response.payload.studio.domain}/home`);
+              console.error('Login successful but no studio domain found:', response.payload);
+              debugger
             }
           }
         } catch (error) {

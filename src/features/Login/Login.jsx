@@ -20,22 +20,22 @@ const LoginModal = () => {
           setLoading(true);
           const urlObj = new URL(url);
           const userDataParam = urlObj.searchParams.get('user');
-            debugger
           
           if (userDataParam) {
             const serializedUser = JSON.parse(decodeURIComponent(userDataParam));
             const response = await dispatch(loginWithSerializedUser(serializedUser));
 
             if (response.payload === 'no-studio-found') {
-            debugger
+              const onboardingUrl = process.env.NODE_ENV === 'development'
+                ? 'http://localhost:3000/onboarding'
+                : 'https://fotoflow-studio.firebaseapp.com/onboarding';
 
-              navigate('/onboarding');
+              if (window.electron && window.electron.openExternal) {
+                await window.electron.openExternal(onboardingUrl);
+              } else {
+                window.open(onboardingUrl, '_blank');
+              }
             } else {
-              
-            console.log(response)
-            console.log(response.payload)
-            console.log(response.payload.studio.domain)
-            debugger
               navigate(`/${response.payload.studio.domain}/home`);
             }
           }

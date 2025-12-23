@@ -68,10 +68,7 @@ export const loginWithSerializedUser = createAsyncThunk(
   async (serializedUser, { rejectWithValue }) => {
     try {
       const users = await fetchUsers();
-      console.log(users)
       const user = users.find(u => u.email === serializedUser.email);
-      console.log(user)
-      debugger
 
       if (user) {
         localStorage.setItem('authenticated', 'true');

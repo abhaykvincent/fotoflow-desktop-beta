@@ -75,11 +75,11 @@ export default function App() {
     <div className="App">
       <Routes>
         {/* Public Routes */}
-        <Route path="/login" element={isAuthenticated ? <Navigate to={`/${defaultStudio?.domain}/home`} replace /> : <LoginModal />} />
+        <Route path="/login" element={isAuthenticated && defaultStudio?.domain ? <Navigate to={`/${defaultStudio.domain}/home`} replace /> : <LoginModal />} />
 
         {/* Authenticated Routes */}
         <Route element={<AuthWrapper isAuthenticated={isAuthenticated} />}>
-          <Route path="/" element={<Navigate to={`/${defaultStudio?.domain}/home`} replace />} />
+          <Route path="/" element={isAuthenticated && defaultStudio?.domain ? <Navigate to={`/${defaultStudio.domain}/home`} replace /> : <Navigate to="/login" replace />} />
 
           {/* Studio Layout Routes */}
           <Route path="/:studioName" element={<MainLayout />}>

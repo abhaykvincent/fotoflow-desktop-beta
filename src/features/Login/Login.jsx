@@ -20,23 +20,36 @@ const LoginModal = () => {
           setLoading(true);
           const urlObj = new URL(url);
           const userDataParam = urlObj.searchParams.get('user');
-            debugger
           
           if (userDataParam) {
             const serializedUser = JSON.parse(decodeURIComponent(userDataParam));
             const response = await dispatch(loginWithSerializedUser(serializedUser));
 
             if (response.payload === 'no-studio-found') {
-            debugger
 
-              navigate('/onboarding');
-            } else {
-              
-            console.log(response)
-            console.log(response.payload)
-            console.log(response.payload.studio.domain)
-            debugger
+                const onboardingUrl = process.env.NODE_ENV === 'development'
+                  ? 'http://localhost:3000/onboarding'
+                  : 'https://fotoflow-studio.firebaseapp.com/onboarding';
+
+                if (window.electron && window.electron.openExternal) {
+                  await window.electron.openExternal(onboardingUrl);
+                } else {
+                  window.open(onboardingUrl, '_blank');
+                }
+
+            } else if (response.payload?.studio?.domain && response.payload.studio.domain.trim() !== '') {
               navigate(`/${response.payload.studio.domain}/home`);
+            } else {
+              console.warn('Login successful but no valid studio domain found. Redirecting to onboarding.');
+              const onboardingUrl = process.env.NODE_ENV === 'development'
+                ? 'http://localhost:3000/onboarding'
+                : 'https://fotoflow-studio.firebaseapp.com/onboarding';
+              
+              if (window.electron && window.electron.openExternal) {
+                await window.electron.openExternal(onboardingUrl);
+              } else {
+                window.open(onboardingUrl, '_blank');
+              }
             }
           }
         } catch (error) {

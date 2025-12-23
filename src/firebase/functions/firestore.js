@@ -61,7 +61,6 @@ export const fetchUsers = async () => {
 
     console.log('usersData')
     console.log(usersData)
-    debugger
 
     return usersData;
 };

@@ -7,7 +7,7 @@ const initialState = {
   user: JSON.parse(localStorage.getItem('user')) || null,
   currentStudio: JSON.parse(localStorage.getItem('studio')) || {
     name: 'Guest 2024',
-    domain: 'monalisa'
+    domain: 'guest'
   },
   limits: {
     storage: {
@@ -34,15 +34,14 @@ export const verifyAuth = createAsyncThunk(
           if (firebaseUser) {
             const users = await fetchUsers();
             const appUser = users.find(u => u.email === firebaseUser.email);
-            if (appUser) {
+            if (appUser && appUser.studio?.domain) {
               localStorage.setItem('authenticated', 'true');
               localStorage.setItem('user', JSON.stringify(appUser));
-              if (appUser.studio) {
-                localStorage.setItem('studio', JSON.stringify(appUser.studio));
-              }
+              localStorage.setItem('studio', JSON.stringify(appUser.studio));
               resolve({ isAuthenticated: true, user: appUser, studio: appUser.studio });
             } else {
-              resolve({ isAuthenticated: false, user: null, studio: null });
+              localStorage.setItem('authenticated', 'false');
+              resolve({ isAuthenticated: false, user: appUser || null, studio: null });
             }
           } else {
             resolve({ isAuthenticated: false, user: null, studio: null });
@@ -70,16 +69,14 @@ export const loginWithSerializedUser = createAsyncThunk(
       const users = await fetchUsers();
       const user = users.find(u => u.email === serializedUser.email);
 
-      if (user) {
+      if (user && user.studio?.domain) {
         localStorage.setItem('authenticated', 'true');
         localStorage.setItem('user', JSON.stringify(user));
-        if (user.studio) {
-          localStorage.setItem('studio', JSON.stringify(user.studio));
-        }
+        localStorage.setItem('studio', JSON.stringify(user.studio));
         return user;
       }
       
-      localStorage.setItem('authenticated', 'true');
+      localStorage.setItem('authenticated', 'false');
       localStorage.setItem('user', JSON.stringify(serializedUser));
       return 'no-studio-found';
     } catch (error) {
@@ -122,10 +119,11 @@ const authSlice = createSlice({
       })
       .addCase(loginWithSerializedUser.fulfilled, (state, action) => {
         state.loading = false;
-        state.isAuthenticated = true;
         if (action.payload === 'no-studio-found') {
+          state.isAuthenticated = false;
           state.user = JSON.parse(localStorage.getItem('user'));
         } else {
+          state.isAuthenticated = true;
           state.user = action.payload;
           state.currentStudio = action.payload.studio || state.currentStudio;
         }

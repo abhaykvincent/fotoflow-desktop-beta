@@ -15,7 +15,7 @@ const LoginModal = () => {
   useEffect(() => {
     // Listen for authentication callback from Electron main process
     if (window.electron && window.electron.onAuthCallback) {
-      window.electron.onAuthCallback(async (url) => {
+      const removeListener = window.electron.onAuthCallback(async (url) => {
         try {
           setLoading(true);
           const urlObj = new URL(url);
@@ -26,9 +26,19 @@ const LoginModal = () => {
             const response = await dispatch(loginWithSerializedUser(serializedUser));
 
             if (response.payload === 'no-studio-found') {
-              navigate('/onboarding');
-            } else {
+
+                const onboardingUrl = process.env.NODE_ENV === 'development'
+                  ? 'http://localhost:3000/onboarding'
+                  : 'https://fotoflow-studio.firebaseapp.com/onboarding';
+
+                if (window.electron && window.electron.openExternal) {
+                  await window.electron.openExternal(onboardingUrl);
+                } 
+
+            } else if (response.payload?.studio?.domain && response.payload.studio.domain.trim() !== '') {
               navigate(`/${response.payload.studio.domain}/home`);
+            } else {
+              console.warn('Login successful but no valid studio domain found. Redirecting to onboarding.');
             }
           }
         } catch (error) {
@@ -37,6 +47,10 @@ const LoginModal = () => {
           setLoading(false);
         }
       });
+
+      return () => {
+        if (removeListener) removeListener();
+      };
     }
   }, [dispatch, navigate]);
 
@@ -68,9 +82,9 @@ const LoginModal = () => {
       <div className="modal island loginModal">
         <div className="actions">
           <h3 className="login-title-section">
-            <span>FotoFlow<span>.</span></span>
+            <span>FotoFlow Desktop<span></span></span>
           </h3>
-          <h3 className="login-subtitle">Sign in or Create an account</h3>
+          <h3 className="login-subtitle">Sign in</h3>
 
           <div className="sign-in-buttons">
             {loading ? (

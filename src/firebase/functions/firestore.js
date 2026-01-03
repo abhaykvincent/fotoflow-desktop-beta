@@ -58,6 +58,10 @@ export const fetchUsers = async () => {
         id: doc.id,
         ...doc.data(),
     }));
+
+    console.log('usersData')
+    console.log(usersData)
+
     return usersData;
 };
 export const fetchLeads = async () => {

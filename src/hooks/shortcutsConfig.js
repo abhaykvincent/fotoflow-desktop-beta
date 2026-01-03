@@ -10,44 +10,54 @@ export const useShortcutsConfig = () => {
 
   const handlers = {
     OPEN_PROJECTS: () => {
+      if (!defaultStudio?.domain) return;
       console.log('Opening Projects Page...');
       navigate(`/${defaultStudio.domain}/projects`);
     },
     OPEN_HOME: () => {
+      if (!defaultStudio?.domain) return;
       console.log('Opening Home Page...');
       navigate(`/${defaultStudio.domain}/`);
     },
     OPEN_STORAGE: () => {
+      if (!defaultStudio?.domain) return;
       console.log('Opening Storage Page...');
       navigate(`/${defaultStudio.domain}/storage`);
     },
     OPEN_NOTIFICATIONS: () => {
+      if (!defaultStudio?.domain) return;
       console.log('Opening Notifications Page...');
       navigate(`/${defaultStudio.domain}/notifications`);
     },
     OPEN_SUBSCRIPTION: () => {
+      if (!defaultStudio?.domain) return;
       console.log('Opening Subscription Page...');
       navigate(`/${defaultStudio.domain}/subscription`);
     },
     OPEN_STORE: () => {
+      if (!defaultStudio?.domain) return;
       console.log('Opening Store Page...');
       navigate(`/${defaultStudio.domain}/store`);
     },
     OPEN_CALENDAR: () => {
+      if (!defaultStudio?.domain) return;
       console.log('Opening Calendar Page...');
       navigate(`/${defaultStudio.domain}/calendar`);
     },
     OPEN_INVOICES: () => {
+      if (!defaultStudio?.domain) return;
       console.log('Opening Invoices Page...');
       navigate(`/${defaultStudio.domain}/invoices`);
     },
     OPEN_ACCOUNTS: () => {
+      if (!defaultStudio?.domain) return;
       console.log('Opening Accounts Page...');
       navigate(`/${defaultStudio.domain}/accounts`);
     },
     OPEN_TEAM: () => {
+      if (!defaultStudio?.domain) return;
       console.log('Opening Team Page...');
-      navigate(`/${defaultStudio}/team`);
+      navigate(`/${defaultStudio.domain}/team`);
     },
     // Add more handlers as needed
   };

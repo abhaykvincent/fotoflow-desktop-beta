@@ -1,0 +1,52 @@
+[debug] [2026-01-03T19:03:16.380Z] ----------------------------------------------------------------------
+[debug] [2026-01-03T19:03:16.383Z] Command:       /usr/local/bin/node /usr/local/bin/firebase emulators:start --only hosting --project fotoflow-studio
+[debug] [2026-01-03T19:03:16.383Z] CLI Version:   11.30.0
+[debug] [2026-01-03T19:03:16.383Z] Platform:      darwin
+[debug] [2026-01-03T19:03:16.383Z] Node Version:  v14.18.0
+[debug] [2026-01-03T19:03:16.384Z] Time:          Sun Jan 04 2026 00:33:16 GMT+0530 (India Standard Time)
+[debug] [2026-01-03T19:03:16.384Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-01-03T19:03:16.470Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-01-03T19:03:16.470Z] > authorizing via signed-in user (fotoflow.cloud@gmail.com)
+[info] i  emulators: Starting emulators: hosting {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: hosting"}}
+[debug] [2026-01-03T19:03:16.897Z] [hosting] Hosting Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[warn] ⚠  hub: emulator hub unable to start on port 4400, starting on 4401 instead. {"metadata":{"emulator":{"name":"hub"},"message":"emulator hub unable to start on port 4400, starting on 4401 instead."}}
+[warn] ⚠  logging: Logging Emulator unable to start on port 4500, starting on 4501 instead. {"metadata":{"emulator":{"name":"logging"},"message":"Logging Emulator unable to start on port 4500, starting on 4501 instead."}}
+[debug] [2026-01-03T19:03:16.899Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-01-03T19:03:16.899Z] assigned listening specs for emulators {"user":{"hosting":[{"address":"127.0.0.1","family":"IPv4","port":5000}],"hub":[{"address":"127.0.0.1","family":"IPv4","port":4401},{"address":"::1","family":"IPv6","port":4401}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4501}]},"metadata":{"message":"assigned listening specs for emulators"}}
+[warn] ⚠  emulators: It seems that you are running multiple instances of the emulator suite for project fotoflow-studio. This may result in unexpected behavior. 
+[debug] [2026-01-03T19:03:16.909Z] [hub] writing locator at /var/folders/k4/9hzxkms1151bb4ljdjxjrtvr0000gn/T/hub-fotoflow-studio.json
+[debug] [2026-01-03T19:03:16.929Z] > refreshing access token with scopes: []
+[debug] [2026-01-03T19:03:16.931Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-01-03T19:03:16.931Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-01-03T19:03:17.131Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-01-03T19:03:17.131Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-01-03T19:03:17.185Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/fotoflow-studio/sites 
+[debug] [2026-01-03T19:03:19.017Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/fotoflow-studio/sites 200
+[debug] [2026-01-03T19:03:19.018Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/fotoflow-studio/sites {"sites":[{"name":"projects/fotoflow-studio/sites/fotoflow-studio","defaultUrl":"https://fotoflow-studio.web.app","appId":"1:570189860599:web:878ed45bd396cdebf24df2","type":"DEFAULT_SITE"},{"name":"projects/fotoflow-studio/sites/fotoflow-studio-849cd","defaultUrl":"https://fotoflow-studio-849cd.web.app","appId":"1:570189860599:web:0815a25f7c175dccf24df2","type":"USER_SITE"}]}
+[debug] [2026-01-03T19:03:19.019Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/fotoflow-studio/webApps/1:570189860599:web:878ed45bd396cdebf24df2/config [none]
+[debug] [2026-01-03T19:03:20.299Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/fotoflow-studio/webApps/1:570189860599:web:878ed45bd396cdebf24df2/config 200
+[debug] [2026-01-03T19:03:20.300Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/fotoflow-studio/webApps/1:570189860599:web:878ed45bd396cdebf24df2/config {"projectId":"fotoflow-studio","appId":"1:570189860599:web:878ed45bd396cdebf24df2","databaseURL":"https://fotoflow-studio-default-rtdb.asia-southeast1.firebasedatabase.app","storageBucket":"fotoflow-studio.firebasestorage.app","apiKey":"AIzaSyCZ1dnvYYzVH-bViQGBFP1WgV5MVsTqakk","authDomain":"fotoflow-studio.firebaseapp.com","messagingSenderId":"570189860599","measurementId":"G-FHQSX1KPWQ","projectNumber":"570189860599","version":"2"}
+[debug] [2026-01-03T19:03:20.326Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/fotoflow-studio [none]
+[debug] [2026-01-03T19:03:20.810Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/fotoflow-studio 200
+[debug] [2026-01-03T19:03:20.810Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/fotoflow-studio {"projectId":"fotoflow-studio","projectNumber":"570189860599","displayName":"Fotoflow Cloud Studio","name":"projects/fotoflow-studio","resources":{"hostingSite":"fotoflow-studio","realtimeDatabaseInstance":"fotoflow-studio-default-rtdb"},"state":"ACTIVE","etag":"1_7ce0715e-362f-46db-966e-378776e4a891"}
+[info] i  hosting[fotoflow-studio]: Serving hosting files from: public {"metadata":{"emulator":{"name":"hosting"},"message":"Serving hosting files from: \u001b[1mpublic\u001b[22m"}}
+[info] ✔  hosting[fotoflow-studio]: Local server: http://127.0.0.1:5000 {"metadata":{"emulator":{"name":"hosting"},"message":"Local server: \u001b[4m\u001b[1mhttp://127.0.0.1:5000\u001b[22m\u001b[24m"}}
+[warn] ⚠  emulators: The Emulator UI is not starting, either because none of the emulated products have an interaction layer in Emulator UI or it cannot determine the Project ID. Pass the --project flag to specify a project. {"metadata":{"emulator":{"name":"hub"},"message":"The Emulator UI is not starting, either because none of the emulated products have an interaction layer in Emulator UI or it cannot determine the Project ID. Pass the --project flag to specify a project."}}
+[info] 
+┌─────────────────────────────────────────────────────────────┐
+│ ✔  All emulators ready! It is now safe to connect your app. │
+└─────────────────────────────────────────────────────────────┘
+
+┌──────────┬────────────────┐
+│ Emulator │ Host:Port      │
+├──────────┼────────────────┤
+│ Hosting  │ 127.0.0.1:5000 │
+└──────────┴────────────────┘
+  Emulator Hub running at 127.0.0.1:4401
+  Other reserved ports: 4501
+
+Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.
+ 
+[info] i  hosting: 127.0.0.1 - - [03/Jan/2026:19:03:31 +0000] "GET /desktop-auth?provider=google&redirect=ff-beta-auth://auth HTTP/1.1" 304 - "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [03/Jan/2026:19:03:31 +0000] \"GET /desktop-auth?provider=google&redirect=ff-beta-auth://auth HTTP/1.1\" 304 - \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\""}}
+[info] i  hosting: 127.0.0.1 - - [03/Jan/2026:19:03:32 +0000] "GET /favicon.ico HTTP/1.1" 200 667 "http://localhost:5000/desktop-auth?provider=google&redirect=ff-beta-auth://auth" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36" {"metadata":{"emulator":{"name":"hosting"},"message":"127.0.0.1 - - [03/Jan/2026:19:03:32 +0000] \"GET /favicon.ico HTTP/1.1\" 200 667 \"http://localhost:5000/desktop-auth?provider=google&redirect=ff-beta-auth://auth\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\""}}

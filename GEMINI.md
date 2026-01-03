@@ -15,7 +15,7 @@ This document outlines the guidelines for the Gemini CLI agent to effectively in
 | Component | Technology | Role |
 | :--- | :--- | :--- |
 | **Desktop Shell** | **Electron** | Cross-platform desktop runtime for the React app. |
-| **Frontend** | **React.js, JavaScript (ES6+)** | User Interface and application logic. |
+| **Frontend** | **React.js, JavaScript (ES6+), SCSS** | User Interface and application logic. |
 | **State Management** | **Redux Toolkit** | Predictable state container. |
 | **Backend/Database** | **Firebase** | Authentication, Firestore (data), Cloud Storage (files). |
 | **Local Operations** | **Node.js APIs** | File system access, hardware interaction via the **Electron main process**. |
@@ -76,6 +76,9 @@ Maintain code quality, consistency, and readability across the project.
     * **Type (Scope)**: e.g., `feat(desktop-ipc)`, `fix(redux-auth)`.
     * **Subject**: Short, imperative description.
     * **Body**: Detailed description of the changes.
+    * **Example**: 🎨 Styles: Migrate Home SCSS to global color variables.
+    
+* **Commit Changes**: Commit the changes into git with the commit message. If relevent and new chhanges need a dedicated branch create a new  branc with suitable name before commit changes.
 
 ---
 

@@ -1,0 +1,105 @@
+@import '../../style/variables';
+@import '../../style/shared-layout';
+
+
+$green-success: $green-default-light;
+.home-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-primary);
+    overflow-y: auto;
+    padding: 0;
+    height: 100%;
+    transition: background-color 0.3s ease;
+
+    .main-header {
+        @include main-header(var(--header-bg));
+    }
+    .projects-content{
+        padding: 8px*2 8px*4;
+    }
+}
+
+    .section-header {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        margin-bottom: 24px;
+        font-weight: 500;
+        margin-top: 16px;
+    }
+    
+    .folders-section {
+        @include folders-section-grid;
+
+        .project-card {
+            @include folder-card-base;
+
+            // Specifics for Home project card
+            .folder-icon {
+                svg {
+                    .folder-body { fill: var(--folder-body); }
+                    .folder-tab { fill: var(--folder-tab); } 
+                }
+
+                .project-cover-preview {
+                    width: 100px;
+                    height: 80px;
+                    border-radius: 8px;
+                    overflow: hidden;
+                    background-color: var(--view-control-bg);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    position: relative;
+                    box-shadow: 0 2px 4px var(--border-color);
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                    }
+
+                    // Optional: add a small folder-like tab effect
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 40px;
+                        height: 10px;
+                        background-color: inherit;
+                        border-top-left-radius: 8px;
+                        border-top-right-radius: 8px;
+                        transform: translateY(-5px);
+                        z-index: -1;
+                    }
+                }
+            }
+
+            .project-info {
+                .project-name {
+                    font-size: 0.95rem;
+                    font-weight: 600;
+                    color: var(--text-primary);
+                    margin: 0 0 4px 0;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    max-width: 100%;
+                }
+
+                .project-size {
+                    font-size: 0.8rem;
+                    font-weight: 500;
+                    
+                    &.filled {
+                        color: $green-success;
+                    }
+                    &.empty {
+                        color: var(--text-secondary);
+                    }
+                }
+            }
+        }
+    }

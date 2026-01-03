@@ -1,0 +1,49 @@
+@import './variables';
+@import './shared-layout';
+
+ .section-header {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        margin-bottom: 24px;
+        font-weight: 500;
+        margin-top: 16px;
+    }
+    
+    .folders-section {
+        @include folders-section-grid;
+
+        .project-card {
+            @include folder-card-base;
+
+            // Specifics for Home project card
+            .folder-icon svg {
+                        .folder-body { fill: var(--folder-body); }
+                        .folder-tab { fill: var(--folder-tab); } 
+            }
+
+            .project-info {
+                .project-name {
+                    font-size: 0.95rem;
+                    font-weight: 600;
+                    color: var(--text-primary);
+                    margin: 0 0 4px 0;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    max-width: 100%;
+                }
+
+                .project-size {
+                    font-size: 0.8rem;
+                    font-weight: 500;
+                    
+                    &.filled {
+                        color: $green-default-light;
+                    }
+                    &.empty {
+                        color: var(--text-secondary);
+                    }
+                }
+            }
+        }
+    }

@@ -3,30 +3,76 @@
   "version": "1.0.0",
   "description": "",
   "main": "src/main.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abhayvincent/fotoflow-desktop-beta.git"
+  },
   "scripts": {
     "start": "NODE_ENV=development webpack serve --mode development",
     "build": "webpack --mode production",
+    "serve-auth": "firebase emulators:start --only hosting --project fotoflow-studio",
     "electron": "NODE_ENV=development electron .",
-    "dev": "npm run start & npm run electron",
+    "dev": "concurrently \"npm run start\" \"wait-on http://localhost:8080 && npm run electron\"",
     "package": "npm run build && electron-builder"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
+  "build": {
+    "appId": "com.fotoflow.desktop.beta",
+    "productName": "FotoFlow Desktop Beta",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "abhayvincent",
+        "repo": "fotoflow-desktop-beta"
+      }
+    ],
+    "files": [
+      "dist/**/*",
+      "src/main.js",
+      "src/preload.js",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "category": "public.app-category.photography"
+    },
+    "win": {
+      "target": "nsis"
+    }
+  },
   "devDependencies": {
     "@babel/core": "^7.28.5",
     "@babel/preset-env": "^7.28.5",
     "@babel/preset-react": "^7.28.5",
     "babel-loader": "^10.0.0",
+    "concurrently": "^9.2.1",
+    "css-loader": "^6.5.1",
+    "dotenv-webpack": "^8.1.1",
     "electron": "^22.3.27",
     "electron-builder": "^26.0.12",
     "html-webpack-plugin": "^5.6.5",
+    "sass": "^1.67.0",
+    "wait-on": "^9.0.3",
     "webpack": "^5.103.0",
     "webpack-cli": "^6.0.1",
     "webpack-dev-server": "^5.2.2"
   },
   "dependencies": {
+    "@reduxjs/toolkit": "^2.11.2",
+    "browser-image-compression": "^2.0.2",
+    "electron-log": "^5.4.3",
+    "electron-updater": "^6.6.2",
+    "exifreader": "^4.33.1",
+    "firebase": "^12.7.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "react-redux": "^9.2.0",
+    "react-router-dom": "^7.10.1",
+    "sass-loader": "^12.3.0",
+    "style-loader": "^3.3.1"
   }
 }

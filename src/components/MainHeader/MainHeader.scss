@@ -1,0 +1,9 @@
+@import '../../style/variables';
+@import '../../style/shared-layout';
+
+.main-header {
+    @include main-header;
+    
+    // Add any specific shared styles here that aren't in mixin
+    // or if you want to make the mixin and this file the same.
+}

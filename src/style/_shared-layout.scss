@@ -1,0 +1,268 @@
+@import './variables';
+
+// Common Main Header Mixin
+@mixin main-header($bg-color: var(--header-bg), $padding: 20px 8px) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $padding;
+    position: sticky;
+    height: 8px*8;
+    top: 0;
+    background-color: $bg-color;
+    z-index: 10;
+    width: 100%;
+    box-sizing: border-box;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0px 0px 2px 0px var(--shadow-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        .navigation-controls {
+            display: flex;
+            gap: 8px;
+            .nav-btn {
+                background: none;
+                border: none;
+                color: var(--text-secondary);
+                cursor: pointer;
+                padding: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                transition: all 0.2s;
+                
+                &:hover:not(:disabled) { 
+                    color: var(--text-primary);
+                    background-color: var(--hover-bg);
+                }
+
+                &:disabled {
+                    opacity: 0.3;
+                    cursor: default;
+                }
+
+                svg {
+                    width: 8px*3.5;
+                    height: 8px*3.5;
+                }
+            }
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+            color: var(--text-primary);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            .separator {
+                color: var(--text-secondary);
+                font-size: 1.2rem;
+            }
+
+            .project-title {
+                font-size: 1.5rem;
+                font-weight: 400;
+                color: var(--text-secondary);
+            }
+
+            // For CollectionDetails style breadcrumb
+            &.vertical {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+                
+                .project-name {
+                    font-size: 0.8rem;
+                    color: var(--text-secondary);
+                }
+
+                .collection-name {
+                    font-size: 1.4rem;
+                    font-weight: 700;
+                    color: var(--text-primary);
+                    line-height: 1.2;
+                }
+            }
+        }
+    }
+
+    .header-right {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+
+        .view-controls {
+            display: flex;
+            background-color: var(--view-control-bg);
+            border-radius: 8px;
+            padding: 2px;
+            
+            .view-btn {
+                background: none;
+                border: none;
+                padding: 6px 10px;
+                border-radius: 6px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--text-secondary);
+                transition: all 0.2s;
+
+                &.active {
+                    background-color: var(--view-control-active);
+                    color: var(--text-primary);
+                    box-shadow: 0 1px 3px var(--shadow-color);
+                }
+
+                .icon-grid, .icon-list {
+                    font-size: 1.2rem;
+                    line-height: 1;
+                }
+            }
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: var(--view-control-bg);
+            border-radius: 8px;
+            padding: 8px 12px;
+            width: 8px*16;
+            transition: box-shadow 0.2s;
+
+            &:focus-within {
+                box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.2); // Use a standard blue or a variable if preferred
+            }
+
+            .search-icon {
+                color: var(--text-secondary);
+                font-size: 0.9rem;
+                margin-right: 8px;
+                display: flex;
+                align-items: center;
+            }
+
+            input {
+                background: none;
+                border: none;
+                outline: none;
+                font-size: 0.9rem;
+                width: 100%;
+                font-family: inherit;
+                color: var(--text-primary);
+                &::placeholder {
+                    color: var(--text-secondary);
+                }
+            }
+        }
+
+        .search-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-primary);
+            padding: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+
+            &:hover {
+                background-color: var(--hover-bg);
+            }
+        }
+    }
+}
+
+// Common Folders Section Grid Mixin
+@mixin folders-section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 32px 24px;
+}
+
+// Common Card Styles
+@mixin folder-card-base {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+
+    &:hover {
+        .folder-icon svg {
+            filter: drop-shadow(0 4px 6px var(--shadow-color));
+        }
+    }
+
+    .folder-icon {
+        margin-bottom: 0px;
+        svg {
+            width: 100px; // Default, can be overridden
+            height: auto;
+            transition: filter 0.2s;
+        }
+    }
+
+    .project-info, .folder-info {
+        text-align: center;
+        width: 100%;
+    }
+}
+
+// Common Photos Section Mixin
+@mixin photos-section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 24px;
+}
+
+// Common Photo Card Mixin
+@mixin photo-card-base {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    
+    .image-container {
+        width: 100%;
+        aspect-ratio: 3/2;
+        background-color: var(--bg-secondary);
+        border-radius: 6px;
+        overflow: hidden;
+        margin-bottom: 8px;
+        cursor: pointer;
+        
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.2s;
+            
+            &:hover {
+                transform: scale(1.02);
+            }
+        }
+    }
+
+    .photo-name {
+        font-size: 0.85rem;
+        color: var(--text-primary);
+        text-align: center;
+    }
+}

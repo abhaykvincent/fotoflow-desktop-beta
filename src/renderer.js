@@ -1,14 +1,25 @@
-// React entry point
+window.global = window.global || window;
+
 import React from 'react';
-import { createRoot } from 'react-dom/client'; // Import createRoot
+import { createRoot } from 'react-dom/client';
+import { Provider } from 'react-redux';
+import { store } from './app/store';
 import App from './App';
 
-console.log("Renderer.js is executing!"); // Added for debugging
+import { BrowserRouter } from "react-router-dom";
+import './index.scss';
+
 
 const container = document.getElementById('root');
-if (container) {
-  const root = createRoot(container); // Use createRoot
-  root.render(<App />);
-} else {
-  console.error("Root element not found!");
-}
+const root = createRoot(container);
+
+
+root.render(
+
+    <Provider store={store}>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </Provider>
+);
+
